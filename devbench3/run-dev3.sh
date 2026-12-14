@@ -75,7 +75,7 @@ prompt="$task
 
 $process"
 unset CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY
-export ANDROID_HOME="$HOME/android-sdk" ANDROID_SDK_ROOT="$HOME/android-sdk"
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}" ANDROID_SDK_ROOT="${ANDROID_HOME:-$HOME/android-sdk}"
 REM=$((LIMIT - USED)); [ "$REM" -lt 600 ] && REM=600
 if [ -n "$RESUME" ]; then
   prompt="Работа была прервана (лимит/сеть/память) — продолжай с того места, где остановился, по тем же правилам и тем же процессом. Осталось времени: $((REM/60)) мин. В конце закоммить всю работу в git."
@@ -93,6 +93,7 @@ agent_sec=$(( $(date +%s) - start )); USED=$((USED + agent_sec)); echo "$SID $US
 pkill -f "GradleDaemon.*$repo" 2>/dev/null; (cd "$repo/android" 2>/dev/null && [ -x gradlew ] && ./gradlew --stop >/dev/null 2>&1)
 cost=0; : > "$rd/usage$phase.log"
 for f in "$rd/stream$phase.log" "$rd"/stream$phase.p*.log; do [ -e "$f" ] || continue
+  [ -f "$here/../benchmark/claude-usage.py" ] || continue
   c=$(python3 "$here/../benchmark/claude-usage.py" "$f" 2>&1 | tee -a "$rd/usage$phase.log" | sed -n 's/^cost=//p' | tail -n 1)
   cost=$(python3 -c "print(round($cost + float('${c:-0}' or 0), 4))"); done
 echo "cost=$cost" >> "$rd/usage$phase.log"

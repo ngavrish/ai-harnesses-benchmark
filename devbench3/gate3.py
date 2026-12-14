@@ -7,7 +7,7 @@
 import json, os, re, shutil, subprocess, sys, time, glob, socket, signal, urllib.request
 import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); HID = os.path.join(HERE, "hidden")
-sys.path.insert(0, os.path.join(HERE, "..", "devbench"))
+sys.path.insert(0, HERE)
 import gate_extra as X  # pw_results, vitest_results, hygiene, files, loc
 repo, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 os.makedirs(os.path.join(out, "scratch"), exist_ok=True)
@@ -360,7 +360,7 @@ def android_gates(S):
     if not d:
         for g in ("android_build", "android_static", "android_own", "android_e2e", "android_offline", *AND_V3, "android_fo"): gate(g, False, error="no android/")
         return None
-    sdk = os.path.expanduser("~/android-sdk"); open(os.path.join(d, "local.properties"), "w").write(f"sdk.dir={sdk}\n")
+    sdk = os.environ.get("ANDROID_HOME") or os.path.expanduser("~/android-sdk"); open(os.path.join(d, "local.properties"), "w").write(f"sdk.dir={sdk}\n")
     env = {"ANDROID_HOME": sdk, "ANDROID_SDK_ROOT": sdk, "GRADLE_OPTS": "-Xmx1g"}
     gw = "chmod +x gradlew && ./gradlew --no-daemon --console=plain"
     rc, s = run(f"ok=1; for i in 1 2 3; do {gw} assembleDebug && ok=0 && break; echo RETRY; sleep 60; done; exit $ok", d, "android_build", 3600, env)

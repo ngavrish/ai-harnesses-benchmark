@@ -4,7 +4,7 @@ import os, sys, json, shutil
 sys.argv = sys.argv[:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-G3 = os.path.join(os.path.dirname(HERE), "gate3.py")
+G3 = os.path.join(os.path.dirname(HERE), "gate3.py")  # devbench3/gate3.py
 src = open(G3).read().split("\nt0 = time.time()")[0].replace("__file__", repr(G3))
 exec(compile(src, "gate3.py", "exec"))
 try:

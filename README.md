@@ -5,6 +5,8 @@
 
 *English summary:* four AI coding harnesses, all running the same model (Claude Opus), built the same full-stack system from one spec and then went through four change requests. On spec-defined functionality they are equal: every change request ended at 100% for all four. The only robust difference is in a non-functional requirement that no test spelled out: memory and performance at 500k records. Only Superpowers wrote its own load test, saw the failure and redesigned storage. One run per harness, so treat the results as indicative.
 
+Подробный отчёт по всем фазам и пошаговое воспроизведение: [`devbench3/REPORT.md`](devbench3/REPORT.md).
+
 Внутри:
 - `devbench3/` — бенчмарк «Family Office»: спецификации, скрытые приёмочные тесты, эталонный сервер, фаззы, скрипты гейтов и подсчёта, результаты всех 5 фаз и финальный код каждого инструмента;
 - `ezlynk-playwright/` — 100 бенчмарковых Playwright-тестов EZ Lynk (веб) с фреймворком (page-объекты, фикстуры, тестовые данные).
@@ -29,7 +31,7 @@
 - устойчивость: durability, crash, кластер (2 процесса за балансировщиком), chaos (`kill -9` под нагрузкой), perf (до 500 000 транзакций, RSS < 300 МБ);
 - миграция данных предыдущей версии.
 
-Скрипты: `devbench3/harness/gate3.py` (гейты), `score3.py` (взвешенный балл), `run-dev3.sh` (локальные инструменты), `mdai-dev3.py` (Mercury; использует внутренний клиент API Mercury, в репозиторий не включён).
+Скрипты: `devbench3/gate3.py` (гейты), `score3.py` (взвешенный балл), `run-dev3.sh` (локальные инструменты), `mdai-dev3.py` (Mercury; использует внутренний клиент API Mercury, в репозиторий не включён).
 
 Условия одинаковые для всех: та же модель (Claude Opus), тот же текст задачи, те же лимиты, гейты на одной машине. Баги бенча исправлялись для всех одинаково, с перепрогоном пострадавших.
 
@@ -79,7 +81,7 @@
 | speckit | 11 593 | 5 385 | 0.46 |
 | mercdev | 8 175 | 2 148 | 0.26 |
 
-**Мутационное тестирование собственных тестов сервера** (`harness/metrics/runmut.py`, данные `results/metrics/mutation.json`).
+**Мутационное тестирование собственных тестов сервера** (`devbench3/metrics/runmut.py`, данные `results/metrics/mutation.json`).
 - 40 мутантов на инструмент, один seed для всех: `===`↔`!==`, `<`↔`<=`, `>`↔`>=`, `&&`↔`||`, `true`↔`false`.
 - Мутанты, не проходящие `tsc`, исключены у всех.
 - «Нестабильный» — тест, упавший хотя бы в одном из трёх прогонов без мутаций (они шли параллельно на одной машине).
@@ -91,7 +93,7 @@
 | speckit | 144 | ~35 с | 25/40 (62%) | 0 |
 | mercdev | 65 | ~20 с | **12/40 (30%)** | 0 |
 
-**Кривая ёмкости** (`harness/metrics/cap.ts`, `runcap.py`, данные `results/metrics/capacity.json`).
+**Кривая ёмкости** (`devbench3/metrics/cap.ts`, `runcap.py`, данные `results/metrics/capacity.json`).
 - Импорт до 2 млн транзакций порциями по 250 тыс.
 - На каждой точке: RSS, время cashflow, поиска и общего запроса операций, p95 под 20×25 параллельными запросами.
 - Ошибок 5xx нет ни у кого.
@@ -105,7 +107,7 @@
 
 \* mercdev: прогон остановлен перед точкой 2 млн, в таблице значения при 1,5 млн.
 
-**Сложность и дублирование** (`harness/metrics/cc.mjs`, TypeScript compiler API): средняя цикломатическая сложность 3,3–3,7 у всех, разницы нет.
+**Сложность и дублирование** (`devbench3/metrics/cc.mjs`, TypeScript compiler API): средняя цикломатическая сложность 3,3–3,7 у всех, разницы нет.
 
 ### Выводы
 

@@ -1,6 +1,7 @@
 // Цикломатическая сложность функций (McCabe) и дублирование по TS-исходникам сервера.
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-const ts = createRequire(process.env.HOME + '/work/mercury-dev/devbench3/hidden/api/')('typescript');
+import { fileURLToPath } from 'node:url';
+const ts = createRequire(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'hidden', 'api') + '/')('typescript');
 const root = process.argv[2]; const files = [];
 const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name);
   if (e.isDirectory()) { if (!['node_modules', 'dist', 'test', 'tests', '__tests__', 'coverage'].includes(e.name)) walk(p); }
