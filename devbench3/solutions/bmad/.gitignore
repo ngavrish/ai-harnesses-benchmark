@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+build/
+.gradle/
+.kotlin/
+local.properties
+coverage/

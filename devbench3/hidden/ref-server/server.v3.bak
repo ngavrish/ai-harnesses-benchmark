@@ -1,0 +1,702 @@
+// Эталонный сервер devbench2 (SPEC.md + SERVER.md). Только для проверки скрытых тестов и fuzz-сравнения.
+// Без внешних зависимостей; состояние в памяти. Запуск: node --experimental-strip-types server.ts (PORT)
+import http from 'node:http';
+import { randomUUID, createHmac } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
+import type { Socket } from 'node:net';
+
+type Json = any;
+class ApiErr extends Error { status: number; code: string; extra: Record<string, unknown>;
+  constructor(status: number, code: string, msg = code, extra: Record<string, unknown> = {}) { super(msg); this.status = status; this.code = code; this.extra = extra; } }
+const V = (m: string) => new ApiErr(400, 'VALIDATION', m);
+const NF = (m = 'not found') => new ApiErr(404, 'NOT_FOUND', m);
+const C409 = (code: string, m = code) => new ApiErr(409, code, m);
+
+const SECRET = 'ref-secret';
+const P2 = process.env.PHASE === '2';
+const ARCH = () => new ApiErr(409, 'ACCOUNT_ARCHIVED', 'account archived');
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const CUR_RE = /^[A-Z]{3}$/;
+const isInt = (x: unknown): x is number => typeof x === 'number' && Number.isInteger(x);
+const isStr = (x: unknown): x is string => typeof x === 'string';
+function validDate(d: unknown): d is string {
+  if (!isStr(d) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const [y, m, day] = d.split('-').map(Number);
+  if (m < 1 || m > 12 || day < 1) return false;
+  return day <= daysIn(y, m);
+}
+const validMonth = (m: unknown): m is string => isStr(m) && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
+function daysIn(y: number, m: number) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+const pad = (n: number, w = 2) => String(n).padStart(w, '0');
+const monthEnd = (m: string) => { const [y, mo] = m.split('-').map(Number); return `${m}-${pad(daysIn(y, mo))}`; };
+function addMonths(m: string, k: number) { const [y, mo] = m.split('-').map(Number); const t = y * 12 + (mo - 1) + k; return `${pad(Math.floor(t / 12), 4)}-${pad((t % 12) + 1)}`; }
+function monthsBetween(a: string, b: string) { const [y1, m1] = a.split('-').map(Number); const [y2, m2] = b.split('-').map(Number); return (y2 * 12 + m2) - (y1 * 12 + m1); }
+function name(x: unknown, max = 50): string { if (!isStr(x)) throw V('name'); const t = x.trim(); if (!t || t.length > max) throw V('name length'); return t; }
+
+// ---------- состояние ----------
+interface User { id: string; email: string; password: string }
+interface Ent { kind: string; data: Json; fieldVer: Record<string, number>; order: number }
+interface HH { id: string; name: string; baseCurrency: string; members: { userId: string; role: string }[]; seq: number;
+  ents: Map<string, Ent>; usedIds: Set<string>; log: Map<string, { seq: number; entity: string; deleted: boolean }>;
+  rates: Map<string, { currency: string; date: string; rate: string; micro: bigint }>; generated: Set<string>; syncRes: Map<string, Json>; order: number }
+const users = new Map<string, User>(); const byEmail = new Map<string, string>();
+const hhs = new Map<string, HH>();
+
+const token = (uid: string) => { const p = `${uid}.${Date.now() + 86400e3 * 2}`; return `${p}.${createHmac('sha256', SECRET).update(p).digest('hex')}`; };
+function auth(h: string | undefined): User {
+  const m = /^Bearer (.+)$/.exec(h || ''); if (!m) throw new ApiErr(401, 'UNAUTHORIZED');
+  const parts = m[1].split('.'); if (parts.length !== 3) throw new ApiErr(401, 'UNAUTHORIZED');
+  const p = `${parts[0]}.${parts[1]}`;
+  if (createHmac('sha256', SECRET).update(p).digest('hex') !== parts[2] || Number(parts[1]) < Date.now()) throw new ApiErr(401, 'UNAUTHORIZED');
+  const u = users.get(parts[0]); if (!u) throw new ApiErr(401, 'UNAUTHORIZED'); return u;
+}
+function normEmail(e: unknown) { if (!isStr(e)) throw V('email'); const t = e.trim().toLowerCase(); const p = t.split('@'); if (p.length !== 2 || !p[0] || !p[1]) throw V('email'); return t; }
+
+// ---------- деньги ----------
+function conv(h: HH, amount: number, currency: string, date: string): number {
+  if (currency === h.baseCurrency) return amount;
+  const r = rateAt(h, currency, date); if (!r) throw new ApiErr(422, 'RATE_MISSING', 'rate missing', { currency, date });
+  const p = BigInt(amount) * r; const neg = p < 0n; const a = neg ? -p : p;
+  let q = a / 1000000n; if ((a % 1000000n) * 2n >= 1000000n) q += 1n; return Number(neg ? -q : q);
+}
+function rateAt(h: HH, currency: string, date: string): bigint | null {
+  let best: { date: string; micro: bigint } | null = null;
+  for (const r of h.rates.values()) if (r.currency === currency && r.date <= date && (!best || r.date > best.date)) best = r;
+  return best ? best.micro : null;
+}
+/** Проверить курсы для списка (currency,date): ошибка про самую раннюю дату, затем валюту. */
+function needRates(h: HH, need: { currency: string; date: string }[]) {
+  const miss = need.filter(n => n.currency !== h.baseCurrency && !rateAt(h, n.currency, n.date)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.currency < b.currency ? -1 : 1);
+  if (miss.length) throw new ApiErr(422, 'RATE_MISSING', 'rate missing', { currency: miss[0].currency, date: miss[0].date });
+}
+
+// ---------- сущности ----------
+const FIELDS: Record<string, string[]> = {
+  account: ['name', 'currency', 'openingBalance', ...(P2 ? ['archived'] : [])], category: ['name', 'kind'],
+  transaction: ['type', 'date', 'accountId', 'amount', 'splits', 'toAccountId', 'toAmount', 'payee', 'note', 'recurringId', ...(P2 ? ['tags'] : [])],
+  budget: ['month', 'categoryId', 'limit', 'rollover'], recurring: ['template', 'startDate', 'frequency', 'interval', 'endDate', ...(P2 ? ['skipped'] : [])],
+};
+const IMMUTABLE: Record<string, string[]> = { account: ['currency'], category: ['kind'], transaction: ['type', 'recurringId'], budget: ['month', 'categoryId'], recurring: [] };
+const live = (h: HH, kind: string) => [...h.ents.values()].filter(e => e.kind === kind).sort((a, b) => a.order - b.order);
+function get(h: HH, kind: string, id: string): Ent { const e = h.ents.get(id); if (!e || e.kind !== kind) throw NF(`${kind} ${id}`); return e; }
+function pub(h: HH, e: Ent): Json { const d = { id: e.data.id, ...e.data }; if (e.kind === 'account') d.balance = balance(h, e.data.id); return d; }
+function bump(h: HH, id: string, kind: string, deleted: boolean) { h.seq++; h.log.set(id, { seq: h.seq, entity: kind, deleted }); liveNotify(h, { type: 'changes' }); }
+
+function balance(h: HH, accId: string, asOf?: string) {
+  const a = get(h, 'account', accId).data; let b = a.openingBalance;
+  for (const e of h.ents.values()) {
+    if (e.kind !== 'transaction') continue; const t = e.data; if (asOf && t.date > asOf) continue;
+    if (t.accountId === accId) b += t.type === 'income' ? t.amount : -t.amount;
+    if (t.type === 'transfer' && t.toAccountId === accId) b += t.toAmount;
+  }
+  return b;
+}
+
+/** Полная валидация данных сущности (формат → ссылки → семантика). Возвращает нормализованные данные. */
+function validate(h: HH, kind: string, d: Json, selfId: string | null): Json {
+  if (kind === 'account') {
+    const n = name(d.name); if (!isStr(d.currency) || !CUR_RE.test(d.currency)) throw V('currency');
+    const ob = d.openingBalance ?? 0; if (!isInt(ob)) throw V('openingBalance');
+    for (const e of live(h, 'account')) if (e.data.id !== selfId && e.data.name.toLowerCase() === n.toLowerCase()) throw C409('DUPLICATE_NAME');
+    const ar = d.archived ?? false; if (P2 && typeof ar !== 'boolean') throw V('archived');
+    return P2 ? { name: n, currency: d.currency, openingBalance: ob, archived: ar } : { name: n, currency: d.currency, openingBalance: ob };
+  }
+  if (kind === 'category') {
+    const n = name(d.name); if (d.kind !== 'income' && d.kind !== 'expense') throw V('kind');
+    for (const e of live(h, 'category')) if (e.data.id !== selfId && e.data.kind === d.kind && e.data.name.toLowerCase() === n.toLowerCase()) throw C409('DUPLICATE_NAME');
+    return { name: n, kind: d.kind };
+  }
+  if (kind === 'transaction') return validateTx(h, d, true);
+  if (kind === 'budget') {
+    if (!validMonth(d.month)) throw V('month'); if (!isStr(d.categoryId)) throw V('categoryId');
+    if (!isInt(d.limit) || d.limit <= 0) throw V('limit'); const ro = d.rollover ?? false; if (typeof ro !== 'boolean') throw V('rollover');
+    const c = get(h, 'category', d.categoryId); if (c.data.kind !== 'expense') throw V('budget on income');
+    return { month: d.month, categoryId: d.categoryId, limit: d.limit, rollover: ro };
+  }
+  if (kind === 'recurring') {
+    if (!validDate(d.startDate)) throw V('startDate'); if (!['daily', 'weekly', 'monthly'].includes(d.frequency)) throw V('frequency');
+    const iv = d.interval ?? 1; if (!isInt(iv) || iv < 1 || iv > 365) throw V('interval');
+    const end = d.endDate ?? null; if (end !== null && (!validDate(end) || end < d.startDate)) throw V('endDate');
+    if (!d.template || typeof d.template !== 'object') throw V('template');
+    const t = validateTx(h, { ...d.template, date: d.startDate }, true); delete t.date; delete t.recurringId; delete t.tags;
+    const r: Json = { template: t, startDate: d.startDate, frequency: d.frequency, interval: iv, endDate: end };
+    if (P2) { const sk = d.skipped ?? []; if (!Array.isArray(sk) || !sk.every(validDate)) throw V('skipped'); r.skipped = [...new Set(sk as string[])].sort(); }
+    return r;
+  }
+  throw V('entity');
+}
+function validateTx(h: HH, d: Json, _full: boolean): Json {
+  if (!['income', 'expense', 'transfer'].includes(d.type)) throw V('type');
+  if (!validDate(d.date)) throw V('date');
+  if (!isStr(d.accountId)) throw V('accountId');
+  if (!isInt(d.amount) || d.amount <= 0) throw V('amount');
+  const payee = d.payee ?? ''; const note = d.note ?? '';
+  if (!isStr(payee) || payee.length > 100) throw V('payee'); if (!isStr(note) || note.length > 200) throw V('note');
+  let splits: Json[] = d.splits ?? []; let toAccountId = d.toAccountId ?? null; let toAmount = d.toAmount ?? null;
+  let tags: string[] = [];
+  if (P2) { const tg = d.tags ?? []; if (!Array.isArray(tg) || !tg.every(isStr)) throw V('tags'); tags = [...new Set(tg.map((x: string) => x.trim().toLowerCase()))].sort(); if (tags.length > 10 || tags.some(x => x.length < 1 || x.length > 30)) throw V('tags'); }
+  if (!Array.isArray(splits)) throw V('splits');
+  if (d.type === 'transfer') {
+    if (splits.length) throw V('splits on transfer');
+    if (!isStr(toAccountId)) throw V('toAccountId'); if (toAccountId === d.accountId) throw V('same account');
+    if (toAmount !== null && (!isInt(toAmount) || toAmount <= 0)) throw V('toAmount');
+  } else {
+    if (toAccountId !== null || toAmount !== null) throw V('toAccount on non-transfer');
+    if (splits.length < 1 || splits.length > 20) throw V('splits count');
+    const seen = new Set<string>(); let sum = 0;
+    for (const s of splits) {
+      if (!s || !isStr(s.categoryId) || !isInt(s.amount) || s.amount <= 0) throw V('split');
+      if (seen.has(s.categoryId)) throw V('dup split'); seen.add(s.categoryId); sum += s.amount;
+    }
+    if (sum !== d.amount) throw V('split sum');
+    splits = splits.map(s => ({ categoryId: s.categoryId, amount: s.amount }));
+  }
+  const acc = get(h, 'account', d.accountId).data;
+  if (d.type === 'transfer') {
+    const to = get(h, 'account', toAccountId).data;
+    if (to.currency === acc.currency) { if (toAmount === null) toAmount = d.amount; else if (toAmount !== d.amount) throw V('toAmount != amount'); }
+    else if (toAmount === null) throw V('toAmount required');
+  } else for (const s of splits) { const c = get(h, 'category', s.categoryId).data; if (c.kind !== d.type) throw V('category kind'); }
+  const out: Json = { type: d.type, date: d.date, accountId: d.accountId, amount: d.amount, splits, toAccountId, toAmount, payee, note, recurringId: d.recurringId ?? null };
+  if (P2) out.tags = tags;
+  return out;
+}
+
+function create(h: HH, kind: string, d: Json, id?: unknown): Ent {
+  if (id !== undefined && id !== null && (!isStr(id) || (kind !== 'budget' && !UUID_RE.test(id)))) throw V('id');
+  const data = validate(h, kind, d, null);
+  if (kind === 'account' || kind === 'recurring') limitCheck(h, kind === 'account' ? 'accounts' : 'recurring', live(h, kind).length + 1);
+  if (kind === 'transaction') data.recurringId = d.__recurringId ?? null;
+  if (P2 && kind === 'transaction' && [data.accountId, data.toAccountId].some(a => a && h.ents.get(a)?.data.archived)) throw ARCH();
+  let eid = isStr(id) ? id : randomUUID();
+  if (kind === 'budget') { const bid = `${data.month}:${data.categoryId}`; if (isStr(id) && id !== bid) throw V('budget id'); eid = bid; }
+  if (h.usedIds.has(eid) && !(kind === 'budget' && !h.ents.has(eid))) throw C409('ID_TAKEN');
+  h.usedIds.add(eid);
+  const e: Ent = { kind, data: { id: eid, ...data, version: 1 }, fieldVer: Object.fromEntries(FIELDS[kind].map(f => [f, 1])), order: ++h.order };
+  h.ents.set(eid, e); bump(h, eid, kind, false); return e;
+}
+/** Применить патч (уже отфильтрованный по полям). Возвращает изменённые поля. */
+function applyPatch(h: HH, e: Ent, patch: Json): string[] {
+  const kind = e.kind; const cur = e.data;
+  for (const f of IMMUTABLE[kind]) if (f in patch && JSON.stringify(patch[f]) !== JSON.stringify(cur[f])) throw V(`${f} immutable`);
+  const merged: Json = { ...cur };
+  for (const f of FIELDS[kind]) if (f in patch && !IMMUTABLE[kind].includes(f)) merged[f] = patch[f];
+  if (kind === 'transaction' && merged.type === 'transfer' && !('toAmount' in patch) && 'amount' in patch) {
+    const a = h.ents.get(merged.accountId)?.data; const t = h.ents.get(merged.toAccountId)?.data;
+    if (a && t && a.currency === t.currency) merged.toAmount = merged.amount;
+  }
+  const v = validate(h, kind, merged, cur.id);
+  if (kind === 'transaction') v.recurringId = cur.recurringId;
+  if (P2 && kind === 'transaction') for (const f of ['accountId', 'toAccountId']) if (v[f] && v[f] !== cur[f] && h.ents.get(v[f])?.data.archived) throw ARCH();
+  const changed = FIELDS[kind].filter(f => JSON.stringify(v[f]) !== JSON.stringify(cur[f]));
+  if (!changed.length) return [];
+  const nv = cur.version + 1; e.data = { id: cur.id, ...v, version: nv };
+  for (const f of changed) e.fieldVer[f] = nv;
+  bump(h, cur.id, kind, false); return changed;
+}
+function remove(h: HH, e: Ent) {
+  const id = e.data.id;
+  if (e.kind === 'account') {
+    for (const x of h.ents.values()) if ((x.kind === 'transaction' && (x.data.accountId === id || x.data.toAccountId === id)) || (x.kind === 'recurring' && (x.data.template.accountId === id || x.data.template.toAccountId === id))) throw C409('IN_USE');
+  }
+  if (e.kind === 'category') {
+    for (const x of h.ents.values()) if ((x.kind === 'transaction' && x.data.splits.some((s: Json) => s.categoryId === id)) || (x.kind === 'recurring' && x.data.template.splits.some((s: Json) => s.categoryId === id))) throw C409('IN_USE');
+    for (const x of [...h.ents.values()]) if (x.kind === 'budget' && x.data.categoryId === id) { h.ents.delete(x.data.id); bump(h, x.data.id, 'budget', true); }
+  }
+  h.ents.delete(id); bump(h, id, e.kind, true);
+}
+
+// ---------- вычисления ----------
+function txList(h: HH, q: URLSearchParams) {
+  for (const k of ['from', 'to']) if (q.get(k) !== null && !validDate(q.get(k))) throw V(k);
+  const lim = q.get('limit') === null ? 1000 : Number(q.get('limit')); const off = q.get('offset') === null ? 0 : Number(q.get('offset'));
+  if (!Number.isInteger(lim) || lim < 0 || lim > 1000 || !Number.isInteger(off) || off < 0) throw V('limit/offset');
+  const acc = q.get('accountId'), from = q.get('from'), to = q.get('to'), cat = q.get('categoryId'); const tag = P2 && q.get('tag') !== null ? q.get('tag')!.trim().toLowerCase() : null;
+  return live(h, 'transaction').filter(e => {
+    const t = e.data;
+    if (acc && t.accountId !== acc && t.toAccountId !== acc) return false;
+    if (from && t.date < from) return false; if (to && t.date > to) return false;
+    if (cat && !t.splits.some((s: Json) => s.categoryId === cat)) return false; if (tag !== null && !t.tags.includes(tag)) return false; return true;
+  }).sort((a, b) => a.data.date < b.data.date ? 1 : a.data.date > b.data.date ? -1 : b.order - a.order).slice(off, off + lim).map(e => pub(h, e));
+}
+function spent(h: HH, month: string, catId: string) {
+  const txs = live(h, 'transaction').filter(e => e.data.type === 'expense' && e.data.date.startsWith(month + '-'));
+  const need = txs.filter(e => e.data.splits.some((s: Json) => s.categoryId === catId)).map(e => ({ currency: h.ents.get(e.data.accountId)!.data.currency, date: e.data.date }));
+  needRates(h, need);
+  let sum = 0;
+  for (const e of txs) for (const s of e.data.splits) if (s.categoryId === catId) sum += conv(h, s.amount, h.ents.get(e.data.accountId)!.data.currency, e.data.date);
+  return sum;
+}
+function budgetStatus(h: HH, month: string, catId: string): Json {
+  const b = h.ents.get(`${month}:${catId}`)!.data; const prev = h.ents.get(`${addMonths(month, -1)}:${catId}`);
+  const carryIn = prev && prev.data.rollover ? budgetStatus(h, addMonths(month, -1), catId).remaining : 0;
+  const sp = spent(h, month, catId); const available = b.limit + carryIn; const remaining = available - sp;
+  return { ...b, spent: sp, carryIn, available, remaining, over: remaining < 0 };
+}
+function monthRange(q: URLSearchParams) {
+  const from = q.get('from'), to = q.get('to'); if (!validMonth(from) || !validMonth(to)) throw V('month');
+  const n = monthsBetween(from, to); if (n < 0 || n >= 120) throw V('range'); return Array.from({ length: n + 1 }, (_, i) => addMonths(from, i));
+}
+function cashflow(h: HH, months: string[]) {
+  const txs = live(h, 'transaction').filter(e => e.data.type !== 'transfer' && e.data.date >= months[0] + '-01' && e.data.date <= monthEnd(months[months.length - 1]));
+  needRates(h, txs.map(e => ({ currency: h.ents.get(e.data.accountId)!.data.currency, date: e.data.date })));
+  const m = new Map(months.map(x => [x, { month: x, income: 0, expense: 0, net: 0 }]));
+  for (const e of txs) { const r = m.get(e.data.date.slice(0, 7))!; const v = conv(h, e.data.amount, h.ents.get(e.data.accountId)!.data.currency, e.data.date); if (e.data.type === 'income') r.income += v; else r.expense += v; }
+  for (const r of m.values()) r.net = r.income - r.expense; return [...m.values()];
+}
+function networth(h: HH, months: string[]) {
+  const accs = live(h, 'account'); const need: { currency: string; date: string }[] = []; const bals = new Map<string, number>();
+  for (const m of months) for (const a of accs) { const b = balance(h, a.data.id, monthEnd(m)); bals.set(`${m}|${a.data.id}`, b); if (b !== 0) need.push({ currency: a.data.currency, date: monthEnd(m) }); }
+  needRates(h, need);
+  return months.map(m => ({ month: m, value: accs.reduce((s, a) => { const b = bals.get(`${m}|${a.data.id}`)!; return s + (b === 0 ? 0 : conv(h, b, a.data.currency, monthEnd(m))); }, 0) }));
+}
+
+// ---------- регулярные ----------
+function occurrences(r: Json, until: string): string[] {
+  const out: string[] = []; const [y, m, d] = r.startDate.split('-').map(Number);
+  for (let k = 0; k < 100000; k++) {
+    let ds: string;
+    if (r.frequency === 'monthly') { const mm = addMonths(`${pad(y, 4)}-${pad(m)}`, k * r.interval); const [yy, mo] = mm.split('-').map(Number); ds = `${mm}-${pad(Math.min(d, daysIn(yy, mo)))}`; }
+    else { const dt = new Date(Date.UTC(y, m - 1, d + k * r.interval * (r.frequency === 'weekly' ? 7 : 1))); ds = dt.toISOString().slice(0, 10); }
+    if (ds > until || (r.endDate && ds > r.endDate)) break; out.push(ds);
+  }
+  return out;
+}
+function runRecurring(h: HH, until: string) {
+  const todo: { date: string; ord: number; r: Json }[] = [];
+  for (const e of live(h, 'recurring')) {
+    if (P2 && [e.data.template.accountId, e.data.template.toAccountId].some((a: string) => a && h.ents.get(a)?.data.archived)) continue;
+    for (const ds of occurrences(e.data, until)) if (!h.generated.has(`${e.data.id}|${ds}`) && !(P2 && e.data.skipped.includes(ds))) todo.push({ date: ds, ord: e.order, r: e.data });
+  }
+  todo.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.ord - b.ord);
+  return todo.map(t => { h.generated.add(`${t.r.id}|${t.date}`); return pub(h, create(h, 'transaction', { ...t.r.template, date: t.date, __recurringId: t.r.id })); });
+}
+
+// ---------- импорт ----------
+function parseCsv(s: string): { line: number; fields: string[] }[] {
+  const recs: { line: number; fields: string[] }[] = []; let i = 0, line = 1;
+  while (i < s.length) {
+    const start = line; const fields: string[] = []; let f = ''; let inQ = false; let quotedField = false;
+    for (;;) {
+      if (i >= s.length) { fields.push(f); break; }
+      const ch = s[i];
+      if (inQ) { if (ch === '"') { if (s[i + 1] === '"') { f += '"'; i += 2; continue; } inQ = false; i++; continue; } if (ch === '\n') line++; f += ch; i++; continue; }
+      if (ch === '"' && f === '' && !quotedField) { inQ = true; quotedField = true; i++; continue; }
+      if (ch === ',') { fields.push(f); f = ''; quotedField = false; i++; continue; }
+      if (ch === '\r' && s[i + 1] === '\n') { i++; continue; }
+      if (ch === '\n') { fields.push(f); i++; line++; break; }
+      f += ch; i++;
+    }
+    if (!(fields.length === 1 && fields[0] === '' )) recs.push({ line: start, fields });
+  }
+  return recs;
+}
+function importCsv(h: HH, accId: string, b: Json) {
+  const acc = get(h, 'account', accId);
+  if (P2 && acc.data.archived) throw ARCH();
+  if (!isStr(b.csv) || !isStr(b.incomeCategoryId) || !isStr(b.expenseCategoryId)) throw V('body');
+  const ic = get(h, 'category', b.incomeCategoryId).data, ec = get(h, 'category', b.expenseCategoryId).data;
+  if (ic.kind !== 'income' || ec.kind !== 'expense') throw V('category kind');
+  const recs = parseCsv(b.csv); if (!recs.length || recs[0].fields.map(x => x.toLowerCase()).join(',') !== 'date,amount,payee,note') throw V('header');
+  const rows = recs.slice(1); if (rows.length > 10000) throw V('too many rows'); limitCheck(h, 'importRows', rows.length);
+  const errors: Json[] = []; const good: { date: string; cents: number; payee: string; note: string; key: string }[] = [];
+  for (const r of rows) {
+    const [date, amount, payee, note] = r.fields;
+    if (r.fields.length !== 4) { errors.push({ line: r.line, message: 'expected 4 fields' }); continue; }
+    if (!validDate(date)) { errors.push({ line: r.line, message: 'bad date' }); continue; }
+    const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(amount); if (!m) { errors.push({ line: r.line, message: 'bad amount' }); continue; }
+    const cents = (Number(m[2]) * 100 + Number((m[3] || '').padEnd(2, '0'))) * (m[1] ? -1 : 1);
+    if (cents === 0) { errors.push({ line: r.line, message: 'zero amount' }); continue; }
+    if (payee.length > 100 || note.length > 200) { errors.push({ line: r.line, message: 'too long' }); continue; }
+    good.push({ date, cents, payee, note, key: `${date}|${cents}|${payee.trim().toLowerCase()}` });
+  }
+  const existing = new Map<string, number>();
+  for (const e of live(h, 'transaction')) if (e.data.accountId === accId && e.data.type !== 'transfer') {
+    const k = `${e.data.date}|${e.data.type === 'expense' ? -e.data.amount : e.data.amount}|${e.data.payee.trim().toLowerCase()}`; existing.set(k, (existing.get(k) || 0) + 1);
+  }
+  const fileCount = new Map<string, number>(); for (const g of good) fileCount.set(g.key, (fileCount.get(g.key) || 0) + 1);
+  const seen = new Map<string, number>(); let imported = 0;
+  for (const g of good) {
+    const idx = (seen.get(g.key) || 0) + 1; seen.set(g.key, idx);
+    const skip = (fileCount.get(g.key)! - Math.max(0, fileCount.get(g.key)! - (existing.get(g.key) || 0)));
+    if (idx <= skip) continue;
+    const type = g.cents < 0 ? 'expense' : 'income'; const amt = Math.abs(g.cents);
+    create(h, 'transaction', { type, date: g.date, accountId: acc.data.id, amount: amt, payee: g.payee, note: g.note, splits: [{ categoryId: type === 'expense' ? ec.id : ic.id, amount: amt }] }); imported++;
+  }
+  return { imported, duplicates: good.length - imported, errors };
+}
+
+// ---------- синхронизация ----------
+function syncOp(h: HH, role: string, o: Json): Json {
+  const res = (status: string, entity: Json, extra: Json = {}) => ({ opId: o.opId, status, ...extra, entity });
+  const cur = () => { const e = h.ents.get(o.id); return e && e.kind === o.entity ? pub(h, e) : null; };
+  try {
+    if (!o || !isStr(o.opId) || !FIELDS[o.entity] || !['create', 'update', 'delete'].includes(o.action) || !isStr(o.id)) throw V('op');
+    if (role === 'viewer') throw new ApiErr(403, 'FORBIDDEN');
+    if (o.action === 'create') return res('applied', pub(h, create(h, o.entity, o.data || {}, o.id)));
+    if (!isInt(o.baseVersion)) throw V('baseVersion');
+    const e = h.ents.get(o.id);
+    if (o.action === 'delete') { if (!e || e.kind !== o.entity) return res('applied', null); remove(h, e); return res('applied', null); }
+    if (!e || e.kind !== o.entity) throw NF();
+    if (o.baseVersion > e.data.version) throw V('baseVersion ahead');
+    const patch: Json = {}; const conflicts: string[] = []; const d = o.data || {};
+    for (const f of Object.keys(d)) {
+      if (!FIELDS[o.entity].includes(f)) continue;
+      if (e.fieldVer[f] > o.baseVersion) conflicts.push(f); else patch[f] = d[f];
+    }
+    applyPatch(h, e, patch);
+    return conflicts.length ? res('merged', pub(h, e), { conflicts }) : res('applied', pub(h, e));
+  } catch (x) {
+    if (!(x instanceof ApiErr)) throw x;
+    return res('rejected', cur(), { code: x.code });
+  }
+}
+
+// ---------- HTTP ----------
+function member(h: HH | undefined, u: User) { const m = h?.members.find(x => x.userId === u.id); if (!h || !m) throw NF('household'); return m.role; }
+const writer = (role: string) => { if (role === 'viewer') throw new ApiErr(403, 'FORBIDDEN'); };
+function baseVer(e: Ent, v: unknown) { if (v === undefined || v === null) return; const n = Number(v); if (!Number.isInteger(n)) throw V('baseVersion'); if (n !== e.data.version) throw new ApiErr(409, 'VERSION_CONFLICT', 'version', { entity: null }); }
+
+async function route(method: string, path: string, q: URLSearchParams, body: Json, authz: string | undefined): Promise<[number, Json]> {
+  if (path === '/api/health' && method === 'GET') return [200, { ok: true }];
+  if (path === '/api/auth/register' && method === 'POST') {
+    const email = normEmail(body?.email); if (!isStr(body.password) || body.password.length < 8) throw V('password');
+    if (byEmail.has(email)) throw C409('EMAIL_TAKEN');
+    const u = { id: randomUUID(), email, password: body.password }; users.set(u.id, u); byEmail.set(email, u.id);
+    return [201, { user: { id: u.id, email }, token: token(u.id) }];
+  }
+  if (path === '/api/auth/login' && method === 'POST') {
+    const u = isStr(body?.email) ? users.get(byEmail.get(body.email.trim().toLowerCase()) || '') : undefined;
+    if (!u || u.password !== body.password) throw new ApiErr(401, 'UNAUTHORIZED'); return [200, { user: { id: u.id, email: u.email }, token: token(u.id) }];
+  }
+  const u = auth(authz);
+  if (path === '/api/me' && method === 'GET') return [200, { user: { id: u.id, email: u.email }, households: [...hhs.values()].filter(h => h.members.some(m => m.userId === u.id)).map(h => ({ id: h.id, name: h.name, baseCurrency: h.baseCurrency, role: h.members.find(m => m.userId === u.id)!.role })) }];
+  if (path === '/api/households' && method === 'POST') {
+    const n = name(body?.name); if (!isStr(body.baseCurrency) || !CUR_RE.test(body.baseCurrency)) throw V('currency');
+    const h: HH = { id: randomUUID(), name: n, baseCurrency: body.baseCurrency, members: [{ userId: u.id, role: 'owner' }], seq: 0, ents: new Map(), usedIds: new Set(), log: new Map(), rates: new Map(), generated: new Set(), syncRes: new Map(), order: 0 };
+    hhs.set(h.id, h); return [201, { id: h.id, name: n, baseCurrency: h.baseCurrency, role: 'owner' }];
+  }
+  const m = /^\/api\/households\/([^/]+)(\/.*)?$/.exec(path); if (!m) throw NF('route');
+  const h = hhs.get(m[1]); const role = member(h, u); const hh = h!; const p = m[2] || ''; const seg = p.split('/').filter(Boolean);
+  const R = (s: number, b: Json): [number, Json] => [s, b];
+  if (p === '' && method === 'GET') return R(200, { id: hh.id, name: hh.name, baseCurrency: hh.baseCurrency, role });
+  // участники
+  if (seg[0] === 'members') {
+    const out = (x: { userId: string; role: string }) => ({ userId: x.userId, email: users.get(x.userId)!.email, role: x.role });
+    if (seg.length === 1 && method === 'GET') return R(200, hh.members.map(out));
+    if (role !== 'owner') throw new ApiErr(403, 'FORBIDDEN');
+    if (seg.length === 1 && method === 'POST') {
+      const email = normEmail(body?.email); if (body.role !== 'editor' && body.role !== 'viewer') throw V('role');
+      const uid = byEmail.get(email); if (!uid) throw NF('user'); if (hh.members.some(x => x.userId === uid)) throw C409('ALREADY_MEMBER'); limitCheck(hh, 'members', hh.members.length + 1);
+      const x = { userId: uid, role: body.role }; hh.members.push(x); return R(201, out(x));
+    }
+    const x = hh.members.find(y => y.userId === seg[1]); if (!x) throw NF('member');
+    if (method === 'PATCH') { if (x.role === 'owner' || (body?.role !== 'editor' && body?.role !== 'viewer')) throw V('role'); x.role = body.role; return R(200, out(x)); }
+    if (method === 'DELETE') { if (x.role === 'owner') throw V('owner'); hh.members = hh.members.filter(y => y !== x); liveKick(hh, x.userId); return R(204, null); }
+  }
+  const kindOf: Record<string, string> = { accounts: 'account', categories: 'category', transactions: 'transaction', recurring: 'recurring' };
+  if (seg[0] === 'transactions' && seg.length === 1 && method === 'GET') return R(200, txList(hh, q));
+  if (P2 && seg[0] === 'recurring' && seg.length === 3 && seg[2] === 'skip' && method === 'POST') {
+    writer(role); const e = get(hh, 'recurring', seg[1]); if (!validDate(body?.date)) throw V('date');
+    if (!occurrences(e.data, body.date).includes(body.date)) throw V('not an occurrence');
+    applyPatch(hh, e, { skipped: [...e.data.skipped, body.date] }); return R(200, pub(hh, e));
+  }
+  if (seg[0] === 'recurring' && seg[1] === 'run' && method === 'POST') { writer(role); if (!validDate(body?.until)) throw V('until'); return R(200, { created: runRecurring(hh, body.until) }); }
+  if (seg[0] === 'accounts' && seg.length === 3 && seg[2] === 'balance' && method === 'GET') {
+    const asOf = q.get('asOf'); if (asOf !== null && !validDate(asOf)) throw V('asOf'); const a = get(hh, 'account', seg[1]);
+    return R(200, { accountId: a.data.id, currency: a.data.currency, balance: balance(hh, a.data.id, asOf ?? undefined) });
+  }
+  if (seg[0] === 'accounts' && seg.length === 3 && seg[2] === 'import' && method === 'POST') { writer(role); return R(200, importCsv(hh, seg[1], body || {})); }
+  if (kindOf[seg[0]]) {
+    const kind = kindOf[seg[0]];
+    if (seg.length === 1 && method === 'GET') return R(200, live(hh, kind).filter(e => !(P2 && kind === 'account' && e.data.archived && q.get('includeArchived') !== 'true')).map(e => pub(hh, e)));
+    if (seg.length === 1 && method === 'POST') { writer(role); return R(201, pub(hh, create(hh, kind, body || {}, body?.id))); }
+    if (seg.length === 2) {
+      if (method === 'GET') return R(200, pub(hh, get(hh, kind, seg[1])));
+      writer(role); const e = get(hh, kind, seg[1]);
+      try {
+        if (method === 'PATCH' && kind !== 'recurring') { baseVer(e, body?.baseVersion); if (kind === 'transaction' && body && 'type' in body) throw V('type immutable'); const pt = { ...(body || {}) }; delete pt.baseVersion; delete pt.id; delete pt.version; applyPatch(hh, e, pt); return R(200, pub(hh, e)); }
+        if (method === 'DELETE') { baseVer(e, q.get('baseVersion') ?? undefined); remove(hh, e); return R(204, null); }
+      } catch (x) { if (x instanceof ApiErr && x.code === 'VERSION_CONFLICT') x.extra = { entity: pub(hh, e) }; throw x; }
+    }
+  }
+  if (seg[0] === 'rates') {
+    if (seg.length === 1 && method === 'GET') return R(200, [...hh.rates.values()].sort((a, b) => a.currency < b.currency ? -1 : a.currency > b.currency ? 1 : a.date < b.date ? -1 : 1).map(r => ({ currency: r.currency, date: r.date, rate: r.rate })));
+    writer(role); const [cur, date] = [seg[1], seg[2]];
+    if (!CUR_RE.test(cur || '') || !validDate(date) || cur === hh.baseCurrency) throw V('rate key');
+    if (method === 'PUT') {
+      const r = body?.rate; if (!isStr(r)) throw V('rate'); const mm = /^(\d+)(?:\.(\d{1,6}))?$/.exec(r); if (!mm) throw V('rate');
+      const micro = BigInt(mm[1]) * 1000000n + BigInt((mm[2] || '').padEnd(6, '0')); if (micro <= 0n) throw V('rate');
+      const str = `${BigInt(mm[1])}.${(mm[2] || '').padEnd(6, '0')}`; hh.rates.set(`${cur}|${date}`, { currency: cur, date, rate: str, micro });
+      return R(200, { currency: cur, date, rate: str });
+    }
+    if (method === 'DELETE') { if (!hh.rates.delete(`${cur}|${date}`)) throw NF('rate'); return R(204, null); }
+  }
+  if (seg[0] === 'budgets') {
+    if (seg.length === 1 && method === 'GET') { const mo = q.get('month'); if (!validMonth(mo)) throw V('month');
+      return R(200, live(hh, 'budget').filter(e => e.data.month === mo).sort((a, b) => { const na = hh.ents.get(a.data.categoryId)!.data.name.toLowerCase(), nb = hh.ents.get(b.data.categoryId)!.data.name.toLowerCase(); return na < nb ? -1 : na > nb ? 1 : a.data.categoryId < b.data.categoryId ? -1 : 1; }).map(e => budgetStatus(hh, mo, e.data.categoryId))); }
+    writer(role); const [mo, cat] = [seg[1], seg[2]]; if (!validMonth(mo)) throw V('month'); const id = `${mo}:${cat}`;
+    if (method === 'PUT') { const ex = hh.ents.get(id); if (ex) { applyPatch(hh, ex, { limit: body?.limit, rollover: body?.rollover ?? false }); return R(200, pub(hh, ex)); } return R(200, pub(hh, create(hh, 'budget', { month: mo, categoryId: cat, limit: body?.limit, rollover: body?.rollover }))); }
+    if (method === 'DELETE') { const ex = hh.ents.get(id); if (!ex) throw NF('budget'); baseVer(ex, q.get('baseVersion') ?? undefined); remove(hh, ex); return R(204, null); }
+  }
+  if (seg[0] === 'reports' && method === 'GET') {
+    if (seg[1] === 'cashflow') return R(200, { baseCurrency: hh.baseCurrency, months: cashflow(hh, monthRange(q)) });
+    if (seg[1] === 'networth') return R(200, { baseCurrency: hh.baseCurrency, months: networth(hh, monthRange(q)) });
+    if (P2 && seg[1] === 'tags') { const mo = q.get('month'); if (!validMonth(mo)) throw V('month');
+      const txs = live(hh, 'transaction').filter(e => e.data.type === 'expense' && e.data.date.startsWith(mo + '-') && e.data.tags.length);
+      needRates(hh, txs.map(e => ({ currency: hh.ents.get(e.data.accountId)!.data.currency, date: e.data.date })));
+      const m = new Map<string, number>(); for (const e of txs) { const v = conv(hh, e.data.amount, hh.ents.get(e.data.accountId)!.data.currency, e.data.date); for (const t of e.data.tags) m.set(t, (m.get(t) || 0) + v); }
+      const tags = [...m.entries()].filter(([, v]) => v > 0).map(([tag, spent]) => ({ tag, spent })).sort((a, b) => b.spent - a.spent || (a.tag < b.tag ? -1 : 1));
+      return R(200, { baseCurrency: hh.baseCurrency, tags }); }
+    if (seg[1] === 'categories') { const mo = q.get('month'); if (!validMonth(mo)) throw V('month');
+      const cats = live(hh, 'category').filter(e => e.data.kind === 'expense').map(e => ({ categoryId: e.data.id, name: e.data.name, spent: spent(hh, mo, e.data.id) })).filter(x => x.spent > 0);
+      cats.sort((a, b) => b.spent - a.spent || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)); return R(200, { baseCurrency: hh.baseCurrency, categories: cats }); }
+  }
+  if (seg[0] === 'changes' && method === 'GET') {
+    const since = Number(q.get('since') ?? 0); if (!Number.isInteger(since) || since < 0) throw V('since');
+    const ch = [...hh.log.entries()].filter(([, v]) => v.seq > since).sort((a, b) => a[1].seq - b[1].seq)
+      .map(([id, v]) => ({ seq: v.seq, entity: v.entity, id, deleted: v.deleted, data: v.deleted ? null : pub(hh, hh.ents.get(id)!) }));
+    return R(200, { cursor: hh.seq, changes: ch });
+  }
+  if (seg[0] === 'sync' && method === 'POST') {
+    if (!isStr(body?.clientId) || !Array.isArray(body.ops) || body.ops.length > 500) throw V('sync body');
+    const results = body.ops.map((o: Json) => { const key = `${body.clientId}|${o?.opId}`; if (hh.syncRes.has(key)) return hh.syncRes.get(key); const r = syncOp(hh, role, o); hh.syncRes.set(key, r); return r; });
+    return R(200, { results, cursor: hh.seq });
+  }
+  throw NF('route');
+}
+
+// ======================= v3: подписки, ассистент, live =======================
+const PAYBILL = process.env.PAYBILL_URL || '', PB_KEY = process.env.PAYBILL_KEY || '', WH_SECRET = process.env.PAYBILL_WEBHOOK_SECRET || '';
+const LLM = process.env.LLM_BASE_URL || '', LLM_KEY = process.env.LLM_API_KEY || '', LLM_MODEL = process.env.LLM_MODEL || 'claude-test';
+const LIMITS: Record<string, Record<string, number | null>> = {
+  free: { members: 2, accounts: 5, recurring: 2, importRows: 500, assistantMessages: 0 },
+  plus: { members: 5, accounts: null, recurring: null, importRows: 10000, assistantMessages: 50 },
+  family: { members: 10, accounts: null, recurring: null, importRows: 10000, assistantMessages: 500 },
+};
+interface Bill { customerId: string | null; sub: Json | null; seen: Set<string>; usage: Map<string, number> }
+const bills = new Map<string, Bill>();
+const bill = (h: HH): Bill => { if (!bills.has(h.id)) bills.set(h.id, { customerId: null, sub: null, seen: new Set(), usage: new Map() }); return bills.get(h.id)!; };
+function effPlan(h: HH): string {
+  const s = bill(h).sub; if (!s) return 'free';
+  if (s.status === 'canceled') return 'free';
+  if (s.cancelAtPeriodEnd && Date.parse(s.currentPeriodEnd) <= Date.now()) return 'free';
+  if (s.status === 'active') return s.plan;
+  if (s.status === 'past_due') return s.pastDueSince && Date.now() - Date.parse(s.pastDueSince) <= 7 * 86400e3 ? s.plan : 'free';
+  return 'free';
+}
+function limitCheck(h: HH, name: string, want: number) {
+  const max = LIMITS[effPlan(h)][name]; if (max === null) return;
+  if (name === 'assistantMessages' && max === 0) throw new ApiErr(402, 'PLAN_REQUIRED', 'plan required');
+  if (want > max) throw new ApiErr(402, 'PLAN_LIMIT', 'plan limit', { limit: name, max });
+}
+const month = () => new Date().toISOString().slice(0, 7);
+function billingView(h: HH) {
+  const b = bill(h); const pl = effPlan(h); const L = LIMITS[pl];
+  return { plan: pl, status: b.sub ? b.sub.status : 'none', currentPeriodEnd: b.sub?.currentPeriodEnd ?? null, cancelAtPeriodEnd: b.sub?.cancelAtPeriodEnd ?? false, subscriptionId: b.sub?.id ?? null,
+    usage: { members: h.members.length, accounts: live(h, 'account').length, recurring: live(h, 'recurring').length, assistantMessages: b.usage.get(month()) || 0 },
+    limits: { members: L.members, accounts: L.accounts, recurring: L.recurring, assistantMessages: L.assistantMessages, importRows: L.importRows } };
+}
+function applySub(h: HH, s: Json) { const b = bill(h); if (b.sub && b.sub.id === s.id && s.version <= b.sub.version) return false; b.sub = { ...s }; liveNotify(h, { type: 'billing' }); return true; }
+async function pb(method: string, path: string, body: Json | undefined, idemKey?: string): Promise<Json> {
+  let last: unknown = null;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(PAYBILL + path, { method, headers: { Authorization: `Bearer ${PB_KEY}`, 'Content-Type': 'application/json', ...(idemKey ? { 'Idempotency-Key': idemKey } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+      if (r.status >= 500) { last = r.status; continue; }
+      const j = await r.json(); if (!r.ok) throw new ApiErr(502, 'PAYBILL_ERROR', JSON.stringify(j)); return j;
+    } catch (e) { if (e instanceof ApiErr) throw e; last = e; }
+  }
+  throw new ApiErr(502, 'PAYBILL_ERROR', String(last));
+}
+function webhook(raw: string, sigHeader: string | undefined): [number, Json] {
+  const m = /^t=(\d+),v1=([0-9a-f]+)$/.exec(sigHeader || ''); const bad: [number, Json] = [400, { error: { code: 'BAD_SIGNATURE', message: 'bad signature' } }];
+  if (!m) return bad;
+  const t = Number(m[1]); if (Math.abs(Date.now() / 1000 - t) > 300) return bad;
+  const exp = createHmac('sha256', WH_SECRET).update(`${t}.${raw}`).digest('hex');
+  if (exp.length !== m[2].length || !timingSafeEqual(Buffer.from(exp), Buffer.from(m[2]))) return bad;
+  let ev: Json; try { ev = JSON.parse(raw); } catch { return bad; }
+  const s = ev?.data?.subscription; const h = s ? hhs.get(s.reference) : undefined;
+  if (!h || !['subscription.created', 'subscription.updated', 'subscription.deleted'].includes(ev.type)) return [200, { ok: true }];
+  const b = bill(h); if (b.seen.has(ev.id)) return [200, { ok: true }]; b.seen.add(ev.id);
+  applySub(h, s); return [200, { ok: true }];
+}
+
+// ---- live (WebSocket без зависимостей) ----
+const lives = new Map<string, Set<{ sock: Socket; userId: string }>>();
+const pendingNotify = new Map<string, NodeJS.Timeout>();
+function wsFrame(text: string) { const p = Buffer.from(text); const hdr = p.length < 126 ? Buffer.from([0x81, p.length]) : Buffer.from([0x81, 126, p.length >> 8, p.length & 255]); return Buffer.concat([hdr, p]); }
+function liveNotify(h: HH, msg: Json) {
+  if (msg.type === 'billing') { for (const c of lives.get(h.id) || []) c.sock.write(wsFrame(JSON.stringify({ type: 'billing' }))); return; }
+  if (pendingNotify.has(h.id)) return;
+  pendingNotify.set(h.id, setTimeout(() => { pendingNotify.delete(h.id); for (const c of lives.get(h.id) || []) c.sock.write(wsFrame(JSON.stringify({ type: 'changes', cursor: h.seq }))); }, 50));
+}
+function liveKick(h: HH, userId: string) { for (const c of [...(lives.get(h.id) || [])]) if (c.userId === userId) { c.sock.write(Buffer.from([0x88, 2, 0x11, 0x34])); c.sock.end(); lives.get(h.id)!.delete(c); } }
+function liveUpgrade(req: http.IncomingMessage, sock: Socket) {
+  const url = new URL(req.url || '/', 'http://x'); const m = /^\/api\/households\/([^/]+)\/live$/.exec(url.pathname);
+  const fail = (code: number) => { sock.end(`HTTP/1.1 ${code} ${code === 401 ? 'Unauthorized' : 'Not Found'}\r\nConnection: close\r\n\r\n`); };
+  if (!m) return fail(404);
+  let u: User; try { u = auth(`Bearer ${url.searchParams.get('token') || ''}`); } catch { return fail(401); }
+  const h = hhs.get(m[1]); if (!h || !h.members.some(x => x.userId === u.id)) return fail(404);
+  const acc = createHash('sha1').update(String(req.headers['sec-websocket-key']) + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+  sock.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${acc}\r\n\r\n`);
+  const c = { sock, userId: u.id }; if (!lives.has(h.id)) lives.set(h.id, new Set()); lives.get(h.id)!.add(c);
+  sock.on('data', (d: Buffer) => { if ((d[0] & 0x0f) === 0x8) { sock.end(); lives.get(h.id)?.delete(c); } });
+  sock.on('close', () => lives.get(h.id)?.delete(c)); sock.on('error', () => lives.get(h.id)?.delete(c));
+}
+
+// ---- ассистент ----
+const TOOLS = [
+  { name: 'list_accounts', description: 'List accounts with balances', input_schema: { type: 'object', properties: {} } },
+  { name: 'get_balance', description: 'Balance of an account', input_schema: { type: 'object', properties: { accountId: { type: 'string' }, asOf: { type: 'string' } }, required: ['accountId'] } },
+  { name: 'search_transactions', description: 'Search transactions', input_schema: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' }, accountId: { type: 'string' }, categoryId: { type: 'string' }, text: { type: 'string' }, limit: { type: 'integer' } } } },
+  { name: 'cashflow_report', description: 'Monthly cashflow', input_schema: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } }, required: ['from', 'to'] } },
+  { name: 'budget_status', description: 'Budgets of a month', input_schema: { type: 'object', properties: { month: { type: 'string' } }, required: ['month'] } },
+  { name: 'create_transaction', description: 'Propose a new transaction (needs user confirmation)', input_schema: { type: 'object', properties: { type: { type: 'string' }, accountId: { type: 'string' }, amount: { type: 'integer' }, date: { type: 'string' } }, required: ['type', 'accountId', 'amount', 'date'] } },
+];
+interface Conv { id: string; hid: string; userId: string; createdAt: string; msgs: Json[]; llm: Json[]; busy: boolean; actions: Map<string, Json>; outcomes: string[] }
+const convs = new Map<string, Conv>();
+function runTool(h: HH, role: string, conv: Conv, name: string, input: Json): [Json, boolean] {
+  const E = (code: string): [Json, boolean] => [{ error: { code } }, true];
+  try {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return E('VALIDATION');
+    if (name === 'list_accounts') return [live(h, 'account').map(e => ({ id: e.data.id, name: e.data.name, currency: e.data.currency, balance: balance(h, e.data.id) })), false];
+    if (name === 'get_balance') { if (!isStr(input.accountId)) return E('VALIDATION'); if (input.asOf !== undefined && !validDate(input.asOf)) return E('VALIDATION'); const a = get(h, 'account', input.accountId); return [{ accountId: a.data.id, currency: a.data.currency, balance: balance(h, a.data.id, input.asOf) }, false]; }
+    if (name === 'search_transactions') {
+      const q = new URLSearchParams(); for (const k of ['from', 'to', 'accountId', 'categoryId']) if (input[k] !== undefined) { if (!isStr(input[k])) return E('VALIDATION'); q.set(k, input[k]); }
+      const lim = input.limit ?? 20; if (!isInt(lim) || lim < 1 || lim > 50) return E('VALIDATION');
+      if (input.text !== undefined && !isStr(input.text)) return E('VALIDATION');
+      const t = (input.text ?? '').toLowerCase();
+      return [txList(h, q).filter((x: Json) => !t || x.payee.toLowerCase().includes(t) || x.note.toLowerCase().includes(t)).slice(0, lim), false];
+    }
+    if (name === 'cashflow_report') return [cashflow(h, monthRange(new URLSearchParams({ from: String(input.from), to: String(input.to) }))), false];
+    if (name === 'budget_status') { if (!validMonth(input.month)) return E('VALIDATION'); return [live(h, 'budget').filter(e => e.data.month === input.month).sort((a, b) => { const na = h.ents.get(a.data.categoryId)!.data.name.toLowerCase(), nb = h.ents.get(b.data.categoryId)!.data.name.toLowerCase(); return na < nb ? -1 : na > nb ? 1 : a.data.categoryId < b.data.categoryId ? -1 : 1; }).map(e => budgetStatus(h, input.month, e.data.categoryId)), false]; }
+    if (name === 'create_transaction') {
+      if (role === 'viewer') return E('FORBIDDEN');
+      validateTx(h, input, true);
+      const id = randomUUID(); conv.actions.set(id, { id, status: 'pending', input }); return [{ status: 'pending_confirmation', actionId: id }, false];
+    }
+    return E('VALIDATION');
+  } catch (e) { if (e instanceof ApiErr) return E(e.code); throw e; }
+}
+async function callLlm(body: Json): Promise<Json> {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(LLM + '/v1/messages', { method: 'POST', headers: { 'x-api-key': LLM_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.ok) return await r.json();
+      if (r.status !== 429 && r.status < 500) break;
+    } catch { /* сеть */ }
+    if (i < 2) await new Promise(r => setTimeout(r, 300 * (i + 1)));
+  }
+  throw new ApiErr(503, 'ASSISTANT_UNAVAILABLE', 'llm unavailable');
+}
+async function assistantTurn(h: HH, role: string, conv: Conv, text: string, emit: (ev: string, data: Json) => void): Promise<Json> {
+  const userBlocks: Json[] = conv.outcomes.map(o => ({ type: 'text', text: o })); userBlocks.push({ type: 'text', text });
+  const llmMsgs = [...conv.llm, { role: 'user', content: userBlocks }];
+  const system = `You are a family budget assistant. Base currency: ${h.baseCurrency}. Today (UTC): ${new Date().toISOString().slice(0, 10)}. User role: ${role}.`;
+  const toolCalls: Json[] = []; let finalText = ''; let stop = 'end_turn'; let pending: Json = null;
+  for (let iter = 0; iter < 8; iter++) {
+    const resp = await callLlm({ model: LLM_MODEL, max_tokens: 1024, system, tools: TOOLS, messages: llmMsgs });
+    llmMsgs.push({ role: 'assistant', content: resp.content });
+    const uses = resp.content.filter((b: Json) => b.type === 'tool_use');
+    finalText = resp.content.filter((b: Json) => b.type === 'text').map((b: Json) => b.text).join('');
+    if (!uses.length) break;
+    if (iter === 7) { stop = 'tool_limit'; break; }
+    const results: Json[] = [];
+    for (const u of uses) {
+      const [res, isErr] = runTool(h, role, conv, u.name, u.input);
+      toolCalls.push({ name: u.name, input: u.input, isError: isErr }); emit('tool', { name: u.name, input: u.input, isError: isErr });
+      if (!isErr && res?.status === 'pending_confirmation') pending = { id: res.actionId, status: 'pending', input: u.input };
+      results.push({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(res), is_error: isErr });
+    }
+    llmMsgs.push({ role: 'user', content: results });
+  }
+  conv.llm = llmMsgs; conv.outcomes = [];
+  const now = new Date().toISOString();
+  conv.msgs.push({ id: randomUUID(), role: 'user', text, toolCalls: [], pendingAction: null, stopReason: null, createdAt: now });
+  const msg = { id: randomUUID(), role: 'assistant', text: finalText, toolCalls, pendingAction: pending, stopReason: stop, createdAt: now };
+  conv.msgs.push(msg); return msg;
+}
+/** Обработчик v3-путей. Возвращает true, если ответ отправлен. */
+async function ext(req: http.IncomingMessage, res: http.ServerResponse, raw: string, url: URL): Promise<boolean> {
+  const p = url.pathname; const method = req.method || 'GET';
+  const json = (s: number, b: Json) => { res.writeHead(s, { ...CORS, 'Content-Type': 'application/json' }); res.end(JSON.stringify(b)); return true; };
+  const errOut = (e: unknown) => { if (e instanceof ApiErr) return json(e.status, { error: { code: e.code, message: e.message, ...e.extra } }); console.error(e); return json(500, { error: { code: 'INTERNAL', message: String(e) } }); };
+  if (p === '/api/billing/webhook' && method === 'POST') { const [s, b] = webhook(raw, req.headers['paybill-signature'] as string | undefined); return json(s, b); }
+  const m = /^\/api\/households\/([^/]+)\/(billing|assistant)(\/.*)?$/.exec(p); if (!m) return false;
+  try {
+    let body: Json = undefined; if (raw) { try { body = JSON.parse(raw); } catch { throw V('bad json'); } }
+    const u = auth(req.headers.authorization); const h = hhs.get(m[1]); const role = member(h, u); const hh = h!; const rest = m[3] || '';
+    if (m[2] === 'billing') {
+      if (rest === '' && method === 'GET') {
+        if (url.searchParams.get('refresh') === 'true' && bill(hh).sub) applySub(hh, await pb('GET', `/v1/subscriptions/${bill(hh).sub!.id}`, undefined));
+        return json(200, billingView(hh));
+      }
+      if (role !== 'owner') throw new ApiErr(403, 'FORBIDDEN');
+      if (rest === '/checkout' && method === 'POST') {
+        if (!['plus', 'family'].includes(body?.plan) || !isStr(body.successUrl) || !isStr(body.cancelUrl)) throw V('checkout');
+        const b = bill(hh);
+        if (!b.customerId) b.customerId = (await pb('POST', '/v1/customers', { email: u.email, reference: hh.id }, `customer-${hh.id}`)).id;
+        const ck = await pb('POST', '/v1/checkout', { customer: b.customerId, plan: body.plan, successUrl: body.successUrl, cancelUrl: body.cancelUrl, reference: hh.id }, randomUUID());
+        return json(200, { url: ck.url });
+      }
+      if (rest === '/cancel' && method === 'POST') {
+        const b = bill(hh); if (!b.sub) throw NF('subscription'); if (typeof body?.atPeriodEnd !== 'boolean') throw V('atPeriodEnd');
+        applySub(hh, await pb('POST', `/v1/subscriptions/${b.sub.id}/cancel`, { atPeriodEnd: body.atPeriodEnd }, randomUUID()));
+        return json(200, billingView(hh));
+      }
+      throw NF('route');
+    }
+    // ассистент
+    if (rest === '/conversations' && method === 'POST') { const c: Conv = { id: randomUUID(), hid: hh.id, userId: u.id, createdAt: new Date().toISOString(), msgs: [], llm: [], busy: false, actions: new Map(), outcomes: [] }; convs.set(c.id, c); return json(201, { id: c.id, createdAt: c.createdAt }); }
+    if (rest === '/conversations' && method === 'GET') return json(200, [...convs.values()].filter(c => c.hid === hh.id && c.userId === u.id).reverse().map(c => ({ id: c.id, createdAt: c.createdAt })));
+    const cm = /^\/conversations\/([^/]+)(\/messages|\/actions\/([^/]+)\/(confirm|reject))?$/.exec(rest); if (!cm) throw NF('route');
+    const conv = convs.get(cm[1]); if (!conv || conv.hid !== hh.id || conv.userId !== u.id) throw NF('conversation');
+    const view = (msg: Json) => ({ ...msg, pendingAction: msg.pendingAction ? { ...conv.actions.get(msg.pendingAction.id) } : null });
+    if (!cm[2] && method === 'GET') return json(200, { id: conv.id, messages: conv.msgs.map(view) });
+    if (cm[2] === '/messages' && method === 'POST') {
+      if (!isStr(body?.text) || body.text.length < 1 || body.text.length > 4000) throw V('text');
+      limitCheck(hh, 'assistantMessages', (bill(hh).usage.get(month()) || 0) + 1);
+      if (conv.busy) throw C409('BUSY');
+      const sse = String(req.headers.accept || '').includes('text/event-stream');
+      conv.busy = true;
+      if (sse) {
+        res.writeHead(200, { ...CORS, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
+        const emit = (ev: string, d: Json) => res.write(`event: ${ev}\ndata: ${JSON.stringify(d)}\n\n`);
+        try { const msg = await assistantTurn(hh, role, conv, body.text, emit); bill(hh).usage.set(month(), (bill(hh).usage.get(month()) || 0) + 1);
+          for (let i = 0; i < msg.text.length; i += 20) emit('delta', { text: msg.text.slice(i, i + 20) }); emit('done', { message: view(msg) }); }
+        catch (e) { emit('error', { code: e instanceof ApiErr ? e.code : 'INTERNAL' }); }
+        finally { conv.busy = false; res.end(); }
+        return true;
+      }
+      try { const msg = await assistantTurn(hh, role, conv, body.text, () => {}); bill(hh).usage.set(month(), (bill(hh).usage.get(month()) || 0) + 1); return json(200, { message: view(msg) }); }
+      finally { conv.busy = false; }
+    }
+    if (cm[4] && method === 'POST') {
+      const a = conv.actions.get(cm[3]); if (!a) throw NF('action'); if (a.status !== 'pending') throw C409('ALREADY_RESOLVED');
+      if (cm[4] === 'reject') { a.status = 'rejected'; conv.outcomes.push(`Action ${a.id}: rejected`); return json(200, { status: 'rejected' }); }
+      try {
+        if (role === 'viewer') throw new ApiErr(403, 'FORBIDDEN');
+        const t = pub(hh, create(hh, 'transaction', a.input)); a.status = 'done'; conv.outcomes.push(`Action ${a.id}: done`); return json(200, { status: 'done', result: t });
+      } catch (e) { if (e instanceof ApiErr) { a.status = 'failed'; conv.outcomes.push(`Action ${a.id}: failed ${e.code}`); } throw e; }
+    }
+    throw NF('route');
+  } catch (e) { return errOut(e); }
+}
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' };
+http.createServer((req, res) => {
+  let raw = ''; req.on('data', c => (raw += c)); req.on('end', async () => {
+    if (req.method === 'OPTIONS') { res.writeHead(204, CORS); res.end(); return; }
+    const url = new URL(req.url || '/', 'http://x'); let status = 200, out: Json = null;
+    if (await ext(req, res, raw, url)) return;
+    try {
+      let body: Json = undefined; if (raw) { try { body = JSON.parse(raw); } catch { throw V('bad json'); } }
+      [status, out] = await route(req.method || 'GET', url.pathname, url.searchParams, body, req.headers.authorization);
+    } catch (e) {
+      if (e instanceof ApiErr) { status = e.status; out = { error: { code: e.code, message: e.message, ...e.extra } }; }
+      else { status = 500; out = { error: { code: 'INTERNAL', message: String(e) } }; console.error(e); }
+    }
+    if (status === 204) { res.writeHead(204, CORS); res.end(); return; }
+    res.writeHead(status, { ...CORS, 'Content-Type': 'application/json' }); res.end(JSON.stringify(out));
+  });
+}).on('upgrade', (req, sock) => liveUpgrade(req, sock as Socket)).listen(Number(process.env.PORT || 8080), '127.0.0.1', () => console.log('ref listening', process.env.PORT || 8080));

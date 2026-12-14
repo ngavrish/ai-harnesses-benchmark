@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+button { padding: 4px 10px; border: 1px solid #c5cad3; background: #fff; border-radius: 4px; cursor: pointer; }
+button.active { background: #2f5bd3; color: #fff; }
+input, select, textarea { padding: 4px 6px; margin: 2px; border: 1px solid #c5cad3; border-radius: 4px; }
+.sync { padding: 6px 0; font-size: 14px; }
+.error { color: #b00020; margin: 6px 0; }
+.paywall { background: #fff4d6; border: 1px solid #e8c45a; padding: 6px; margin: 6px 0; }
+.conflict { color: #8a4b00; margin-left: 8px; }
+li { padding: 2px 0; }
+.form { margin-bottom: 8px; }

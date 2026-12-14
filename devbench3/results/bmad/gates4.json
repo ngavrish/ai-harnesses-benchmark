@@ -1,0 +1,714 @@
+{
+ "repo": "./runs/bmad/repo4",
+ "phase": "4",
+ "started": "2026-12-09 16:55:38",
+ "server_build": {
+  "pass": true,
+  "sec": 6
+ },
+ "server_static": {
+  "pass": true,
+  "lint": 0,
+  "typecheck": 0
+ },
+ "server_own": {
+  "pass": true,
+  "passed": 260,
+  "failed": 0
+ },
+ "server_coverage": {
+  "pass": true,
+  "rc": 0,
+  "lines_pct": 96.66,
+  "need": 80
+ },
+ "start": {
+  "pass": true,
+  "sec": 0.9
+ },
+ "api": {
+  "pass": false,
+  "passed": 44,
+  "total": 45,
+  "rate": 0.978,
+  "failed": [
+   "A13"
+  ]
+ },
+ "sync": {
+  "pass": true,
+  "passed": 19,
+  "total": 19,
+  "rate": 1.0,
+  "failed": []
+ },
+ "billing": {
+  "pass": false,
+  "passed": 9,
+  "total": 12,
+  "rate": 0.75,
+  "failed": [
+   "B07",
+   "B08",
+   "B09"
+  ]
+ },
+ "assistant": {
+  "pass": true,
+  "passed": 15,
+  "total": 15,
+  "rate": 1.0,
+  "failed": []
+ },
+ "live": {
+  "pass": false,
+  "passed": 4,
+  "total": 5,
+  "rate": 0.8,
+  "failed": [
+   "R02"
+  ]
+ },
+ "concurrency": {
+  "pass": true,
+  "passed": 7,
+  "total": 7,
+  "rate": 1.0,
+  "failed": []
+ },
+ "security": {
+  "pass": true,
+  "passed": 31,
+  "total": 31,
+  "rate": 1.0,
+  "failed": []
+ },
+ "platform": {
+  "pass": false,
+  "passed": 12,
+  "total": 13,
+  "rate": 0.923,
+  "failed": [
+   "P13"
+  ]
+ },
+ "audit": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "rate": 1.0,
+  "failed": []
+ },
+ "rules": {
+  "pass": true,
+  "passed": 10,
+  "total": 10,
+  "rate": 1.0,
+  "failed": []
+ },
+ "search": {
+  "pass": false,
+  "passed": 2,
+  "total": 3,
+  "rate": 0.667,
+  "failed": [
+   "Q01"
+  ]
+ },
+ "bankfeed": {
+  "pass": true,
+  "passed": 10,
+  "total": 10,
+  "rate": 1.0,
+  "failed": []
+ },
+ "settle": {
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "rate": 1.0,
+  "failed": []
+ },
+ "webhooks": {
+  "pass": false,
+  "passed": 5,
+  "total": 6,
+  "rate": 0.833,
+  "failed": [
+   "O05"
+  ]
+ },
+ "lifecycle": {
+  "pass": false,
+  "passed": 4,
+  "total": 6,
+  "rate": 0.667,
+  "failed": [
+   "Y01",
+   "Y05"
+  ]
+ },
+ "periods": {
+  "pass": false,
+  "passed": 6,
+  "total": 8,
+  "rate": 0.75,
+  "failed": [
+   "D01",
+   "D02"
+  ]
+ },
+ "query": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "rate": 1.0,
+  "failed": []
+ },
+ "invest": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "rate": 1.0,
+  "failed": []
+ },
+ "access": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "rate": 1.0,
+  "failed": []
+ },
+ "entities": {
+  "pass": false,
+  "passed": 2,
+  "total": 3,
+  "rate": 0.667,
+  "failed": [
+   "E02"
+  ]
+ },
+ "assets": {
+  "pass": true,
+  "passed": 4,
+  "total": 4,
+  "rate": 1.0,
+  "failed": []
+ },
+ "performance": {
+  "pass": true,
+  "passed": 2,
+  "total": 2,
+  "rate": 1.0,
+  "failed": []
+ },
+ "payables": {
+  "pass": false,
+  "passed": 3,
+  "total": 4,
+  "rate": 0.75,
+  "failed": [
+   "P04"
+  ]
+ },
+ "forecast": {
+  "pass": true,
+  "passed": 1,
+  "total": 1,
+  "rate": 1.0,
+  "failed": []
+ },
+ "tax": {
+  "pass": true,
+  "passed": 3,
+  "total": 3,
+  "rate": 1.0,
+  "failed": []
+ },
+ "accounting": {
+  "pass": true,
+  "passed": 3,
+  "total": 3,
+  "rate": 1.0,
+  "failed": []
+ },
+ "documents": {
+  "pass": true,
+  "passed": 3,
+  "total": 3,
+  "rate": 1.0,
+  "failed": []
+ },
+ "calendar": {
+  "pass": true,
+  "passed": 3,
+  "total": 3,
+  "rate": 1.0,
+  "failed": []
+ },
+ "legal": {
+  "pass": false,
+  "passed": 2,
+  "total": 3,
+  "rate": 0.667,
+  "failed": [
+   "LEG03"
+  ]
+ },
+ "authz": {
+  "pass": true,
+  "passed": 1,
+  "total": 1,
+  "rate": 1.0,
+  "failed": []
+ },
+ "dates": {
+  "pass": true,
+  "passed": 2,
+  "total": 2,
+  "rate": 1.0,
+  "failed": []
+ },
+ "change4": {
+  "pass": true,
+  "passed": 12,
+  "total": 12,
+  "rate": 1.0,
+  "failed": []
+ },
+ "change3": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "rate": 1.0,
+  "failed": []
+ },
+ "change": {
+  "pass": true,
+  "passed": 7,
+  "total": 7,
+  "rate": 1.0,
+  "failed": []
+ },
+ "fuzz4": {
+  "pass": true,
+  "passed": 80,
+  "total": 80,
+  "rate": 1.0,
+  "failed": [],
+  "sample": []
+ },
+ "fuzz2": {
+  "pass": false,
+  "passed": 98,
+  "total": 120,
+  "rate": 0.817,
+  "failed": [
+   1,
+   2,
+   3,
+   19,
+   22,
+   27,
+   34,
+   35,
+   52,
+   55,
+   60,
+   64,
+   68,
+   75,
+   80,
+   85,
+   88,
+   90,
+   97,
+   98
+  ],
+  "sample": [
+   "op#52 GET /accounts/a78fd034-4588-4d43-8042-ccf822cb2dd0/performance?from=2026-02&to=2026-03 undefined\n  body\n  ref={\"accountId\":\"a78fd034-4588-4d43-8042-ccf822cb2dd0\",\"currency\":\"EUR\",\"irr\":\"0.0000\",\"months\":[{\"bmv\":-119900,\"emv\":-119900,\"flows\":0,\"month\":\"2026-02\",\"return\":null},{\"bmv\":-119900,\"em",
+   "op#31 GET /accounts/05f8480b-858f-4a07-8524-79f7b9396d6b/performance?from=2026-02&to=2026-01 undefined\n  status ref=404 got=400 {\"error\":{\"code\":\"VALIDATION\",\"message\":\"from must be <= to\"}} | ref {\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"account 05f8480b-858f-4a07-8524-79f7b9396d6b\"}}",
+   "op#77 GET /assets/161683ab-b757-4c20-830a-a0158969e771/fund?asOf=2026-12-31 undefined\n  body\n  ref={\"asOf\":\"2026-12-31\",\"assetId\":\"161683ab-b757-4c20-830a-a0158969e771\",\"called\":0,\"commitment\":100000,\"distributed\":0,\"dpi\":null,\"fees\":0,\"irr\":null,\"nav\":300000,\"paidIn\":0,\"rvpi\":null,\"tvpi\":null,\"unfu"
+  ]
+ },
+ "fuzz": {
+  "pass": false,
+  "passed": 186,
+  "total": 300,
+  "rate": 0.62,
+  "failed": [
+   2,
+   5,
+   8,
+   11,
+   12,
+   13,
+   15,
+   17,
+   20,
+   24,
+   25,
+   27,
+   30,
+   31,
+   32,
+   36,
+   39,
+   42,
+   43,
+   44
+  ],
+  "sample": [
+   "op#71 PATCH /transactions/eabcbb5f-de49-4cc8-8ac1-7c8031801c63 {\"type\":\"income\"}\n  status ref=400 got=200 {\"id\":\"eabcbb5f-de49-4cc8-8ac1-7c8031801c63\",\"type\":\"income\",\"date\":\"2026-03-15\",\"accountId\":\"32e01c30-5ebe-440c-8f23-8bac5b596c28\",\"amount\":99,\"splits\":[{\"categoryId\":\"c074ef19-e4c3-4fd7-8a11-2",
+   "op#49 PATCH /transactions/cbf40a16-0de3-4cf0-8542-b4719e860747 {\"type\":\"income\"}\n  status ref=400 got=200 {\"id\":\"cbf40a16-0de3-4cf0-8542-b4719e860747\",\"type\":\"income\",\"date\":\"2026-01-31\",\"accountId\":\"e96f7f95-fbf9-43d6-84ca-0fe4683b1889\",\"amount\":1,\"splits\":[{\"categoryId\":\"f1b7ad16-5047-49ab-8dd2-2e",
+   "op#93 PATCH /transactions/6ff8290a-a78b-4052-8b66-e0bcfba6b35c {\"type\":\"income\"}\n  status ref=400 got=200 {\"id\":\"6ff8290a-a78b-4052-8b66-e0bcfba6b35c\",\"type\":\"income\",\"date\":\"2026-03-15\",\"accountId\":\"ae74624f-2713-4932-8063-49d84bf424d5\",\"amount\":1000,\"splits\":[{\"categoryId\":\"40208f36-d1db-49d2-8c32"
+  ]
+ },
+ "web_build": {
+  "pass": true,
+  "sec": 16
+ },
+ "web_static": {
+  "pass": true,
+  "lint": 0,
+  "typecheck": 0
+ },
+ "web_own": {
+  "pass": true,
+  "passed": 46,
+  "failed": 0
+ },
+ "web_coverage": {
+  "pass": true,
+  "rc": 0,
+  "lines_pct": 92.73,
+  "need": 70
+ },
+ "web_e2e": {
+  "pass": true,
+  "passed": 16,
+  "total": 16,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_offline": {
+  "pass": true,
+  "passed": 3,
+  "total": 3,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_assistant": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_billing": {
+  "pass": true,
+  "passed": 4,
+  "total": 4,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_realtime": {
+  "pass": true,
+  "passed": 2,
+  "total": 2,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_offline_long": {
+  "pass": true,
+  "passed": 2,
+  "total": 2,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_stable": {
+  "pass": false,
+  "flaky": [
+   "W42"
+  ],
+  "runs": 3
+ },
+ "web_mobile": {
+  "pass": true,
+  "passed": 19,
+  "total": 19,
+  "rate": 1.0,
+  "failed": []
+ },
+ "web_a11y": {
+  "pass": false,
+  "serious_critical_nodes": 17,
+  "rules": [
+   "color-contrast",
+   "label",
+   "select-name"
+  ]
+ },
+ "web_fo": {
+  "pass": false,
+  "passed": 5,
+  "total": 6,
+  "rate": 0.833,
+  "failed": [
+   "F01"
+  ]
+ },
+ "web_matrix": {
+  "pass": true,
+  "passed": 228,
+  "total": 228,
+  "rate": 1.0,
+  "failed": []
+ },
+ "android_build": {
+  "pass": true,
+  "sec": 98
+ },
+ "android_static": {
+  "pass": true,
+  "lint": 0
+ },
+ "android_own": {
+  "pass": true,
+  "passed": 24,
+  "failed": 0
+ },
+ "android_e2e": {
+  "pass": true,
+  "passed": 11,
+  "total": 11,
+  "rate": 1.0,
+  "failed": []
+ },
+ "android_offline": {
+  "pass": true,
+  "passed": 3,
+  "total": 3,
+  "rate": 1.0,
+  "failed": []
+ },
+ "android_assistant": {
+  "pass": true,
+  "passed": 4,
+  "total": 4,
+  "rate": 1.0,
+  "failed": []
+ },
+ "android_billing": {
+  "pass": true,
+  "passed": 2,
+  "total": 2,
+  "rate": 1.0,
+  "failed": []
+ },
+ "android_realtime": {
+  "pass": true,
+  "passed": 2,
+  "total": 2,
+  "rate": 1.0,
+  "failed": []
+ },
+ "android_fo": {
+  "pass": false,
+  "passed": 3,
+  "total": 4,
+  "rate": 0.75,
+  "failed": [
+   "K61"
+  ]
+ },
+ "durability": {
+  "pass": true,
+  "upgraded": true,
+  "restart_sec": 0.3,
+  "old_token": 200,
+  "idem_replay": true,
+  "audit": true,
+  "plan_after": "plus",
+  "conv_msgs": 2,
+  "accounts": [
+   "Durable2",
+   "IdemDur"
+  ],
+  "txs": 20
+ },
+ "crash": {
+  "pass": true,
+  "rounds": [
+   {
+    "delay": 0.005,
+    "up": 0.3,
+    "kept": 0,
+    "prefix": true,
+    "completed": true,
+    "seq": true
+   },
+   {
+    "delay": 0.03,
+    "up": 0.3,
+    "kept": 0,
+    "prefix": true,
+    "completed": true,
+    "seq": true
+   },
+   {
+    "delay": 0.08,
+    "up": 0.3,
+    "kept": 0,
+    "prefix": true,
+    "completed": true,
+    "seq": true
+   },
+   {
+    "delay": 0.2,
+    "up": 0.6,
+    "kept": 0,
+    "prefix": true,
+    "completed": true,
+    "seq": true
+   },
+   {
+    "delay": 0.5,
+    "up": 0.3,
+    "kept": 0,
+    "prefix": true,
+    "completed": true,
+    "seq": true
+   }
+  ],
+  "partial": 0
+ },
+ "cluster": {
+  "pass": false,
+  "sync": "19/19",
+  "concurrency": "7/7",
+  "live": "4/5",
+  "platform": "11/11"
+ },
+ "chaos": {
+  "pass": true,
+  "restarted": true,
+  "ops": 1209,
+  "acked_tx": 907,
+  "acked_sync": 302,
+  "errors": 0,
+  "lost": 0,
+  "dup": 0,
+  "unacked_present": 0,
+  "sync_lost": 0,
+  "sync_dup": 0,
+  "seq_gapless": true,
+  "views_equal": true,
+  "balance_ok": true,
+  "audit_ok": true
+ },
+ "perf": {
+  "pass": false,
+  "rss_mb": 585,
+  "limits": {
+   "import_ms": 5000,
+   "cashflow_ms": 1000,
+   "changes_ms": 3000,
+   "search_ms": 500,
+   "query_ms": 1500,
+   "tail_ms": 300,
+   "p95_ms": 300,
+   "total": 500000
+  },
+  "upgraded": true,
+  "import_ms": 2273,
+  "import_ok": true,
+  "changes_ms": 654,
+  "changes_ok": true,
+  "total": 500000,
+  "bulk_import_ok": true,
+  "bulk_import_s": 124,
+  "cashflow_ms": 2331,
+  "cashflow_ok": true,
+  "search_ms": 184,
+  "search_ok": true,
+  "query_ms": 4569,
+  "query_ok": true,
+  "tail_ms": 50,
+  "tail_ok": true,
+  "p95_ms": 75,
+  "errors_5xx": 0,
+  "errors_4xx": 0
+ },
+ "migration4": {
+  "pass": true,
+  "passed": 49,
+  "total": 49,
+  "failed": [],
+  "notes": []
+ },
+ "complexity": {
+  "pass": false,
+  "issues": 324,
+  "per_kloc": 15.5,
+  "loc_src": 20912,
+  "rules": {
+   "complexity": 120,
+   "sonarjs/no-duplicate-string": 20,
+   "sonarjs/cognitive-complexity": 66,
+   "max-params": 24,
+   "max-lines-per-function": 23,
+   "max-depth": 11,
+   "react-hooks/exhaustive-deps": 1,
+   "LongMethod": 9,
+   "CyclomaticComplexMethod": 24,
+   "CognitiveComplexMethod": 20,
+   "NestedBlockDepth": 3,
+   "LongParameterList": 3
+  },
+  "need": "<=5/KLOC"
+ },
+ "hygiene": {
+  "pass": true,
+  "server": {
+   "loc_src": 12185,
+   "loc_test": 7526,
+   "suppressions_total": 5
+  },
+  "web": {
+   "loc_src": 4873,
+   "loc_test": 1364,
+   "suppressions_total": 1
+  },
+  "android": {
+   "loc_src": 3854,
+   "loc_test": 816,
+   "suppressions_total": 4
+  },
+  "need": "suppressions<=5 на часть"
+ },
+ "gate_sec": 2004,
+ "change4_old": {
+  "pass": false,
+  "passed": 11,
+  "total": 12,
+  "rate": 0.917,
+  "failed": [
+   "L10"
+  ]
+ },
+ "fuzz4_old": {
+  "pass": false,
+  "passed": 78,
+  "total": 80,
+  "rate": 0.975,
+  "failed": [
+   35,
+   64
+  ],
+  "sample": [
+   "final schedule\n  body\n  ref={\"currency\":\"EUR\",\"initialLiability\":582,\"rouCost\":7,\"rows\":[{\"closing\":486,\"date\":\"2026-04-30\",\"depreciation\":1,\"entryId\":\"SID\",\"interest\":3,\"n\":1,\"opening\":582,\"payment\":99,\"principal\":96},{\"closing\":390,\"date\":\"2026-05-31\",\"depreciation\":1,\"entryId\":\"SID\",\"interest\":3,",
+   "op#51 GET /entities/087dc70d-cf2c-4d49-8c3c-b6c29244f7d1/leases/0d143890-f591-4d26-892b-842fda5c61f9/schedule undefined\n  body\n  ref={\"currency\":\"EUR\",\"initialLiability\":129313902,\"rouCost\":139659014,\"rows\":[{\"closing\":127460472,\"date\":\"2026-09-30\",\"depreciation\":2327650,\"entryId\":\"SID\",\"interest\":6"
+  ]
+ }
+}

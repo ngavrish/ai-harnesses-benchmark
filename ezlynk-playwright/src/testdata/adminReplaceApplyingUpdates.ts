@@ -1,0 +1,142 @@
+import { createRunName } from './runData.js';
+
+const CASE_ID = 'AA-900679-001';
+const CONFIGURATIONS_ROUTE = '/wp/administration/ecuProfile/configurations';
+const CAL_ID = 'R672350BCA';
+/** Базовое имя своей конфигурации; полное имя получает метку прогона. */
+const CONFIGURATION_BASE_NAME = 'AA-900679 config_1';
+
+/**
+ * Данные кейса AA-900679-001: после замены администратором конфигурации, входящей в profile_1 техника A,
+ * при открытии профиля в ECU Editor показывается всплывающее окно "Applying latest updates".
+ */
+export const ADMIN_REPLACE_APPLYING_UPDATES = {
+  caseId: CASE_ID,
+  title:
+    'При открытии профиля после замены конфигурации администратором показывается окно "Applying latest updates" @serial',
+  metadata: {
+    tag: [`@${CASE_ID}`, '@coverage:direct', '@serial'],
+    annotation: [
+      { type: 'allure.label.checklistCaseId', description: CASE_ID },
+      { type: 'tms', description: CASE_ID },
+    ],
+  },
+  calId: CAL_ID,
+  configurationBaseName: CONFIGURATION_BASE_NAME,
+  /** Имя своей default-конфигурации (вместо "AAT-PREP SD ECM config_1", которой на стенде нет). */
+  get configurationName(): string {
+    return createRunName(CONFIGURATION_BASE_NAME);
+  },
+  /** Имя исходного CSV своей конфигурации (аналог "AAT-PREP SD ECM config_1.csv"). */
+  get originalFileName(): string {
+    return `${createRunName(CONFIGURATION_BASE_NAME)}.csv`;
+  },
+  /** Имя CSV замены (аналог "AAT-PREP SD ECM config_1 replace.csv"). */
+  get replaceFileName(): string {
+    return `${createRunName(CONFIGURATION_BASE_NAME)} replace.csv`;
+  },
+  /** Имя profile_1 — DRAFT-профиля из ECM-файла "AAT-REAL RAM 4MB". */
+  get profileName(): string {
+    return createRunName('AA-900679 profile_1');
+  },
+  /** Имя ECM-файла profile_1 (аналог "AAT-PREP SD ECM.bin"). */
+  get binaryFileName(): string {
+    return `${createRunName('AA-900679 ECM')}.bin`;
+  },
+  /** Строка CSV, которую меняет файл замены: к описанию дописывается метка. */
+  descLine: /^DESC,([^,\r\n]*)/m,
+  descSuffix: ' replace',
+  /** Общая default-конфигурация Cal ID R672350BCA: тест её только читает и возвращает ей Cal ID. */
+  sourceConfiguration: {
+    name: 'Ram 2013-2018 6.7L C&C Aisin - Engine_072222',
+    /**
+     * Строит путь страницы конфигурации администратора.
+     * @param id Идентификатор конфигурации.
+     * @returns Путь страницы конфигурации.
+     */
+    buildRoute: (id: number): string => `${CONFIGURATIONS_ROUTE}/item/${id}`,
+  },
+  /** Общий public-профиль техника A с R672350BCA.bin: источник ECM-файла profile_1, не меняется. */
+  sourceProfile: {
+    name: 'AAT-REAL RAM 4MB',
+    filesRoute: `/wp/ecuProfile/list/public/${CAL_ID}/profile/38295/files`,
+  },
+  publicRoute: '/wp/ecuProfile/list/public',
+  draftRoute: `/wp/ecuProfile/list/draft/${CAL_ID}?sortBy=name&sortDir=asc&owner=3&source=3`,
+  ecmUploadBlock: /^\s*ECM binary file\s*$/i,
+  oemNo: /^\s*No\s*$/,
+  profileSteps: {
+    review: /^\s*1\. Review applicable vehicles\s*$/i,
+    name: /^\s*2\. Enter ecu profile name\s*$/i,
+    upload: /^\s*3\. Upload binary files\s*$/i,
+    configuration: /^\s*4\. Select configuration\s*$/i,
+    details: /^\s*5\. Add details\s*$/i,
+    createAs: /^\s*6\. Create as\s*$/i,
+  },
+  addButtonText: /^\s*Add new configuration\s*$/,
+  downloadButtonText: /^\s*Download\s*$/,
+  ecmFileRadio: /^\s*ECM file\s*$/i,
+  replaceOption: /^\s*Replace configuration\s*$/,
+  linkOption: /^\s*Link Cal IDs\s*$/,
+  deleteConfigurationOption: /^\s*Delete configuration\s*$/,
+  relinkYes: /^\s*Yes\s*$/,
+  openInEditorOption: /^\s*Open in Editor\s*$/,
+  deleteOption: /^\s*Delete\s*$/,
+  deleteButton: /^\s*Delete\s*$/,
+  creationSteps: {
+    name: /^\s*1\. Enter configuration name\s*$/i,
+    upload: /^\s*2\. Upload configuration file\s*$/i,
+    link: /^\s*3\. Link Cal IDs\s*$/i,
+    privateNotes: /^\s*4\. Add private notes\s*$/i,
+    releaseNotes: /^\s*5\. Release notes\s*$/i,
+    baselines: /^\s*6\. Baseline processing details\s*$/i,
+    confirm: /^\s*7\. Confirm update\s*$/i,
+  },
+  /** Окна мастера замены из шага 1 кейса. */
+  replaceSteps: {
+    replace: /^\s*1\. Replace configuration\s*$/i,
+    adjust: /^\s*2\. Adjust configuration info\s*$/i,
+    releaseNotes: /^\s*3\. Release notes\s*$/i,
+    baselines: /^\s*4\. Baseline processing details\s*$/i,
+    confirm: /^\s*5\. Confirm update\s*$/i,
+  },
+  linkSteps: {
+    link: /^\s*1\. Link Cal IDs\s*$/i,
+    baselines: /^\s*2\. Baseline processing details\s*$/i,
+    confirm: /^\s*3\. Confirm update\s*$/i,
+  },
+  selectors: {
+    rowIdAttribute: 'test-id',
+    reparseHeader: '.reparse-modal-header',
+  },
+  rowIdPattern: /^ecu_profile_id_(\d+)$/,
+  routes: {
+    configurations: CONFIGURATIONS_ROUTE,
+    editor: /\/wp\/ecueditor\/\d+/,
+  },
+  api: {
+    list: '/api/admin/ECUProfile/Configuration/list',
+    validateEcm: '/api/admin/ECUProfile/Configuration/ValidateBaselineEcmConfigFile',
+    create: '/api/admin/ECUProfile/Configuration',
+    replace: /^\/api\/admin\/ECUProfile\/Configuration\/list\/\d+\/replace$/,
+    editLinks: /^\/api\/admin\/ECUProfile\/Configuration\/list\/\d+\/editlinks$/,
+    deleteConfiguration: /^\/api\/admin\/ECUProfile\/Configuration\/list\/\d+$/,
+    mapConfigs: `/api/calIds/${CAL_ID}/myEcuMapConfigs`,
+    validateEcmFile: '/api/File/ValidateEcmFile',
+    createProfile: '/api/ECUProfile',
+    profile: '/api/ECUProfile/',
+  },
+  /** Задержка app-button: клик раньше неё после появления кнопки стенд молча отбрасывает. */
+  buttonClickDelayMs: 400,
+  loadTimeoutMs: 90000,
+  /** Создание профиля и замена конфигурации на стенде идут дольше двух минут. */
+  slowApiTimeoutMs: 240000,
+  /** Окно повторного разбора появляется после загрузки ECU Editor и проверки мап. */
+  reparseShownTimeoutMs: 120000,
+  testTimeoutMs: 900000,
+  /** Названия шагов проверки пункта 2.1 Expected results. */
+  expected: {
+    editorUrl: '2.1 Открыт ECU Editor profile_1',
+  },
+  applyingText: /^\s*Applying latest updates\s*$/,
+};

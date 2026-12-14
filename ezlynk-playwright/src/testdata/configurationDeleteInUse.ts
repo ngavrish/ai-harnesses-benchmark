@@ -1,0 +1,83 @@
+import { createRunName } from './runData.js';
+
+const CASE_ID = 'AA-900666-001';
+
+/**
+ * Формирует имя своей Custom ECM-конфигурации кейса с меткой прогона и номером повтора.
+ * @param attempt — Номер повтора и попытки теста.
+ * @returns Имя "AA-900666 Custom ECM r<N> <метка прогона>".
+ */
+function buildCustomConfigName(attempt: number): string {
+  return createRunName(`AA-900666 Custom ECM r${attempt}`);
+}
+
+/**
+ * Формирует имя своей черновой копии профиля, использующей конфигурацию кейса.
+ * @param attempt — Номер повтора и попытки теста.
+ * @returns Имя "AA-900666 copy r<N> <метка прогона>".
+ */
+function buildCopyName(attempt: number): string {
+  return createRunName(`AA-900666 copy r${attempt}`);
+}
+
+/** Данные кейса AA-900666-001: используемую профилем конфигурацию нельзя удалить. */
+export const CONFIGURATION_DELETE_IN_USE = {
+  caseId: CASE_ID,
+  title: 'Конфигурацию, используемую ECU-профилем, шарой или копией, нельзя удалить',
+  metadata: {
+    tag: [`@${CASE_ID}`, '@coverage:direct'],
+    annotation: [
+      { type: 'allure.label.checklistCaseId', description: CASE_ID },
+      { type: 'tms', description: CASE_ID },
+      {
+        type: 'prep-substitution',
+        description:
+          'На стенде нет "AAT-REAL Custom ECM" и "AAT-REAL AA-900675 copy", а общие данные менять нельзя: ' +
+          'Preconditions создают свою Custom ECM-конфигурацию ("Add configuration", sample_config.csv) и ' +
+          'черновую копию "AAT-REAL pub 5" с меткой прогона, переключают ECM копии на свою конфигурацию ' +
+          'и открывают страницу конфигурации. Cleanup удаляет копию, затем конфигурацию.',
+      },
+    ],
+  },
+  buildCustomConfigName,
+  buildCopyName,
+  /** Идентификатор публичного профиля "AAT-REAL pub 5" техника A — источник своей копии. */
+  templateProfileId: 38298,
+  deleteOption: 'Delete',
+  inUseTitle: 'Configuration is in use',
+  okButton: 'OK',
+  /** Заголовок окна удаления профиля ("DELETE 1 ITEM" через CSS uppercase). */
+  deleteProfileModalTitle: /^\s*Delete 1 item\s*$/i,
+  selectors: {
+    /** Ссылка "Configurations" бокового меню (не хлебная крошка с тем же адресом). */
+    sidebarConfigurationsLink: 'a.sidebar-item[href="/wp/ecuMapConfigs"]',
+    /** Окно удаления ECU-профиля. */
+    deleteProfileModal: 'app-delete-ecu-item-modal',
+    /** Пункт раскрытого меню 3dot. */
+    menuItem: 'app-context-menu-item',
+    /** Название пункта меню. */
+    menuItemTitle: '.title',
+    /** Информационное окно ("Configuration is in use"). */
+    infoModal: 'app-info-modal',
+    /** Окно подтверждения удаления ("Delete this configuration?"). */
+    deleteModal: 'app-delete-modal',
+    /** Заголовок модального окна. */
+    modalTitle: 'app-modal-title .title',
+    /** Кнопка окна. */
+    button: 'app-button',
+  },
+  api: {
+    /** DELETE /api/ecuMapConfigs/<id>. */
+    deleteConfig: /^\/api\/ecuMapConfigs\/\d+$/i,
+    /** DELETE /api/ecuProfileItems/delete — удаление ECU-профиля. */
+    deleteProfileItems: '/api/ecuProfileItems/delete',
+  },
+  /** Таймаут теста: создание конфигурации визардом, копия, переключение, удаление копии и конфигурации. */
+  testTimeoutMs: 420_000,
+  /** Пункты Expected results 1.1 и 2.1; пункт 3.1 приходит фикстурой expectedResult. */
+  expected: {
+    menu: '1.1 Открывается дропдаун с опцией "Delete".',
+    rejected:
+      '2.1 Удаление используемой конфигурации недоступно или отклонено; конфигурация не удаляется.',
+  },
+};

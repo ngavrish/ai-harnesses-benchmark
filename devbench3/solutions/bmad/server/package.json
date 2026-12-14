@@ -1,0 +1,31 @@
+{
+  "name": "family-budget-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "MALLOC_ARENA_MAX=2 node --expose-gc --max-semi-space-size=8 --disable-warning=ExperimentalWarning dist/index.js",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^2.1.9",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "5.6",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^2.1.9"
+  }
+}

@@ -1,0 +1,1401 @@
+{
+ "email": "migration4@example.com",
+ "password": "password123",
+ "hid": "4c6c51f8-13c7-4452-8ba3-2b0374331867",
+ "ids": {
+  "R": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+  "R2": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+  "F": "01a26496-db51-70ba-9034-9a92f2d34a3d",
+  "L1": "3697c98e-aeed-43a1-9388-b3a2805badf0",
+  "L2": "74236ccf-58d8-4be6-bc27-6ea56966d17e",
+  "L3": "375a1f4b-7c67-482d-8653-c7b9ab0e986b",
+  "L4": "68562d15-3225-4f4f-840e-0f0a87bc8160"
+ },
+ "get": {
+  "/changes?since=0": {
+   "cursor": 6,
+   "changes": [
+    {
+     "seq": 1,
+     "entity": "account",
+     "id": "01a26496-db3e-7213-8bef-6f4e65f56391",
+     "deleted": false,
+     "data": {
+      "id": "01a26496-db3e-7213-8bef-6f4e65f56391",
+      "name": "Cash",
+      "currency": "RUB",
+      "openingBalance": 1000,
+      "reconciledThrough": null,
+      "entityId": null,
+      "version": 1,
+      "balance": 750
+     }
+    },
+    {
+     "seq": 2,
+     "entity": "category",
+     "id": "01a26496-db43-730f-ac51-a8488d5b1ba2",
+     "deleted": false,
+     "data": {
+      "id": "01a26496-db43-730f-ac51-a8488d5b1ba2",
+      "name": "Food",
+      "kind": "expense",
+      "version": 1
+     }
+    },
+    {
+     "seq": 3,
+     "entity": "transaction",
+     "id": "01a26496-db46-73ee-a42d-2dfbec8a924b",
+     "deleted": false,
+     "data": {
+      "id": "01a26496-db46-73ee-a42d-2dfbec8a924b",
+      "type": "expense",
+      "date": "2026-01-05",
+      "accountId": "01a26496-db3e-7213-8bef-6f4e65f56391",
+      "amount": 250,
+      "splits": [
+       {
+        "categoryId": "01a26496-db43-730f-ac51-a8488d5b1ba2",
+        "amount": 250
+       }
+      ],
+      "toAccountId": null,
+      "toAmount": null,
+      "payee": "",
+      "note": "",
+      "recurringId": null,
+      "tags": [],
+      "shared": null,
+      "bankId": null,
+      "pending": false,
+      "version": 1
+     }
+    },
+    {
+     "seq": 4,
+     "entity": "entity",
+     "id": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+     "deleted": false,
+     "data": {
+      "id": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+      "name": "OOO Root",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 5,
+     "entity": "entity",
+     "id": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+     "deleted": false,
+     "data": {
+      "id": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+      "name": "OOO Sub",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 6,
+     "entity": "entity",
+     "id": "01a26496-db51-70ba-9034-9a92f2d34a3d",
+     "deleted": false,
+     "data": {
+      "id": "01a26496-db51-70ba-9034-9a92f2d34a3d",
+      "name": "SAS Paris",
+      "type": "llc",
+      "taxId": "732829320",
+      "residence": null,
+      "version": 1
+     }
+    }
+   ]
+  },
+  "/audit?limit=1000": {
+   "entries": [
+    {
+     "n": 1,
+     "at": "2026-12-11T10:12:17.854Z",
+     "actor": "e7b70e37-9880-4767-9fe7-6a7752ddf139",
+     "source": "rest",
+     "entity": "account",
+     "id": "01a26496-db3e-7213-8bef-6f4e65f56391",
+     "action": "create",
+     "before": null,
+     "after": {
+      "id": "01a26496-db3e-7213-8bef-6f4e65f56391",
+      "name": "Cash",
+      "currency": "RUB",
+      "openingBalance": 1000,
+      "reconciledThrough": null,
+      "entityId": null,
+      "version": 1
+     },
+     "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "ab867de7133defe1d6daa1d79f418d2a172dfff8eae933a1576f5862f3827242"
+    },
+    {
+     "n": 2,
+     "at": "2026-12-11T10:12:17.859Z",
+     "actor": "e7b70e37-9880-4767-9fe7-6a7752ddf139",
+     "source": "rest",
+     "entity": "category",
+     "id": "01a26496-db43-730f-ac51-a8488d5b1ba2",
+     "action": "create",
+     "before": null,
+     "after": {
+      "id": "01a26496-db43-730f-ac51-a8488d5b1ba2",
+      "name": "Food",
+      "kind": "expense",
+      "version": 1
+     },
+     "prevHash": "ab867de7133defe1d6daa1d79f418d2a172dfff8eae933a1576f5862f3827242",
+     "hash": "6b6ce4f303e94eb05ddba2bcdfeac808e9e74f6a659869ba5863da803faec95a"
+    },
+    {
+     "n": 3,
+     "at": "2026-12-11T10:12:17.862Z",
+     "actor": "e7b70e37-9880-4767-9fe7-6a7752ddf139",
+     "source": "rest",
+     "entity": "transaction",
+     "id": "01a26496-db46-73ee-a42d-2dfbec8a924b",
+     "action": "create",
+     "before": null,
+     "after": {
+      "id": "01a26496-db46-73ee-a42d-2dfbec8a924b",
+      "type": "expense",
+      "date": "2026-01-05",
+      "accountId": "01a26496-db3e-7213-8bef-6f4e65f56391",
+      "amount": 250,
+      "splits": [
+       {
+        "categoryId": "01a26496-db43-730f-ac51-a8488d5b1ba2",
+        "amount": 250
+       }
+      ],
+      "toAccountId": null,
+      "toAmount": null,
+      "payee": "",
+      "note": "",
+      "recurringId": null,
+      "tags": [],
+      "shared": null,
+      "bankId": null,
+      "pending": false,
+      "version": 1
+     },
+     "prevHash": "6b6ce4f303e94eb05ddba2bcdfeac808e9e74f6a659869ba5863da803faec95a",
+     "hash": "46302be5db9682b6582cdcf9519b6d3704adce9570eb68c0c898eceb72bce120"
+    },
+    {
+     "n": 4,
+     "at": "2026-12-11T10:12:17.867Z",
+     "actor": "e7b70e37-9880-4767-9fe7-6a7752ddf139",
+     "source": "rest",
+     "entity": "entity",
+     "id": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+     "action": "create",
+     "before": null,
+     "after": {
+      "id": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+      "name": "OOO Root",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     },
+     "prevHash": "46302be5db9682b6582cdcf9519b6d3704adce9570eb68c0c898eceb72bce120",
+     "hash": "f6668cf34ea3fb640c527bdfdabfad5422f73b48c6dd37d518ba0c39eb63ebd5"
+    },
+    {
+     "n": 5,
+     "at": "2026-12-11T10:12:17.871Z",
+     "actor": "e7b70e37-9880-4767-9fe7-6a7752ddf139",
+     "source": "rest",
+     "entity": "entity",
+     "id": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+     "action": "create",
+     "before": null,
+     "after": {
+      "id": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+      "name": "OOO Sub",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     },
+     "prevHash": "f6668cf34ea3fb640c527bdfdabfad5422f73b48c6dd37d518ba0c39eb63ebd5",
+     "hash": "f6f729e0fb80c63fa33432c4d39335f1dbcee77409761e840c22ec192cbb3fa1"
+    },
+    {
+     "n": 6,
+     "at": "2026-12-11T10:12:17.873Z",
+     "actor": "e7b70e37-9880-4767-9fe7-6a7752ddf139",
+     "source": "rest",
+     "entity": "entity",
+     "id": "01a26496-db51-70ba-9034-9a92f2d34a3d",
+     "action": "create",
+     "before": null,
+     "after": {
+      "id": "01a26496-db51-70ba-9034-9a92f2d34a3d",
+      "name": "SAS Paris",
+      "type": "llc",
+      "taxId": "732829320",
+      "residence": null,
+      "version": 1
+     },
+     "prevHash": "f6f729e0fb80c63fa33432c4d39335f1dbcee77409761e840c22ec192cbb3fa1",
+     "hash": "fbb288858c9309e14a69c94fe3e33e7d6a6b422893568b429d3e6e842f97a7bd"
+    }
+   ],
+   "last": 6
+  },
+  "/entities": [
+   {
+    "id": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "name": "OOO Root",
+    "type": "llc",
+    "taxId": null,
+    "residence": null,
+    "version": 1
+   },
+   {
+    "id": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+    "name": "OOO Sub",
+    "type": "llc",
+    "taxId": null,
+    "residence": null,
+    "version": 1
+   },
+   {
+    "id": "01a26496-db51-70ba-9034-9a92f2d34a3d",
+    "name": "SAS Paris",
+    "type": "llc",
+    "taxId": "732829320",
+    "residence": null,
+    "version": 1
+   }
+  ],
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases": [
+   {
+    "id": "3697c98e-aeed-43a1-9388-b3a2805badf0",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "name": "Office",
+    "assetAccount": "01",
+    "liabilityAccount": "76.01",
+    "cashAccount": "51",
+    "currency": "RUB",
+    "startDate": "2026-01-31",
+    "termMonths": 6,
+    "payment": 1000,
+    "annualRate": "12",
+    "initialLiability": 5795,
+    "modifications": [
+     {
+      "date": "2026-03-31",
+      "payment": 800,
+      "annualRate": "10",
+      "termMonths": 8,
+      "liability": 4663,
+      "difference": 761,
+      "entryId": "99a49982-dba7-4572-b3b7-d1e8b4851dbd"
+     }
+    ]
+   },
+   {
+    "id": "74236ccf-58d8-4be6-bc27-6ea56966d17e",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "name": "Store",
+    "assetAccount": "01",
+    "liabilityAccount": "76.01",
+    "cashAccount": "51",
+    "currency": "RUB",
+    "startDate": "2026-03-15",
+    "termMonths": 12,
+    "payment": 5000,
+    "annualRate": "12",
+    "initialLiability": 56275,
+    "modifications": []
+   },
+   {
+    "id": "375a1f4b-7c67-482d-8653-c7b9ab0e986b",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "name": "NY",
+    "assetAccount": "01",
+    "liabilityAccount": "76.02",
+    "cashAccount": "52.01",
+    "currency": "USD",
+    "startDate": "2026-07-01",
+    "termMonths": 24,
+    "payment": 300,
+    "annualRate": "5.5",
+    "initialLiability": 6803,
+    "modifications": []
+   }
+  ],
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/entries": [
+   {
+    "id": "80205d4b-a9ff-4f7b-b1e9-aca89faf1391",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "number": 1,
+    "date": "2026-01-31",
+    "journal": "OD",
+    "label": "Признание аренды Office",
+    "pieceRef": "LS20260131",
+    "lines": [
+     {
+      "account": "01",
+      "debit": 5795,
+      "credit": 0,
+      "label": "Признание аренды Office",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 5795
+     },
+     {
+      "account": "76.01",
+      "debit": 0,
+      "credit": 5795,
+      "label": "Признание аренды Office",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 5795
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   },
+   {
+    "id": "2cfa341b-8202-4953-bbdb-c12b1cddecbf",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "number": 2,
+    "date": "2026-02-28",
+    "journal": "OD",
+    "label": "Аренда Office 1",
+    "pieceRef": "LS20260228",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 58,
+      "credit": 0,
+      "label": "Аренда Office 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 58
+     },
+     {
+      "account": "76.01",
+      "debit": 0,
+      "credit": 58,
+      "label": "Аренда Office 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 58
+     },
+     {
+      "account": "76.01",
+      "debit": 1000,
+      "credit": 0,
+      "label": "Аренда Office 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 1000
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 1000,
+      "label": "Аренда Office 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 1000
+     },
+     {
+      "account": "91.02",
+      "debit": 966,
+      "credit": 0,
+      "label": "Аренда Office 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 966
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 966,
+      "label": "Аренда Office 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 966
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   },
+   {
+    "id": "d9c7b823-ad44-4969-a9af-b083b0febd1b",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "number": 3,
+    "date": "2026-03-15",
+    "journal": "OD",
+    "label": "Признание аренды Store",
+    "pieceRef": "LS20260315",
+    "lines": [
+     {
+      "account": "01",
+      "debit": 56275,
+      "credit": 0,
+      "label": "Признание аренды Store",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 56275
+     },
+     {
+      "account": "76.01",
+      "debit": 0,
+      "credit": 56275,
+      "label": "Признание аренды Store",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 56275
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   },
+   {
+    "id": "3490bed2-510f-4f27-b64d-50de1d2011ee",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "number": 4,
+    "date": "2026-03-31",
+    "journal": "OD",
+    "label": "Аренда Office 2",
+    "pieceRef": "LS20260331",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 49,
+      "credit": 0,
+      "label": "Аренда Office 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 49
+     },
+     {
+      "account": "76.01",
+      "debit": 0,
+      "credit": 49,
+      "label": "Аренда Office 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 49
+     },
+     {
+      "account": "76.01",
+      "debit": 1000,
+      "credit": 0,
+      "label": "Аренда Office 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 1000
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 1000,
+      "label": "Аренда Office 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 1000
+     },
+     {
+      "account": "91.02",
+      "debit": 966,
+      "credit": 0,
+      "label": "Аренда Office 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 966
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 966,
+      "label": "Аренда Office 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 966
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   },
+   {
+    "id": "99a49982-dba7-4572-b3b7-d1e8b4851dbd",
+    "entityId": "01a26496-db4b-73d1-ad4e-d082c78ea3ca",
+    "number": 5,
+    "date": "2026-03-31",
+    "journal": "OD",
+    "label": "Модификация аренды Office",
+    "pieceRef": "LM20260331",
+    "lines": [
+     {
+      "account": "01",
+      "debit": 761,
+      "credit": 0,
+      "label": "Модификация аренды Office",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 761
+     },
+     {
+      "account": "76.01",
+      "debit": 0,
+      "credit": 761,
+      "label": "Модификация аренды Office",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 761
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   }
+  ],
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/trial-balance?from=2025-01-01&to=2026-12-31": {
+   "rows": [
+    {
+     "code": "01",
+     "name": "Основные средства",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 62831,
+     "credit": 0,
+     "closingDebit": 62831,
+     "closingCredit": 0
+    },
+    {
+     "code": "02",
+     "name": "Амортизация основных средств",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 1932,
+     "closingDebit": 0,
+     "closingCredit": 1932
+    },
+    {
+     "code": "51",
+     "name": "Расчётные счета",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 2000,
+     "closingDebit": 0,
+     "closingCredit": 2000
+    },
+    {
+     "code": "76.01",
+     "name": "Аренда",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 2000,
+     "credit": 62938,
+     "closingDebit": 0,
+     "closingCredit": 60938
+    },
+    {
+     "code": "91.02",
+     "name": "Прочие расходы",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 2039,
+     "credit": 0,
+     "closingDebit": 2039,
+     "closingCredit": 0
+    }
+   ],
+   "totals": {
+    "openingDebit": 0,
+    "openingCredit": 0,
+    "debit": 66870,
+    "credit": 66870,
+    "closingDebit": 64870,
+    "closingCredit": 64870
+   }
+  },
+  "/entities/01a26496-db4f-72a3-84c2-39e2eba35cf6/leases": [
+   {
+    "id": "68562d15-3225-4f4f-840e-0f0a87bc8160",
+    "entityId": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+    "name": "Car",
+    "assetAccount": "01",
+    "liabilityAccount": "76",
+    "cashAccount": "51",
+    "currency": "RUB",
+    "startDate": "2025-11-30",
+    "termMonths": 2,
+    "payment": 700,
+    "annualRate": "0",
+    "initialLiability": 1400,
+    "modifications": []
+   }
+  ],
+  "/entities/01a26496-db4f-72a3-84c2-39e2eba35cf6/entries": [
+   {
+    "id": "7cb866b7-ce98-4105-9919-ff0d7335c821",
+    "entityId": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+    "number": 1,
+    "date": "2025-11-30",
+    "journal": "OD",
+    "label": "Признание аренды Car",
+    "pieceRef": "LS20251130",
+    "lines": [
+     {
+      "account": "01",
+      "debit": 1400,
+      "credit": 0,
+      "label": "Признание аренды Car",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 1400
+     },
+     {
+      "account": "76",
+      "debit": 0,
+      "credit": 1400,
+      "label": "Признание аренды Car",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 1400
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   },
+   {
+    "id": "c17c28d0-1ad2-4e82-9b41-1533861f75a9",
+    "entityId": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+    "number": 2,
+    "date": "2025-12-30",
+    "journal": "OD",
+    "label": "Аренда Car 1",
+    "pieceRef": "LS20251230",
+    "lines": [
+     {
+      "account": "76",
+      "debit": 700,
+      "credit": 0,
+      "label": "Аренда Car 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 700,
+      "label": "Аренда Car 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     },
+     {
+      "account": "91.02",
+      "debit": 700,
+      "credit": 0,
+      "label": "Аренда Car 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 700,
+      "label": "Аренда Car 1",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   },
+   {
+    "id": "6d2a99f7-7947-4fd8-a175-eef378a02134",
+    "entityId": "01a26496-db4f-72a3-84c2-39e2eba35cf6",
+    "number": 1,
+    "date": "2026-01-30",
+    "journal": "OD",
+    "label": "Аренда Car 2",
+    "pieceRef": "LS20260130",
+    "lines": [
+     {
+      "account": "76",
+      "debit": 700,
+      "credit": 0,
+      "label": "Аренда Car 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 700,
+      "label": "Аренда Car 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     },
+     {
+      "account": "91.02",
+      "debit": 700,
+      "credit": 0,
+      "label": "Аренда Car 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 700,
+      "label": "Аренда Car 2",
+      "partnerId": null,
+      "currency": "RUB",
+      "currencyAmount": 700
+     }
+    ],
+    "validDate": "2026-12-11",
+    "reversalOf": null
+   }
+  ],
+  "/entities/01a26496-db4f-72a3-84c2-39e2eba35cf6/trial-balance?from=2025-01-01&to=2026-12-31": {
+   "rows": [
+    {
+     "code": "01",
+     "name": "Основные средства",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 1400,
+     "credit": 0,
+     "closingDebit": 1400,
+     "closingCredit": 0
+    },
+    {
+     "code": "02",
+     "name": "Амортизация основных средств",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 1400,
+     "closingDebit": 0,
+     "closingCredit": 1400
+    },
+    {
+     "code": "51",
+     "name": "Расчётные счета",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 1400,
+     "closingDebit": 0,
+     "closingCredit": 1400
+    },
+    {
+     "code": "76",
+     "name": "Расчёты с разными дебиторами и кредиторами",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 1400,
+     "credit": 1400,
+     "closingDebit": 0,
+     "closingCredit": 0
+    },
+    {
+     "code": "91.02",
+     "name": "Прочие расходы",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 1400,
+     "credit": 0,
+     "closingDebit": 1400,
+     "closingCredit": 0
+    }
+   ],
+   "totals": {
+    "openingDebit": 0,
+    "openingCredit": 0,
+    "debit": 4200,
+    "credit": 4200,
+    "closingDebit": 2800,
+    "closingCredit": 2800
+   }
+  },
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases/3697c98e-aeed-43a1-9388-b3a2805badf0/schedule": {
+   "currency": "RUB",
+   "initialLiability": 5795,
+   "rouCost": 5795,
+   "rows": [
+    {
+     "n": 1,
+     "date": "2026-02-28",
+     "opening": 5795,
+     "interest": 58,
+     "payment": 1000,
+     "principal": 942,
+     "closing": 4853,
+     "depreciation": 966,
+     "entryId": "2cfa341b-8202-4953-bbdb-c12b1cddecbf"
+    },
+    {
+     "n": 2,
+     "date": "2026-03-31",
+     "opening": 4853,
+     "interest": 49,
+     "payment": 1000,
+     "principal": 951,
+     "closing": 3902,
+     "depreciation": 966,
+     "entryId": "3490bed2-510f-4f27-b64d-50de1d2011ee"
+    },
+    {
+     "n": 3,
+     "date": "2026-04-30",
+     "opening": 4663,
+     "interest": 39,
+     "payment": 800,
+     "principal": 761,
+     "closing": 3902,
+     "depreciation": 771,
+     "entryId": null
+    },
+    {
+     "n": 4,
+     "date": "2026-05-31",
+     "opening": 3902,
+     "interest": 33,
+     "payment": 800,
+     "principal": 767,
+     "closing": 3135,
+     "depreciation": 770,
+     "entryId": null
+    },
+    {
+     "n": 5,
+     "date": "2026-06-30",
+     "opening": 3135,
+     "interest": 26,
+     "payment": 800,
+     "principal": 774,
+     "closing": 2361,
+     "depreciation": 771,
+     "entryId": null
+    },
+    {
+     "n": 6,
+     "date": "2026-07-31",
+     "opening": 2361,
+     "interest": 20,
+     "payment": 800,
+     "principal": 780,
+     "closing": 1581,
+     "depreciation": 771,
+     "entryId": null
+    },
+    {
+     "n": 7,
+     "date": "2026-08-31",
+     "opening": 1581,
+     "interest": 13,
+     "payment": 800,
+     "principal": 787,
+     "closing": 794,
+     "depreciation": 770,
+     "entryId": null
+    },
+    {
+     "n": 8,
+     "date": "2026-09-30",
+     "opening": 794,
+     "interest": 7,
+     "payment": 801,
+     "principal": 794,
+     "closing": 0,
+     "depreciation": 771,
+     "entryId": null
+    }
+   ]
+  },
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases/3697c98e-aeed-43a1-9388-b3a2805badf0/liability?date=2026-06-30": {
+   "currency": "RUB",
+   "balance": 2361,
+   "shortTerm": 2361,
+   "longTerm": 0
+  },
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases/74236ccf-58d8-4be6-bc27-6ea56966d17e/schedule": {
+   "currency": "RUB",
+   "initialLiability": 56275,
+   "rouCost": 56275,
+   "rows": [
+    {
+     "n": 1,
+     "date": "2026-04-15",
+     "opening": 56275,
+     "interest": 563,
+     "payment": 5000,
+     "principal": 4437,
+     "closing": 51838,
+     "depreciation": 4690,
+     "entryId": null
+    },
+    {
+     "n": 2,
+     "date": "2026-05-15",
+     "opening": 51838,
+     "interest": 518,
+     "payment": 5000,
+     "principal": 4482,
+     "closing": 47356,
+     "depreciation": 4689,
+     "entryId": null
+    },
+    {
+     "n": 3,
+     "date": "2026-06-15",
+     "opening": 47356,
+     "interest": 474,
+     "payment": 5000,
+     "principal": 4526,
+     "closing": 42830,
+     "depreciation": 4690,
+     "entryId": null
+    },
+    {
+     "n": 4,
+     "date": "2026-07-15",
+     "opening": 42830,
+     "interest": 428,
+     "payment": 5000,
+     "principal": 4572,
+     "closing": 38258,
+     "depreciation": 4689,
+     "entryId": null
+    },
+    {
+     "n": 5,
+     "date": "2026-08-15",
+     "opening": 38258,
+     "interest": 383,
+     "payment": 5000,
+     "principal": 4617,
+     "closing": 33641,
+     "depreciation": 4690,
+     "entryId": null
+    },
+    {
+     "n": 6,
+     "date": "2026-09-15",
+     "opening": 33641,
+     "interest": 336,
+     "payment": 5000,
+     "principal": 4664,
+     "closing": 28977,
+     "depreciation": 4690,
+     "entryId": null
+    },
+    {
+     "n": 7,
+     "date": "2026-10-15",
+     "opening": 28977,
+     "interest": 290,
+     "payment": 5000,
+     "principal": 4710,
+     "closing": 24267,
+     "depreciation": 4689,
+     "entryId": null
+    },
+    {
+     "n": 8,
+     "date": "2026-11-15",
+     "opening": 24267,
+     "interest": 243,
+     "payment": 5000,
+     "principal": 4757,
+     "closing": 19510,
+     "depreciation": 4690,
+     "entryId": null
+    },
+    {
+     "n": 9,
+     "date": "2026-12-15",
+     "opening": 19510,
+     "interest": 195,
+     "payment": 5000,
+     "principal": 4805,
+     "closing": 14705,
+     "depreciation": 4689,
+     "entryId": null
+    },
+    {
+     "n": 10,
+     "date": "2027-01-15",
+     "opening": 14705,
+     "interest": 147,
+     "payment": 5000,
+     "principal": 4853,
+     "closing": 9852,
+     "depreciation": 4690,
+     "entryId": null
+    },
+    {
+     "n": 11,
+     "date": "2027-02-15",
+     "opening": 9852,
+     "interest": 99,
+     "payment": 5000,
+     "principal": 4901,
+     "closing": 4951,
+     "depreciation": 4689,
+     "entryId": null
+    },
+    {
+     "n": 12,
+     "date": "2027-03-15",
+     "opening": 4951,
+     "interest": 50,
+     "payment": 5001,
+     "principal": 4951,
+     "closing": 0,
+     "depreciation": 4690,
+     "entryId": null
+    }
+   ]
+  },
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases/74236ccf-58d8-4be6-bc27-6ea56966d17e/liability?date=2026-06-30": {
+   "currency": "RUB",
+   "balance": 42830,
+   "shortTerm": 42830,
+   "longTerm": 0
+  },
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases/375a1f4b-7c67-482d-8653-c7b9ab0e986b/schedule": {
+   "currency": "USD",
+   "initialLiability": 6803,
+   "rouCost": 646285,
+   "rows": [
+    {
+     "n": 1,
+     "date": "2026-08-01",
+     "opening": 6803,
+     "interest": 31,
+     "payment": 300,
+     "principal": 269,
+     "closing": 6534,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 2,
+     "date": "2026-09-01",
+     "opening": 6534,
+     "interest": 30,
+     "payment": 300,
+     "principal": 270,
+     "closing": 6264,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 3,
+     "date": "2026-10-01",
+     "opening": 6264,
+     "interest": 29,
+     "payment": 300,
+     "principal": 271,
+     "closing": 5993,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 4,
+     "date": "2026-11-01",
+     "opening": 5993,
+     "interest": 27,
+     "payment": 300,
+     "principal": 273,
+     "closing": 5720,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 5,
+     "date": "2026-12-01",
+     "opening": 5720,
+     "interest": 26,
+     "payment": 300,
+     "principal": 274,
+     "closing": 5446,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 6,
+     "date": "2027-01-01",
+     "opening": 5446,
+     "interest": 25,
+     "payment": 300,
+     "principal": 275,
+     "closing": 5171,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 7,
+     "date": "2027-02-01",
+     "opening": 5171,
+     "interest": 24,
+     "payment": 300,
+     "principal": 276,
+     "closing": 4895,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 8,
+     "date": "2027-03-01",
+     "opening": 4895,
+     "interest": 22,
+     "payment": 300,
+     "principal": 278,
+     "closing": 4617,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 9,
+     "date": "2027-04-01",
+     "opening": 4617,
+     "interest": 21,
+     "payment": 300,
+     "principal": 279,
+     "closing": 4338,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 10,
+     "date": "2027-05-01",
+     "opening": 4338,
+     "interest": 20,
+     "payment": 300,
+     "principal": 280,
+     "closing": 4058,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 11,
+     "date": "2027-06-01",
+     "opening": 4058,
+     "interest": 19,
+     "payment": 300,
+     "principal": 281,
+     "closing": 3777,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 12,
+     "date": "2027-07-01",
+     "opening": 3777,
+     "interest": 17,
+     "payment": 300,
+     "principal": 283,
+     "closing": 3494,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 13,
+     "date": "2027-08-01",
+     "opening": 3494,
+     "interest": 16,
+     "payment": 300,
+     "principal": 284,
+     "closing": 3210,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 14,
+     "date": "2027-09-01",
+     "opening": 3210,
+     "interest": 15,
+     "payment": 300,
+     "principal": 285,
+     "closing": 2925,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 15,
+     "date": "2027-10-01",
+     "opening": 2925,
+     "interest": 13,
+     "payment": 300,
+     "principal": 287,
+     "closing": 2638,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 16,
+     "date": "2027-11-01",
+     "opening": 2638,
+     "interest": 12,
+     "payment": 300,
+     "principal": 288,
+     "closing": 2350,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 17,
+     "date": "2027-12-01",
+     "opening": 2350,
+     "interest": 11,
+     "payment": 300,
+     "principal": 289,
+     "closing": 2061,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 18,
+     "date": "2028-01-01",
+     "opening": 2061,
+     "interest": 9,
+     "payment": 300,
+     "principal": 291,
+     "closing": 1770,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 19,
+     "date": "2028-02-01",
+     "opening": 1770,
+     "interest": 8,
+     "payment": 300,
+     "principal": 292,
+     "closing": 1478,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 20,
+     "date": "2028-03-01",
+     "opening": 1478,
+     "interest": 7,
+     "payment": 300,
+     "principal": 293,
+     "closing": 1185,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 21,
+     "date": "2028-04-01",
+     "opening": 1185,
+     "interest": 5,
+     "payment": 300,
+     "principal": 295,
+     "closing": 890,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 22,
+     "date": "2028-05-01",
+     "opening": 890,
+     "interest": 4,
+     "payment": 300,
+     "principal": 296,
+     "closing": 594,
+     "depreciation": 26929,
+     "entryId": null
+    },
+    {
+     "n": 23,
+     "date": "2028-06-01",
+     "opening": 594,
+     "interest": 3,
+     "payment": 300,
+     "principal": 297,
+     "closing": 297,
+     "depreciation": 26928,
+     "entryId": null
+    },
+    {
+     "n": 24,
+     "date": "2028-07-01",
+     "opening": 297,
+     "interest": 1,
+     "payment": 298,
+     "principal": 297,
+     "closing": 0,
+     "depreciation": 26929,
+     "entryId": null
+    }
+   ]
+  },
+  "/entities/01a26496-db4b-73d1-ad4e-d082c78ea3ca/leases/375a1f4b-7c67-482d-8653-c7b9ab0e986b/liability?date=2026-06-30": {
+   "currency": "USD",
+   "balance": 0,
+   "shortTerm": 0,
+   "longTerm": 0
+  },
+  "/entities/01a26496-db4f-72a3-84c2-39e2eba35cf6/leases/68562d15-3225-4f4f-840e-0f0a87bc8160/schedule": {
+   "currency": "RUB",
+   "initialLiability": 1400,
+   "rouCost": 1400,
+   "rows": [
+    {
+     "n": 1,
+     "date": "2025-12-30",
+     "opening": 1400,
+     "interest": 0,
+     "payment": 700,
+     "principal": 700,
+     "closing": 700,
+     "depreciation": 700,
+     "entryId": "c17c28d0-1ad2-4e82-9b41-1533861f75a9"
+    },
+    {
+     "n": 2,
+     "date": "2026-01-30",
+     "opening": 700,
+     "interest": 0,
+     "payment": 700,
+     "principal": 700,
+     "closing": 0,
+     "depreciation": 700,
+     "entryId": "6d2a99f7-7947-4fd8-a175-eef378a02134"
+    }
+   ]
+  },
+  "/entities/01a26496-db4f-72a3-84c2-39e2eba35cf6/leases/68562d15-3225-4f4f-840e-0f0a87bc8160/liability?date=2026-06-30": {
+   "currency": "RUB",
+   "balance": 0,
+   "shortTerm": 0,
+   "longTerm": 0
+  }
+ }
+}

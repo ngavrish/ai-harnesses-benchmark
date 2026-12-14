@@ -1,0 +1,18 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2430; background: #f6f7f9; }
+.app { max-width: 1100px; margin: 0 auto; padding: 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+nav button { padding: 4px 8px; border: 1px solid #c9ced6; background: #fff; border-radius: 4px; cursor: pointer; }
+nav button.active { background: #2f5fd0; color: #fff; border-color: #2f5fd0; }
+.syncbar { display: flex; gap: 12px; align-items: center; padding: 6px 8px; background: #fff; border: 1px solid #dde1e7; border-radius: 4px; margin-bottom: 8px; }
+.error { color: #b00020; background: #fde8eb; padding: 6px 8px; border-radius: 4px; margin: 6px 0; }
+.paywall { color: #6a4b00; background: #fff4d6; padding: 6px 8px; border-radius: 4px; margin: 6px 0; }
+.conflict { color: #6a2b00; background: #ffe7d6; padding: 6px 8px; border-radius: 4px; }
+section { background: #fff; border: 1px solid #dde1e7; border-radius: 4px; padding: 10px; margin-bottom: 10px; }
+.row { display: flex; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid #eef0f3; flex-wrap: wrap; }
+.form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.form input, .form select, .form textarea { padding: 4px; }
+.selected { background: #eef3ff; }
+.muted { color: #6b7380; }
+.amount { font-variant-numeric: tabular-nums; }
+button.lbl::after { content: attr(data-label); }
+.meta::after { content: attr(data-meta); color: #6b7380; }

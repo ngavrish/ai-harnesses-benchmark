@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+build/
+.gradle/
+.kotlin/
+local.properties
+coverage/
+# keep source packages named "data" (e.g. android/app/src/main/java/com/devbench/budget/data)
+!**/src/**/data/

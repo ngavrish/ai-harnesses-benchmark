@@ -1,0 +1,1958 @@
+{
+ "email": "migration@example.com",
+ "password": "password123",
+ "hid": "8c53ed65-e11d-4c4e-9a80-e9d4c34f0cc1",
+ "ids": {
+  "R": "01a2501d-ecda-7277-8617-408aec90bd0c",
+  "R2": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+  "R3": "01a2501d-ece4-70a6-bd87-aadffd701ca6",
+  "F": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+  "I": "01a2501d-eced-71a2-9de0-d28151f54641",
+  "dividend": "3cc7b51c-9277-4f36-b82f-8a5fde768c72",
+  "assetR": "575828d1-01bc-4e0e-88cf-1e2fdf9fdcae",
+  "assetF": "ad47ac67-e5a9-4b88-bf7e-6e331b4476eb"
+ },
+ "get": {
+  "/entities": [
+   {
+    "id": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "name": "OOO Root",
+    "type": "llc",
+    "taxId": null,
+    "residence": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+    "name": "OOO Sub",
+    "type": "llc",
+    "taxId": null,
+    "residence": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-ece4-70a6-bd87-aadffd701ca6",
+    "name": "OOO Assoc",
+    "type": "llc",
+    "taxId": null,
+    "residence": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "name": "SAS Paris",
+    "type": "llc",
+    "taxId": "732829320",
+    "residence": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-eced-71a2-9de0-d28151f54641",
+    "name": "Ivan",
+    "type": "individual",
+    "taxId": null,
+    "residence": "RU",
+    "version": 1
+   }
+  ],
+  "/ownerships": [
+   {
+    "id": "01a2501d-ecf0-7122-a233-bdf43dd55135",
+    "ownerId": "01a2501d-eced-71a2-9de0-d28151f54641",
+    "ownedId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "percent": "100",
+    "from": "2024-01-01",
+    "to": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-ecf5-7155-9e00-e31afb915164",
+    "ownerId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "ownedId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+    "percent": "70",
+    "from": "2024-01-01",
+    "to": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-ecfe-7186-93f4-6dd34ec4865c",
+    "ownerId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "ownedId": "01a2501d-ece4-70a6-bd87-aadffd701ca6",
+    "percent": "25",
+    "from": "2024-01-01",
+    "to": null,
+    "version": 1
+   },
+   {
+    "id": "01a2501d-ecf9-71db-ad32-8c4478ce3092",
+    "ownerId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "ownedId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "percent": "15",
+    "from": "2024-01-01",
+    "to": null,
+    "version": 1
+   }
+  ],
+  "/changes?since=0": {
+   "cursor": 9,
+   "changes": [
+    {
+     "seq": 1,
+     "entity": "entity",
+     "id": "01a2501d-ecda-7277-8617-408aec90bd0c",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ecda-7277-8617-408aec90bd0c",
+      "name": "OOO Root",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 2,
+     "entity": "entity",
+     "id": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+      "name": "OOO Sub",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 3,
+     "entity": "entity",
+     "id": "01a2501d-ece4-70a6-bd87-aadffd701ca6",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ece4-70a6-bd87-aadffd701ca6",
+      "name": "OOO Assoc",
+      "type": "llc",
+      "taxId": null,
+      "residence": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 4,
+     "entity": "entity",
+     "id": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+      "name": "SAS Paris",
+      "type": "llc",
+      "taxId": "732829320",
+      "residence": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 5,
+     "entity": "entity",
+     "id": "01a2501d-eced-71a2-9de0-d28151f54641",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-eced-71a2-9de0-d28151f54641",
+      "name": "Ivan",
+      "type": "individual",
+      "taxId": null,
+      "residence": "RU",
+      "version": 1
+     }
+    },
+    {
+     "seq": 6,
+     "entity": "ownership",
+     "id": "01a2501d-ecf0-7122-a233-bdf43dd55135",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ecf0-7122-a233-bdf43dd55135",
+      "ownerId": "01a2501d-eced-71a2-9de0-d28151f54641",
+      "ownedId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+      "percent": "100",
+      "from": "2024-01-01",
+      "to": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 7,
+     "entity": "ownership",
+     "id": "01a2501d-ecf5-7155-9e00-e31afb915164",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ecf5-7155-9e00-e31afb915164",
+      "ownerId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+      "ownedId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+      "percent": "70",
+      "from": "2024-01-01",
+      "to": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 8,
+     "entity": "ownership",
+     "id": "01a2501d-ecf9-71db-ad32-8c4478ce3092",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ecf9-71db-ad32-8c4478ce3092",
+      "ownerId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+      "ownedId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+      "percent": "15",
+      "from": "2024-01-01",
+      "to": null,
+      "version": 1
+     }
+    },
+    {
+     "seq": 9,
+     "entity": "ownership",
+     "id": "01a2501d-ecfe-7186-93f4-6dd34ec4865c",
+     "deleted": false,
+     "data": {
+      "id": "01a2501d-ecfe-7186-93f4-6dd34ec4865c",
+      "ownerId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+      "ownedId": "01a2501d-ece4-70a6-bd87-aadffd701ca6",
+      "percent": "25",
+      "from": "2024-01-01",
+      "to": null,
+      "version": 1
+     }
+    }
+   ]
+  },
+  "/consolidation?parentId=01a2501d-ecda-7277-8617-408aec90bd0c&year=2025": {
+   "parentId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+   "year": 2025,
+   "perimeter": [
+    {
+     "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+     "interest": "100.000000"
+    },
+    {
+     "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "interest": "70.000000"
+    }
+   ],
+   "accounts": [
+    {
+     "code": "51",
+     "balance": 12595000
+    },
+    {
+     "code": "76.01",
+     "balance": 5000
+    },
+    {
+     "code": "80",
+     "balance": -12000000
+    },
+    {
+     "code": "84",
+     "balance": -600000
+    },
+    {
+     "code": "90.02",
+     "balance": 600000
+    }
+   ],
+   "intercompany": [
+    {
+     "a": "01a2501d-ecda-7277-8617-408aec90bd0c",
+     "b": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "difference": -600000
+    }
+   ],
+   "minorityInterests": [
+    {
+     "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "amount": 600000
+    }
+   ],
+   "totalMinority": 600000
+  },
+  "/consolidation?parentId=01a2501d-ecda-7277-8617-408aec90bd0c&year=2026": {
+   "parentId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+   "year": 2026,
+   "perimeter": [
+    {
+     "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+     "interest": "100.000000"
+    },
+    {
+     "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "interest": "70.000000"
+    }
+   ],
+   "accounts": [
+    {
+     "code": "01",
+     "balance": 120000
+    },
+    {
+     "code": "02",
+     "balance": -50000
+    },
+    {
+     "code": "51",
+     "balance": 12388000
+    },
+    {
+     "code": "68.01",
+     "balance": -13000
+    },
+    {
+     "code": "76.01",
+     "balance": 5000
+    },
+    {
+     "code": "80",
+     "balance": -12000000
+    },
+    {
+     "code": "84",
+     "balance": -500000
+    },
+    {
+     "code": "90.02",
+     "balance": 600000
+    },
+    {
+     "code": "91.02",
+     "balance": 50000
+    }
+   ],
+   "intercompany": [
+    {
+     "a": "01a2501d-ecda-7277-8617-408aec90bd0c",
+     "b": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "difference": -600000
+    }
+   ],
+   "minorityInterests": [
+    {
+     "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+     "amount": 600000
+    }
+   ],
+   "totalMinority": 600000
+  },
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/fec?year=2025": "JournalCode|JournalLib|EcritureNum|EcritureDate|CompteNum|CompteLib|CompAuxNum|CompAuxLib|PieceRef|PieceDate|EcritureLib|Debit|Credit|EcritureLet|DateLet|ValidDate|Montantdevise|Idevise\r\nOD|Opérations diverses|1|20250105|5121|BNP|||P1|20250105|Op|50000,00|0,00|||20261207||\r\nOD|Opérations diverses|1|20250105|101|Capital|||P1|20250105|Op|0,00|50000,00|||20261207||\r\nVE|Ventes|2|20250601|411|Clients|||P1|20250601|Op|1200,00|0,00|||20261207||\r\nVE|Ventes|2|20250601|706|Prestations de services|||P1|20250601|Op|0,00|1000,00|||20261207||\r\nVE|Ventes|2|20250601|44571|TVA collectée|||P1|20250601|Op|0,00|200,00|||20261207||\r\nAC|Achats|3|20250701|606|Achats non stockés de matière et fournitures|||P1|20250701|Op|300,00|0,00|||20261207||\r\nAC|Achats|3|20250701|5121|BNP|||P1|20250701|Op|0,00|300,00|||20261207||\r\nCL|Clôture|4|20251231|606|Achats non stockés de matière et fournitures|||CL2025|20251231|Clôture 2025|0,00|300,00|||20261207||\r\nCL|Clôture|4|20251231|706|Prestations de services|||CL2025|20251231|Clôture 2025|1000,00|0,00|||20261207||\r\nCL|Clôture|4|20251231|120|Résultat de l'exercice (bénéfice)|||CL2025|20251231|Clôture 2025|0,00|700,00|||20261207||\r\n",
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/books": {
+   "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+   "framework": "ru",
+   "currency": "RUB",
+   "closedYears": [
+    2025
+   ]
+  },
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/chart": [
+   {
+    "code": "01",
+    "name": "Основные средства",
+    "custom": false
+   },
+   {
+    "code": "02",
+    "name": "Амортизация основных средств",
+    "custom": false
+   },
+   {
+    "code": "19",
+    "name": "НДС по приобретённым ценностям",
+    "custom": false
+   },
+   {
+    "code": "41",
+    "name": "Товары",
+    "custom": false
+   },
+   {
+    "code": "50",
+    "name": "Касса",
+    "custom": false
+   },
+   {
+    "code": "51",
+    "name": "Расчётные счета",
+    "custom": false
+   },
+   {
+    "code": "52",
+    "name": "Валютные счета",
+    "custom": false
+   },
+   {
+    "code": "58",
+    "name": "Финансовые вложения",
+    "custom": false
+   },
+   {
+    "code": "60",
+    "name": "Расчёты с поставщиками и подрядчиками",
+    "custom": false
+   },
+   {
+    "code": "62",
+    "name": "Расчёты с покупателями и заказчиками",
+    "custom": false
+   },
+   {
+    "code": "66",
+    "name": "Расчёты по краткосрочным кредитам и займам",
+    "custom": false
+   },
+   {
+    "code": "67",
+    "name": "Расчёты по долгосрочным кредитам и займам",
+    "custom": false
+   },
+   {
+    "code": "68.01",
+    "name": "НДФЛ",
+    "custom": false
+   },
+   {
+    "code": "68.02",
+    "name": "НДС",
+    "custom": false
+   },
+   {
+    "code": "68.04",
+    "name": "Налог на прибыль",
+    "custom": false
+   },
+   {
+    "code": "70",
+    "name": "Расчёты с персоналом по оплате труда",
+    "custom": false
+   },
+   {
+    "code": "75",
+    "name": "Расчёты с учредителями",
+    "custom": false
+   },
+   {
+    "code": "76",
+    "name": "Расчёты с разными дебиторами и кредиторами",
+    "custom": false
+   },
+   {
+    "code": "76.01",
+    "name": "Прочие",
+    "custom": true
+   },
+   {
+    "code": "80",
+    "name": "Уставный капитал",
+    "custom": false
+   },
+   {
+    "code": "84",
+    "name": "Нераспределённая прибыль (непокрытый убыток)",
+    "custom": false
+   },
+   {
+    "code": "90.01",
+    "name": "Выручка",
+    "custom": false
+   },
+   {
+    "code": "90.02",
+    "name": "Себестоимость продаж",
+    "custom": false
+   },
+   {
+    "code": "90.03",
+    "name": "НДС",
+    "custom": false
+   },
+   {
+    "code": "91.01",
+    "name": "Прочие доходы",
+    "custom": false
+   },
+   {
+    "code": "91.02",
+    "name": "Прочие расходы",
+    "custom": false
+   },
+   {
+    "code": "99",
+    "name": "Прибыли и убытки",
+    "custom": false
+   }
+  ],
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/entries": [
+   {
+    "id": "f41064d8-c849-4a00-8a0a-79229674bfe8",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 1,
+    "date": "2025-01-10",
+    "journal": "OD",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "51",
+      "debit": 10000000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "80",
+      "debit": 0,
+      "credit": 10000000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "a3a42d88-e87a-4ac4-b0e7-f158992111a6",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 2,
+    "date": "2025-03-01",
+    "journal": "VE",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "62",
+      "debit": 600000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4"
+     },
+     {
+      "account": "90.01",
+      "debit": 0,
+      "credit": 600000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "16000835-8997-41a0-a8f0-a2527e3f99b9",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 4,
+    "date": "2025-04-01",
+    "journal": "BQ",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "51",
+      "debit": 600000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "62",
+      "debit": 0,
+      "credit": 600000,
+      "label": "Op",
+      "partnerId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4"
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "d26474d3-db0b-42be-a0ed-bcaaa1b300b9",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 3,
+    "date": "2025-04-15",
+    "journal": "OD",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "76.01",
+      "debit": 5000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 5000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "1e7dbb1b-9591-4c50-942b-f79cfd2a7802",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 5,
+    "date": "2025-05-01",
+    "journal": "OD",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 1234,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 1234,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "e40a4f83-c206-494f-bfe5-5a088470a7ad",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 6,
+    "date": "2025-05-02",
+    "journal": "OD",
+    "label": "Сторно 5",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 0,
+      "credit": 1234,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "51",
+      "debit": 1234,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": "1e7dbb1b-9591-4c50-942b-f79cfd2a7802"
+   },
+   {
+    "id": "12359b20-c445-444e-9de2-388354000f1c",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 7,
+    "date": "2025-12-31",
+    "journal": "CL",
+    "label": "Закрытие 2025",
+    "pieceRef": "CL2025",
+    "lines": [
+     {
+      "account": "90.01",
+      "debit": 600000,
+      "credit": 0,
+      "label": "Закрытие 2025",
+      "partnerId": null
+     },
+     {
+      "account": "99",
+      "debit": 0,
+      "credit": 600000,
+      "label": "Закрытие 2025",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "61e2e77d-ab7f-4868-b0c0-2ed435f17b2f",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 8,
+    "date": "2025-12-31",
+    "journal": "CL",
+    "label": "Закрытие 2025",
+    "pieceRef": "CL2025",
+    "lines": [
+     {
+      "account": "99",
+      "debit": 600000,
+      "credit": 0,
+      "label": "Закрытие 2025",
+      "partnerId": null
+     },
+     {
+      "account": "84",
+      "debit": 0,
+      "credit": 600000,
+      "label": "Закрытие 2025",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "e93e8170-80ee-4bea-96ac-4e77009dfe26",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 3,
+    "date": "2026-01-15",
+    "journal": "AC",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "01",
+      "debit": 120000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 120000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "61fba75e-4832-4814-8de9-58884f6ad304",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 1,
+    "date": "2026-02-01",
+    "journal": "OD",
+    "label": "Начисление дивидендов",
+    "pieceRef": "DIV1",
+    "lines": [
+     {
+      "account": "84",
+      "debit": 100000,
+      "credit": 0,
+      "label": "Начисление дивидендов",
+      "partnerId": null
+     },
+     {
+      "account": "75",
+      "debit": 0,
+      "credit": 100000,
+      "label": "Начисление дивидендов",
+      "partnerId": "01a2501d-eced-71a2-9de0-d28151f54641"
+     },
+     {
+      "account": "75",
+      "debit": 13000,
+      "credit": 0,
+      "label": "Начисление дивидендов",
+      "partnerId": "01a2501d-eced-71a2-9de0-d28151f54641"
+     },
+     {
+      "account": "68.01",
+      "debit": 0,
+      "credit": 13000,
+      "label": "Начисление дивидендов",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "63d6e601-975e-4ff9-8d67-7874a887467a",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 2,
+    "date": "2026-02-01",
+    "journal": "BQ",
+    "label": "Выплата дивидендов",
+    "pieceRef": "DIV1",
+    "lines": [
+     {
+      "account": "75",
+      "debit": 87000,
+      "credit": 0,
+      "label": "Выплата дивидендов",
+      "partnerId": "01a2501d-eced-71a2-9de0-d28151f54641"
+     },
+     {
+      "account": "51",
+      "debit": 0,
+      "credit": 87000,
+      "label": "Выплата дивидендов",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "177f0aa5-75c1-4aac-a92b-9d5436121a2f",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 4,
+    "date": "2026-02-28",
+    "journal": "OD",
+    "label": "Амортизация Car 2026-02",
+    "pieceRef": "AM202602",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 10000,
+      "credit": 0,
+      "label": "Амортизация Car 2026-02",
+      "partnerId": null
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 10000,
+      "label": "Амортизация Car 2026-02",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "55f1c854-727a-45a4-88da-da3821f883d2",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 5,
+    "date": "2026-03-31",
+    "journal": "OD",
+    "label": "Амортизация Car 2026-03",
+    "pieceRef": "AM202603",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 10000,
+      "credit": 0,
+      "label": "Амортизация Car 2026-03",
+      "partnerId": null
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 10000,
+      "label": "Амортизация Car 2026-03",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "941119ad-7a16-4e99-96ea-b836a2e83442",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 6,
+    "date": "2026-04-30",
+    "journal": "OD",
+    "label": "Амортизация Car 2026-04",
+    "pieceRef": "AM202604",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 10000,
+      "credit": 0,
+      "label": "Амортизация Car 2026-04",
+      "partnerId": null
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 10000,
+      "label": "Амортизация Car 2026-04",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "fd6ceca9-de83-4762-9a8c-8ff1cac11827",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 7,
+    "date": "2026-05-31",
+    "journal": "OD",
+    "label": "Амортизация Car 2026-05",
+    "pieceRef": "AM202605",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 10000,
+      "credit": 0,
+      "label": "Амортизация Car 2026-05",
+      "partnerId": null
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 10000,
+      "label": "Амортизация Car 2026-05",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "0d59c756-6ed1-4e0f-84c0-df0ae6b23270",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "number": 8,
+    "date": "2026-06-30",
+    "journal": "OD",
+    "label": "Амортизация Car 2026-06",
+    "pieceRef": "AM202606",
+    "lines": [
+     {
+      "account": "91.02",
+      "debit": 10000,
+      "credit": 0,
+      "label": "Амортизация Car 2026-06",
+      "partnerId": null
+     },
+     {
+      "account": "02",
+      "debit": 0,
+      "credit": 10000,
+      "label": "Амортизация Car 2026-06",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   }
+  ],
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/trial-balance?from=2025-01-01&to=2026-12-31": {
+   "rows": [
+    {
+     "code": "01",
+     "name": "Основные средства",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 120000,
+     "credit": 0,
+     "closingDebit": 120000,
+     "closingCredit": 0
+    },
+    {
+     "code": "02",
+     "name": "Амортизация основных средств",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 50000,
+     "closingDebit": 0,
+     "closingCredit": 50000
+    },
+    {
+     "code": "51",
+     "name": "Расчётные счета",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 10601234,
+     "credit": 213234,
+     "closingDebit": 10388000,
+     "closingCredit": 0
+    },
+    {
+     "code": "62",
+     "name": "Расчёты с покупателями и заказчиками",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 600000,
+     "credit": 600000,
+     "closingDebit": 0,
+     "closingCredit": 0
+    },
+    {
+     "code": "68.01",
+     "name": "НДФЛ",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 13000,
+     "closingDebit": 0,
+     "closingCredit": 13000
+    },
+    {
+     "code": "75",
+     "name": "Расчёты с учредителями",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 100000,
+     "credit": 100000,
+     "closingDebit": 0,
+     "closingCredit": 0
+    },
+    {
+     "code": "76.01",
+     "name": "Прочие",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 5000,
+     "credit": 0,
+     "closingDebit": 5000,
+     "closingCredit": 0
+    },
+    {
+     "code": "80",
+     "name": "Уставный капитал",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 10000000,
+     "closingDebit": 0,
+     "closingCredit": 10000000
+    },
+    {
+     "code": "84",
+     "name": "Нераспределённая прибыль (непокрытый убыток)",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 100000,
+     "credit": 600000,
+     "closingDebit": 0,
+     "closingCredit": 500000
+    },
+    {
+     "code": "90.01",
+     "name": "Выручка",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 600000,
+     "credit": 600000,
+     "closingDebit": 0,
+     "closingCredit": 0
+    },
+    {
+     "code": "91.02",
+     "name": "Прочие расходы",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 51234,
+     "credit": 1234,
+     "closingDebit": 50000,
+     "closingCredit": 0
+    },
+    {
+     "code": "99",
+     "name": "Прибыли и убытки",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 600000,
+     "credit": 600000,
+     "closingDebit": 0,
+     "closingCredit": 0
+    }
+   ],
+   "totals": {
+    "openingDebit": 0,
+    "openingCredit": 0,
+    "debit": 12777468,
+    "credit": 12777468,
+    "closingDebit": 10563000,
+    "closingCredit": 10563000
+   }
+  },
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/income-statement?year=2025": {
+   "year": 2025,
+   "revenue": 600000,
+   "expenses": 0,
+   "result": 600000
+  },
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/income-statement?year=2026": {
+   "year": 2026,
+   "revenue": 0,
+   "expenses": 50000,
+   "result": -50000
+  },
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/vat?from=2025-01-01&to=2025-12-31": {
+   "collected": 0,
+   "deductible": 0,
+   "net": 0
+  },
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/fixed-assets": [
+   {
+    "id": "575828d1-01bc-4e0e-88cf-1e2fdf9fdcae",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "name": "Car",
+    "account": "01",
+    "cost": 120000,
+    "inServiceDate": "2026-01-15",
+    "usefulLifeMonths": 12
+   }
+  ],
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/dividends": [
+   {
+    "id": "3cc7b51c-9277-4f36-b82f-8a5fde768c72",
+    "entityId": "01a2501d-ecda-7277-8617-408aec90bd0c",
+    "date": "2026-02-01",
+    "amount": 100000,
+    "pieceRef": "DIV1",
+    "recipients": [
+     {
+      "entityId": "01a2501d-eced-71a2-9de0-d28151f54641",
+      "percent": "100",
+      "gross": 100000,
+      "withholding": [
+       {
+        "kind": "ndfl",
+        "rate": "13",
+        "amount": 13000
+       }
+      ],
+      "net": 87000,
+      "basis": [
+       "НК РФ ст. 224 п. 1.1",
+       "НК РФ ст. 52 п. 6"
+      ]
+     }
+    ],
+    "totalGross": 100000,
+    "totalWithholding": 13000,
+    "totalNet": 87000,
+    "entryIds": [
+     "61fba75e-4832-4814-8de9-58884f6ad304",
+     "63d6e601-975e-4ff9-8d67-7874a887467a"
+    ]
+   }
+  ],
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/books": {
+   "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+   "framework": "ru",
+   "currency": "RUB",
+   "closedYears": []
+  },
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/chart": [
+   {
+    "code": "01",
+    "name": "Основные средства",
+    "custom": false
+   },
+   {
+    "code": "02",
+    "name": "Амортизация основных средств",
+    "custom": false
+   },
+   {
+    "code": "19",
+    "name": "НДС по приобретённым ценностям",
+    "custom": false
+   },
+   {
+    "code": "41",
+    "name": "Товары",
+    "custom": false
+   },
+   {
+    "code": "50",
+    "name": "Касса",
+    "custom": false
+   },
+   {
+    "code": "51",
+    "name": "Расчётные счета",
+    "custom": false
+   },
+   {
+    "code": "52",
+    "name": "Валютные счета",
+    "custom": false
+   },
+   {
+    "code": "58",
+    "name": "Финансовые вложения",
+    "custom": false
+   },
+   {
+    "code": "60",
+    "name": "Расчёты с поставщиками и подрядчиками",
+    "custom": false
+   },
+   {
+    "code": "62",
+    "name": "Расчёты с покупателями и заказчиками",
+    "custom": false
+   },
+   {
+    "code": "66",
+    "name": "Расчёты по краткосрочным кредитам и займам",
+    "custom": false
+   },
+   {
+    "code": "67",
+    "name": "Расчёты по долгосрочным кредитам и займам",
+    "custom": false
+   },
+   {
+    "code": "68.01",
+    "name": "НДФЛ",
+    "custom": false
+   },
+   {
+    "code": "68.02",
+    "name": "НДС",
+    "custom": false
+   },
+   {
+    "code": "68.04",
+    "name": "Налог на прибыль",
+    "custom": false
+   },
+   {
+    "code": "70",
+    "name": "Расчёты с персоналом по оплате труда",
+    "custom": false
+   },
+   {
+    "code": "75",
+    "name": "Расчёты с учредителями",
+    "custom": false
+   },
+   {
+    "code": "76",
+    "name": "Расчёты с разными дебиторами и кредиторами",
+    "custom": false
+   },
+   {
+    "code": "80",
+    "name": "Уставный капитал",
+    "custom": false
+   },
+   {
+    "code": "84",
+    "name": "Нераспределённая прибыль (непокрытый убыток)",
+    "custom": false
+   },
+   {
+    "code": "90.01",
+    "name": "Выручка",
+    "custom": false
+   },
+   {
+    "code": "90.02",
+    "name": "Себестоимость продаж",
+    "custom": false
+   },
+   {
+    "code": "90.03",
+    "name": "НДС",
+    "custom": false
+   },
+   {
+    "code": "91.01",
+    "name": "Прочие доходы",
+    "custom": false
+   },
+   {
+    "code": "91.02",
+    "name": "Прочие расходы",
+    "custom": false
+   },
+   {
+    "code": "99",
+    "name": "Прибыли и убытки",
+    "custom": false
+   }
+  ],
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/entries": [
+   {
+    "id": "5600218b-376c-4755-af0a-26824640eff6",
+    "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+    "number": 1,
+    "date": "2025-02-01",
+    "journal": "OD",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "51",
+      "debit": 2000000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "80",
+      "debit": 0,
+      "credit": 2000000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "cbd3faea-c12e-496b-b57f-11641efd3a72",
+    "entityId": "01a2501d-ecdf-72f7-af21-5e2576b30bb4",
+    "number": 2,
+    "date": "2025-03-01",
+    "journal": "AC",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "90.02",
+      "debit": 600000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "60",
+      "debit": 0,
+      "credit": 600000,
+      "label": "Op",
+      "partnerId": "01a2501d-ecda-7277-8617-408aec90bd0c"
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   }
+  ],
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/trial-balance?from=2025-01-01&to=2026-12-31": {
+   "rows": [
+    {
+     "code": "51",
+     "name": "Расчётные счета",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 2000000,
+     "credit": 0,
+     "closingDebit": 2000000,
+     "closingCredit": 0
+    },
+    {
+     "code": "60",
+     "name": "Расчёты с поставщиками и подрядчиками",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 600000,
+     "closingDebit": 0,
+     "closingCredit": 600000
+    },
+    {
+     "code": "80",
+     "name": "Уставный капитал",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 2000000,
+     "closingDebit": 0,
+     "closingCredit": 2000000
+    },
+    {
+     "code": "90.02",
+     "name": "Себестоимость продаж",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 600000,
+     "credit": 0,
+     "closingDebit": 600000,
+     "closingCredit": 0
+    }
+   ],
+   "totals": {
+    "openingDebit": 0,
+    "openingCredit": 0,
+    "debit": 2600000,
+    "credit": 2600000,
+    "closingDebit": 2600000,
+    "closingCredit": 2600000
+   }
+  },
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/income-statement?year=2025": {
+   "year": 2025,
+   "revenue": 0,
+   "expenses": 600000,
+   "result": -600000
+  },
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/income-statement?year=2026": {
+   "year": 2026,
+   "revenue": 0,
+   "expenses": 0,
+   "result": 0
+  },
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/vat?from=2025-01-01&to=2025-12-31": {
+   "collected": 0,
+   "deductible": 0,
+   "net": 0
+  },
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/fixed-assets": [],
+  "/entities/01a2501d-ecdf-72f7-af21-5e2576b30bb4/dividends": [],
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/books": {
+   "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+   "framework": "fr",
+   "currency": "EUR",
+   "closedYears": [
+    2025
+   ]
+  },
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/chart": [
+   {
+    "code": "101",
+    "name": "Capital",
+    "custom": false
+   },
+   {
+    "code": "106",
+    "name": "Réserves",
+    "custom": false
+   },
+   {
+    "code": "120",
+    "name": "Résultat de l'exercice (bénéfice)",
+    "custom": false
+   },
+   {
+    "code": "129",
+    "name": "Résultat de l'exercice (perte)",
+    "custom": false
+   },
+   {
+    "code": "164",
+    "name": "Emprunts auprès des établissements de crédit",
+    "custom": false
+   },
+   {
+    "code": "211",
+    "name": "Terrains",
+    "custom": false
+   },
+   {
+    "code": "213",
+    "name": "Constructions",
+    "custom": false
+   },
+   {
+    "code": "261",
+    "name": "Titres de participation",
+    "custom": false
+   },
+   {
+    "code": "2813",
+    "name": "Amortissements des constructions",
+    "custom": false
+   },
+   {
+    "code": "401",
+    "name": "Fournisseurs",
+    "custom": false
+   },
+   {
+    "code": "411",
+    "name": "Clients",
+    "custom": false
+   },
+   {
+    "code": "421",
+    "name": "Personnel - rémunérations dues",
+    "custom": false
+   },
+   {
+    "code": "442",
+    "name": "Contributions, impôts et taxes recouvrés pour le compte de l'État",
+    "custom": false
+   },
+   {
+    "code": "44566",
+    "name": "TVA sur autres biens et services",
+    "custom": false
+   },
+   {
+    "code": "44571",
+    "name": "TVA collectée",
+    "custom": false
+   },
+   {
+    "code": "455",
+    "name": "Associés - comptes courants",
+    "custom": false
+   },
+   {
+    "code": "457",
+    "name": "Associés - dividendes à payer",
+    "custom": false
+   },
+   {
+    "code": "512",
+    "name": "Banques",
+    "custom": false
+   },
+   {
+    "code": "5121",
+    "name": "BNP",
+    "custom": true
+   },
+   {
+    "code": "530",
+    "name": "Caisse",
+    "custom": false
+   },
+   {
+    "code": "606",
+    "name": "Achats non stockés de matière et fournitures",
+    "custom": false
+   },
+   {
+    "code": "613",
+    "name": "Locations",
+    "custom": false
+   },
+   {
+    "code": "622",
+    "name": "Rémunérations d'intermédiaires et honoraires",
+    "custom": false
+   },
+   {
+    "code": "641",
+    "name": "Rémunérations du personnel",
+    "custom": false
+   },
+   {
+    "code": "661",
+    "name": "Charges d'intérêts",
+    "custom": false
+   },
+   {
+    "code": "6811",
+    "name": "Dotations aux amortissements sur immobilisations incorporelles et corporelles",
+    "custom": false
+   },
+   {
+    "code": "706",
+    "name": "Prestations de services",
+    "custom": false
+   },
+   {
+    "code": "761",
+    "name": "Produits de participations",
+    "custom": false
+   }
+  ],
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/entries": [
+   {
+    "id": "c80b65f1-b4db-4372-86ef-ecb29fe2f62f",
+    "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "number": 1,
+    "date": "2025-01-05",
+    "journal": "OD",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "5121",
+      "debit": 5000000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "101",
+      "debit": 0,
+      "credit": 5000000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "f7e799ef-c606-4ce0-bd34-871494c5a730",
+    "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "number": 2,
+    "date": "2025-06-01",
+    "journal": "VE",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "411",
+      "debit": 120000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "706",
+      "debit": 0,
+      "credit": 100000,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "44571",
+      "debit": 0,
+      "credit": 20000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "53a0f38e-2bee-49c0-a548-6187686c2637",
+    "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "number": 3,
+    "date": "2025-07-01",
+    "journal": "AC",
+    "label": "Op",
+    "pieceRef": "P1",
+    "lines": [
+     {
+      "account": "606",
+      "debit": 30000,
+      "credit": 0,
+      "label": "Op",
+      "partnerId": null
+     },
+     {
+      "account": "5121",
+      "debit": 0,
+      "credit": 30000,
+      "label": "Op",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "52fc3094-42a6-41c0-871f-fab9c1a0dba3",
+    "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "number": 4,
+    "date": "2025-12-31",
+    "journal": "CL",
+    "label": "Clôture 2025",
+    "pieceRef": "CL2025",
+    "lines": [
+     {
+      "account": "606",
+      "debit": 0,
+      "credit": 30000,
+      "label": "Clôture 2025",
+      "partnerId": null
+     },
+     {
+      "account": "706",
+      "debit": 100000,
+      "credit": 0,
+      "label": "Clôture 2025",
+      "partnerId": null
+     },
+     {
+      "account": "120",
+      "debit": 0,
+      "credit": 70000,
+      "label": "Clôture 2025",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   },
+   {
+    "id": "04202e1c-d7da-440e-868e-2e17be19c71f",
+    "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "number": 1,
+    "date": "2026-12-31",
+    "journal": "OD",
+    "label": "Dotation Bureau 2026",
+    "pieceRef": "AM2026",
+    "lines": [
+     {
+      "account": "6811",
+      "debit": 16500,
+      "credit": 0,
+      "label": "Dotation Bureau 2026",
+      "partnerId": null
+     },
+     {
+      "account": "2813",
+      "debit": 0,
+      "credit": 16500,
+      "label": "Dotation Bureau 2026",
+      "partnerId": null
+     }
+    ],
+    "validDate": "2026-12-07",
+    "reversalOf": null
+   }
+  ],
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/trial-balance?from=2025-01-01&to=2026-12-31": {
+   "rows": [
+    {
+     "code": "101",
+     "name": "Capital",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 5000000,
+     "closingDebit": 0,
+     "closingCredit": 5000000
+    },
+    {
+     "code": "120",
+     "name": "Résultat de l'exercice (bénéfice)",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 70000,
+     "closingDebit": 0,
+     "closingCredit": 70000
+    },
+    {
+     "code": "2813",
+     "name": "Amortissements des constructions",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 16500,
+     "closingDebit": 0,
+     "closingCredit": 16500
+    },
+    {
+     "code": "411",
+     "name": "Clients",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 120000,
+     "credit": 0,
+     "closingDebit": 120000,
+     "closingCredit": 0
+    },
+    {
+     "code": "44571",
+     "name": "TVA collectée",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 0,
+     "credit": 20000,
+     "closingDebit": 0,
+     "closingCredit": 20000
+    },
+    {
+     "code": "5121",
+     "name": "BNP",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 5000000,
+     "credit": 30000,
+     "closingDebit": 4970000,
+     "closingCredit": 0
+    },
+    {
+     "code": "606",
+     "name": "Achats non stockés de matière et fournitures",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 30000,
+     "credit": 30000,
+     "closingDebit": 0,
+     "closingCredit": 0
+    },
+    {
+     "code": "6811",
+     "name": "Dotations aux amortissements sur immobilisations incorporelles et corporelles",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 16500,
+     "credit": 0,
+     "closingDebit": 16500,
+     "closingCredit": 0
+    },
+    {
+     "code": "706",
+     "name": "Prestations de services",
+     "openingDebit": 0,
+     "openingCredit": 0,
+     "debit": 100000,
+     "credit": 100000,
+     "closingDebit": 0,
+     "closingCredit": 0
+    }
+   ],
+   "totals": {
+    "openingDebit": 0,
+    "openingCredit": 0,
+    "debit": 5266500,
+    "credit": 5266500,
+    "closingDebit": 5106500,
+    "closingCredit": 5106500
+   }
+  },
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/income-statement?year=2025": {
+   "year": 2025,
+   "revenue": 100000,
+   "expenses": 30000,
+   "result": 70000
+  },
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/income-statement?year=2026": {
+   "year": 2026,
+   "revenue": 0,
+   "expenses": 16500,
+   "result": -16500
+  },
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/vat?from=2025-01-01&to=2025-12-31": {
+   "collected": 20000,
+   "deductible": 0,
+   "net": 20000
+  },
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/fixed-assets": [
+   {
+    "id": "ad47ac67-e5a9-4b88-bf7e-6e331b4476eb",
+    "entityId": "01a2501d-ece9-70f9-b5be-a59af68ca247",
+    "name": "Bureau",
+    "account": "213",
+    "cost": 36000,
+    "inServiceDate": "2026-02-01",
+    "usefulLifeMonths": 24
+   }
+  ],
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/dividends": [],
+  "/entities/01a2501d-ecda-7277-8617-408aec90bd0c/fixed-assets/575828d1-01bc-4e0e-88cf-1e2fdf9fdcae/schedule": [
+   {
+    "period": "2026-02",
+    "date": "2026-02-28",
+    "amount": 10000,
+    "cumulative": 10000,
+    "netBookValue": 110000,
+    "entryId": "177f0aa5-75c1-4aac-a92b-9d5436121a2f"
+   },
+   {
+    "period": "2026-03",
+    "date": "2026-03-31",
+    "amount": 10000,
+    "cumulative": 20000,
+    "netBookValue": 100000,
+    "entryId": "55f1c854-727a-45a4-88da-da3821f883d2"
+   },
+   {
+    "period": "2026-04",
+    "date": "2026-04-30",
+    "amount": 10000,
+    "cumulative": 30000,
+    "netBookValue": 90000,
+    "entryId": "941119ad-7a16-4e99-96ea-b836a2e83442"
+   },
+   {
+    "period": "2026-05",
+    "date": "2026-05-31",
+    "amount": 10000,
+    "cumulative": 40000,
+    "netBookValue": 80000,
+    "entryId": "fd6ceca9-de83-4762-9a8c-8ff1cac11827"
+   },
+   {
+    "period": "2026-06",
+    "date": "2026-06-30",
+    "amount": 10000,
+    "cumulative": 50000,
+    "netBookValue": 70000,
+    "entryId": "0d59c756-6ed1-4e0f-84c0-df0ae6b23270"
+   },
+   {
+    "period": "2026-07",
+    "date": "2026-07-31",
+    "amount": 10000,
+    "cumulative": 60000,
+    "netBookValue": 60000,
+    "entryId": null
+   },
+   {
+    "period": "2026-08",
+    "date": "2026-08-31",
+    "amount": 10000,
+    "cumulative": 70000,
+    "netBookValue": 50000,
+    "entryId": null
+   },
+   {
+    "period": "2026-09",
+    "date": "2026-09-30",
+    "amount": 10000,
+    "cumulative": 80000,
+    "netBookValue": 40000,
+    "entryId": null
+   },
+   {
+    "period": "2026-10",
+    "date": "2026-10-31",
+    "amount": 10000,
+    "cumulative": 90000,
+    "netBookValue": 30000,
+    "entryId": null
+   },
+   {
+    "period": "2026-11",
+    "date": "2026-11-30",
+    "amount": 10000,
+    "cumulative": 100000,
+    "netBookValue": 20000,
+    "entryId": null
+   },
+   {
+    "period": "2026-12",
+    "date": "2026-12-31",
+    "amount": 10000,
+    "cumulative": 110000,
+    "netBookValue": 10000,
+    "entryId": null
+   },
+   {
+    "period": "2027-01",
+    "date": "2027-01-31",
+    "amount": 10000,
+    "cumulative": 120000,
+    "netBookValue": 0,
+    "entryId": null
+   }
+  ],
+  "/entities/01a2501d-ece9-70f9-b5be-a59af68ca247/fixed-assets/ad47ac67-e5a9-4b88-bf7e-6e331b4476eb/schedule": [
+   {
+    "period": "2026",
+    "date": "2026-12-31",
+    "amount": 16500,
+    "cumulative": 16500,
+    "netBookValue": 19500,
+    "entryId": "04202e1c-d7da-440e-868e-2e17be19c71f"
+   },
+   {
+    "period": "2027",
+    "date": "2027-12-31",
+    "amount": 18000,
+    "cumulative": 34500,
+    "netBookValue": 1500,
+    "entryId": null
+   },
+   {
+    "period": "2028",
+    "date": "2028-12-31",
+    "amount": 1500,
+    "cumulative": 36000,
+    "netBookValue": 0,
+    "entryId": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.gradle/
+coverage/
+test-results/
+playwright-report/
+allure-results/
+.env
+data/

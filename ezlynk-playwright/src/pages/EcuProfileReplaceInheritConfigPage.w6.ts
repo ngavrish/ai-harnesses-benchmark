@@ -1,0 +1,279 @@
+import { type Locator } from '@playwright/test';
+import { cleanUpAll } from '../testdata/cleanup.js';
+import { ECU_PROFILE_REPLACE_INHERIT_CONFIG as data } from '../testdata/ecuProfileReplaceInheritConfig.w6.js';
+import { EcuProfileReplaceCorrectionsPage } from './EcuProfileReplaceCorrectionsPage.w6.js';
+
+type ReplaceInheritConfigFixtures = Parameters<
+  Parameters<typeof import('../testdata/ecuProfileReplaceInheritConfigFixtures.w6.js').test>[2]
+>[0];
+
+type ModuleKind = 'ecm' | 'tcm';
+
+/**
+ * Формирует регулярное выражение точного совпадения текста элемента с учётом пробелов вокруг.
+ * @param text Ожидаемый текст.
+ * @returns Регулярное выражение полного совпадения.
+ */
+function formatExactText(text: string): RegExp {
+  return new RegExp(`^\\s*${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`);
+}
+
+/**
+ * Визард "Replace profile" → "Create a new profile" с не-OEM файлами для профиля с ECM Default и TCM OEM,
+ * вкладка "BINARIES & CONFIGURATIONS" нового профиля и подготовка кейса AA-900538-001.
+ * Всё — через UI, как пользователь: строка нового профиля ищется прокруткой PUBLIC,
+ * уборка удаляет по id только профили этого прогона.
+ */
+export class EcuProfileReplaceInheritConfigPage extends EcuProfileReplaceCorrectionsPage {
+  /**
+   * Находит открытый визард: "Add ECU Profile" в Preconditions или "Replace profile" в шагах кейса.
+   * Одновременно открыт только один из них, поэтому загрузка файлов базового класса работает в обоих.
+   * @returns Локатор компонента визарда.
+   */
+  override get creationWizard(): Locator {
+    return this.page.locator('app-create-ecu-profile-wizard-modal, app-replace-ecu-profile-wizard');
+  }
+
+  /**
+   * Возвращает имя исходного профиля, создаваемого визардом "Add ECU Profile".
+   * @returns Имя "AA-900538 source <метка прогона>".
+   */
+  override get oemProfileName(): string {
+    return data.sourceName;
+  }
+
+  /**
+   * Возвращает имя исходного профиля кейса с меткой прогона.
+   * @returns Имя исходного public-профиля.
+   */
+  override get replaceSourceName(): string {
+    return data.sourceName;
+  }
+
+  /**
+   * Находит список конфигураций модуля на шаге "Select configuration".
+   * @param kind Модуль: ECM или TCM.
+   * @returns Локатор списка конфигураций.
+   */
+  override getConfigurationList(kind: ModuleKind): Locator {
+    return this.activeStep.locator('app-ecu-profile-map-configs .config').filter({
+      has: this.page.locator('.head app-badge', { hasText: data.moduleBadges[kind] }),
+    });
+  }
+
+  /**
+   * Находит пункт Default-конфигурации в списке модуля; выбранный пункт получает класс check.
+   * @param kind Модуль: ECM или TCM.
+   * @returns Локатор пункта списка.
+   */
+  getDefaultConfigurationItem(kind: ModuleKind): Locator {
+    return this.getConfigurationList(kind).locator('.list-item[test-id$="_default-config"]');
+  }
+
+  /**
+   * Находит пункт "No configuration" в списке модуля; выбранный пункт получает класс check.
+   * @param kind Модуль: ECM или TCM.
+   * @returns Локатор пункта списка.
+   */
+  getNoConfigurationItem(kind: ModuleKind): Locator {
+    return this.getConfigurationList(kind).locator('.list-item[test-id$="_no-config"]');
+  }
+
+  /**
+   * Находит поле блока "PROFILE CONFIGURATION" вкладки "BINARIES & CONFIGURATIONS".
+   * @param kind Модуль: ECM или TCM.
+   * @returns Локатор пары подпись–значение.
+   */
+  getProfileConfigurationField(kind: ModuleKind): Locator {
+    const panel = this.page.locator('app-panel-body').filter({
+      has: this.page.locator('app-panel-header', { hasText: data.profileConfigurationPanel }),
+    });
+    return panel.locator(':scope > app-pair-group > app-pair').filter({
+      has: this.page.locator(':scope > app-pair-key', { hasText: data.configurationKeys[kind] }),
+    });
+  }
+
+  /**
+   * Создаёт исходный public-профиль визардом "Add ECU Profile": ECM "No" с Default-конфигурацией, TCM "Yes".
+   * Id профиля берётся из ответа на создание, который получило приложение, и сразу запоминается для уборки.
+   */
+  async createInheritSourceProfile(): Promise<void> {
+    await this.openWizardOnUploadStep();
+    await this.click(this.getOemRadio('ecm', 'no').locator('label'));
+    await this.checkClass(this.getOemRadio('ecm', 'no').locator('.dot'), /\bchecked\b/);
+    await this.click(this.getOemRadio('tcm', 'yes').locator('label'));
+    await this.checkClass(this.getOemRadio('tcm', 'yes').locator('.dot'), /\bchecked\b/);
+    await this.click(this.getActiveButton('Next'));
+    await this.checkText(this.activeTitle, data.addStepTitles.configuration);
+
+    const ecmDefault = this.getDefaultConfigurationItem('ecm');
+    await this.checkText(
+      ecmDefault.locator('.list-item__config-name'),
+      formatExactText(data.ecmDefaultConfiguration),
+    );
+    await this.click(ecmDefault);
+    await this.checkClass(ecmDefault, /\bcheck\b/);
+    await this.click(this.getActiveButton('Next'));
+    await this.checkText(this.activeTitle, data.addStepTitles.details);
+    await this.click(this.getActiveButton('Next'));
+    await this.checkText(this.activeTitle, data.addStepTitles.createAs);
+
+    await this.click(this.publicProfileRadio.locator('label'));
+    await this.checkClass(this.publicProfileRadio.locator('.dot'), /\bchecked\b/);
+    await this.waitFor(this.openInEditorBox.locator('.icon'));
+    if ((await this.openInEditorBox.locator('.icon.checked').count()) > 0)
+      await this.click(this.openInEditorBox);
+    await this.checkElementCount(this.openInEditorBox.locator('.icon.checked'), 0);
+
+    const created = this.startApiWait('POST', data.api.createProfile);
+    await this.click(this.getActiveButton('Create'));
+    const response = await created();
+    await this.checkEqual(response.ok(), true, 'создание исходного профиля принято стендом');
+    const { id } = (await response.json()) as { id?: number };
+    if (typeof id !== 'number') throw new Error(`Ответ ${data.api.createProfile} без id профиля`);
+    this.sourceId = id;
+    await this.checkUrl(this.page, new RegExp(`${data.routes.publicFolder}/profile/${id}/info`));
+    await this.waitFor(this.profileMenuButton);
+  }
+
+  /**
+   * Открывает визард замены на INFO исходного профиля, загружает ECM- и TCM-файлы с "No" в "Is this file OEM?"
+   * и переходит на шаг "3. Select configuration".
+   */
+  async openReplaceConfigurationStep(): Promise<void> {
+    await this.selectProfileOption(data.options.replace);
+    await this.checkText(this.activeTitle, data.stepTitles.option);
+    await this.checkClass(this.creatingToggleDot, /\bchecked\b/);
+    await this.click(this.getActiveButton('Next'));
+    await this.checkText(this.activeTitle, data.stepTitles.upload);
+    for (const kind of ['ecm', 'tcm'] as const) {
+      await this.selectBinaryFile(kind);
+      await this.click(this.getOemRadio(kind, 'no').locator('label'));
+      await this.checkClass(this.getOemRadio(kind, 'no').locator('.dot'), /\bchecked\b/);
+    }
+    await this.click(this.getActiveButton('Next'));
+    await this.checkText(this.activeTitle, data.stepTitles.configuration);
+    await this.waitFor(this.getNoConfigurationItem('tcm'));
+  }
+
+  /**
+   * Выполняет Preconditions: вход, скачанные BIN-файлы "AAT-REAL ECMTCM 1",
+   * исходный профиль (ECM Default, TCM OEM) и визард замены на шаге "3. Select configuration".
+   */
+  async prepareInheritConfigCase(): Promise<void> {
+    await this.logIn();
+    await this.saveSourceFiles();
+    await this.createInheritSourceProfile();
+    await this.checkText(this.activeProfileTab, data.infoTab);
+    await this.openReplaceConfigurationStep();
+  }
+
+  /**
+   * Выполняет Cleanup: удаляет по id профили этого прогона (замена и исходный) и скачанные файлы.
+   */
+  async cleanUpInheritConfigCase(): Promise<void> {
+    await cleanUpAll([
+      () => this.deleteReplaceCorrectionsProfiles(),
+      () => this.deleteDownloadedFiles(),
+    ]);
+  }
+
+  /**
+   * Сценарий AA-900538-001: конфигурации исходного профиля выбраны по умолчанию и наследуются новым профилем.
+   * @param fixtures Подготовленная страница кейса и текст ожидаемого результата.
+   */
+  static async checkReplaceInheritsConfig({
+    replaceInheritConfigPage: page,
+    expectedResult,
+  }: ReplaceInheritConfigFixtures): Promise<void> {
+    const { expected, stepTitles } = data;
+
+    // 1.1 (до шага 1): ECM Default и TCM "No configuration" отмечены галочкой.
+    const ecmDefault = page.getDefaultConfigurationItem('ecm');
+    const tcmNone = page.getNoConfigurationItem('tcm');
+    await page.checkText(
+      ecmDefault.locator('.list-item__config-name'),
+      formatExactText(data.ecmDefaultConfiguration),
+      expected.configurations,
+    );
+    await page.checkText(
+      ecmDefault.locator('app-badge'),
+      data.defaultBadge,
+      expected.configurations,
+    );
+    for (const item of [ecmDefault, tcmNone]) {
+      await page.checkClass(item, /\bcheck\b/, expected.configurations);
+      const opacity = await page.readCheckIconOpacity(item);
+      await page.checkEqual(
+        opacity,
+        '1',
+        'галочка выбранной конфигурации видна',
+        expected.configurations,
+      );
+    }
+    await page.checkClass(
+      page.getDefaultConfigurationItem('tcm'),
+      /^(?!.*\bcheck\b)/,
+      expected.configurations,
+    );
+
+    // Шаг 1: "Next" без изменения конфигураций; 1.1: шаг "4. Adjust profile info".
+    await page.click(page.getActiveButton('Next'));
+    await page.checkText(page.activeTitle, stepTitles.adjust, expected.configurations);
+    const createdName = await page.readProfileNameValue();
+
+    // Шаг 2: "Next"; 2.1: шаг "5. Add release notes".
+    await page.click(page.getActiveButton('Next'));
+    await page.checkText(page.activeTitle, stepTitles.releaseNotes, expected.notesStep);
+
+    // Шаг 3: "Next"; 3.1: шаг "6. Confirm replacement".
+    await page.click(page.getActiveButton('Next'));
+    await page.checkText(page.activeTitle, stepTitles.confirm, expected.confirmStep);
+
+    // Шаг 4: "Confirm"; 4.1: визард закрыт, окно "Profile is replaced".
+    page.replacementName = createdName;
+    const replaced = page.startApiWait('POST', `/api/ECUProfile/${page.sourceId}/Replacement/New`);
+    await page.click(page.getActiveButton('Confirm'));
+    await page.checkEqual((await replaced()).ok(), true, 'замена принята стендом');
+    await page.checkText(page.infoModalTitle, data.replacedTitle, expected.replacedModal);
+    await page.checkElementCount(page.wizardSteps, 0, expected.replacedModal);
+
+    // Шаг 5: "OK"; 5.1: окно закрыто.
+    await page.click(page.getModalButton('app-info-modal', 'OK'));
+    await page.checkElementCount(page.infoModalTitle, 0, expected.modalClosed);
+
+    // Шаг 6: вкладка "BINARIES & CONFIGURATIONS" нового профиля; строка ищется прокруткой PUBLIC.
+    const createdId = await page.findPublicProfileId(
+      page.getOtherProfileRow(createdName),
+      createdName,
+    );
+    page.createdId = createdId;
+    await page.openProfileInfo('public', createdId);
+    await page.click(page.filesTab);
+    await page.checkText(page.activeProfileTab, data.filesTab);
+
+    // 6.1: ECM — исходная Default-конфигурация, TCM — "No configuration".
+    const ecmField = page.getProfileConfigurationField('ecm');
+    await page.checkText(
+      ecmField.locator('app-panel-config .truncated-text-inner'),
+      formatExactText(data.ecmDefaultConfiguration),
+      expected.profileConfiguration,
+    );
+    await page.checkText(
+      ecmField.locator('app-panel-config app-badge-config-type'),
+      data.defaultBadge,
+      expected.profileConfiguration,
+    );
+    const tcmField = page.getProfileConfigurationField('tcm');
+    await page.checkElementCount(
+      tcmField.locator('app-panel-config .truncated-text-inner'),
+      0,
+      expected.profileConfiguration,
+    );
+    await page.checkText(
+      tcmField.locator('app-panel-config .placeholder-text'),
+      data.noConfiguration,
+      expectedResult,
+    );
+  }
+}

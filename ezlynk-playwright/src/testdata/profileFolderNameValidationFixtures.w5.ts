@@ -1,0 +1,32 @@
+import { ProfileFolderNameValidationPage } from '../pages/ProfileFolderNameValidationPage.w5.js';
+import { test as defineTest } from '../uiFixtures.w5-1.js';
+import { cleanUpAll } from './cleanup.js';
+
+/**
+ * Фикстура кейса AA-900466-001: вход техником A и подпапка "AA-900466 existing" в корне Cal ID до теста;
+ * закрытие окна "Create folder" и удаление папки "AA-900466 existing" после теста.
+ */
+export const test = defineTest.extend<{ folderPage: ProfileFolderNameValidationPage }>({
+  /**
+   * Готовит корневую папку Cal ID с подпапкой кейса и выполняет Cleanup даже при ошибке.
+   * @param fixtures — Браузерная страница теста.
+   * @param use — Выполняет тест с подготовленной страницей.
+   */
+  folderPage: async ({ page }, use) => {
+    const folderPage = new ProfileFolderNameValidationPage(page);
+    let prepareError: unknown;
+    try {
+      await folderPage.prepareExistingFolder();
+      await use(folderPage);
+    } catch (error) {
+      prepareError = error;
+    } finally {
+      await cleanUpAll([
+        async () => {
+          if (prepareError) throw prepareError;
+        },
+        () => folderPage.cleanUpExistingFolder(),
+      ]);
+    }
+  },
+});

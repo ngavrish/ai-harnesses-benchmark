@@ -1,0 +1,6 @@
+import { mergeTests } from '@playwright/test';
+import { registrationTest } from './registrationFixtures.w4.js';
+import { test as defineUiTest } from '../uiFixtures.w4.js';
+export const registrationTestWithEvidence = mergeTests(registrationTest, defineUiTest);
+export { registrationTestWithEvidence as registrationTest };
+export { registrationConfigured, expect } from './registrationFixtures.w4.js';
