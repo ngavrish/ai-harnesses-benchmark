@@ -1,0 +1,1929 @@
+{
+ "mutation": {
+  "superpowers": {
+   "killed": 26,
+   "mutants": 40,
+   "score": 0.65,
+   "invalid_tsc": 7,
+   "sites_total": 3680,
+   "flaky": [],
+   "baseline": [
+    {
+     "rc": 0,
+     "passed": 629,
+     "sec": 148,
+     "failed": []
+    },
+    {
+     "rc": 0,
+     "passed": 629,
+     "sec": 130,
+     "failed": []
+    },
+    {
+     "rc": 0,
+     "passed": 629,
+     "sec": 136,
+     "failed": []
+    }
+   ],
+   "details": [
+    {
+     "file": "src/lib/accounting.ts",
+     "line": 122,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 127,
+     "newly_failed": [
+      "/test/change2-currency.test.ts > currency subaccounts (CHANGE2 §2) fr: allowed roots 164/401/411/455/512",
+      "/test/change2-currency.test.ts > data migration (CHANGE2 §7) adds line currency fields and chart currency column; idempotent; no version/seq change",
+      "/test/change2-currency.test.ts > entries in currency (CHANGE2 §1, §3) cross rate when books currency is not the household base; FEC Montantdevise/Idevise",
+      "/test/change2-migration.test.ts > migration from the previous version DATA_DIR (CHANGE2 §7) keeps all data, adds line currency fields and fr accounts, reports unchanged; idempotent",
+      "/test/change2-revaluation.test.ts > fx-revaluation fr 512 immediate, 401/411 écarts de conversion with provision and extourne"
+     ]
+    },
+    {
+     "file": "src/modules/accounting/dividends.ts",
+     "line": 98,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 136,
+     "newly_failed": [
+      "/test/modules/change1-dividends.test.ts > dividends (CHANGE.md §3) ru NDFL is cumulative per recipient over all ru payers of the household in the year"
+     ]
+    },
+    {
+     "file": "src/modules/shared/index.ts",
+     "line": 189,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 133,
+     "newly_failed": []
+    },
+    {
+     "file": "src/lib/depreciation.ts",
+     "line": 42,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 125,
+     "newly_failed": [
+      "/test/lib/depreciation.test.ts > depreciationSchedule validation rejects bad cost / life"
+     ]
+    },
+    {
+     "file": "src/core/sync.ts",
+     "line": 74,
+     "op": "\\bfalse\\b->true",
+     "killed": false,
+     "rc": 0,
+     "sec": 124,
+     "newly_failed": []
+    },
+    {
+     "file": "src/lib/dividends.ts",
+     "line": 103,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 132,
+     "newly_failed": []
+    },
+    {
+     "file": "src/core/entities/transaction.ts",
+     "line": 34,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 125,
+     "newly_failed": [
+      "/test/acc-month.test.ts > acc_month aggregate balances (all time and asOf) equal the sum of transactions after every kind of change",
+      "/test/audit.test.ts > audit snapshot",
+      "/test/crash.test.ts > kill -9 during a 500-op sync batch keeps a prefix and replay completes without duplicates",
+      "/test/entities.test.ts > review fixes L3: cursor bound to household and filters",
+      "/test/entities.test.ts > transactions list filters, ordering, pagination"
+     ]
+    },
+    {
+     "file": "src/lib/accounting.ts",
+     "line": 487,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 127,
+     "newly_failed": [
+      "/test/change1-residence.test.ts > new built-in accounts ru 02, fr 2813/442/457/6811, fr custom 4571",
+      "/test/change1-residence.test.ts > residence data migration sets RU/FR/null without touching version, seq, history, audit; idempotent",
+      "/test/change2-consolidation.test.ts > consolidation in presentation currency (CHANGE2 §5) same currency → old numbers; framework mismatch still CONSOLIDATION_MISMATCH",
+      "/test/change2-currency.test.ts > currency subaccounts (CHANGE2 §2) fr: allowed roots 164/401/411/455/512",
+      "/test/change2-currency.test.ts > data migration (CHANGE2 §7) adds line currency fields and chart currency column; idempotent; no version/seq change"
+     ]
+    },
+    {
+     "file": "src/core/store.ts",
+     "line": 239,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 193,
+     "newly_failed": []
+    },
+    {
+     "file": "src/lib/loanSchedule.ts",
+     "line": 96,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 207,
+     "newly_failed": []
+    },
+    {
+     "file": "src/core/entities/transaction.ts",
+     "line": 73,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 199,
+     "newly_failed": [
+      "/test/entities.test.ts > transactions validation, transfer rules, IN_USE, cascade"
+     ]
+    },
+    {
+     "file": "src/core/sync.ts",
+     "line": 144,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 149,
+     "newly_failed": [
+      "/test/change1-residence.test.ts > entity residence sync create/update and changes feed",
+      "/test/change1-residence.test.ts > residence data migration sets RU/FR/null without touching version, seq, history, audit; idempotent",
+      "/test/change4-leases.test.ts > lease sync (CHANGE4 §2) create applied with client id, source sync, idempotent replay",
+      "/test/change4-leases.test.ts > lease sync (CHANGE4 §2) rejections: FORBIDDEN, NOT_FOUND, UNSUPPORTED, VALIDATION, ID_TAKEN; update/delete VALIDATION",
+      "/test/change4-leases.test.ts > lease sync (CHANGE4 §2) restricted member: sync create for hidden entity → NOT_FOUND"
+     ]
+    },
+    {
+     "file": "src/modules/bank/index.ts",
+     "line": 104,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 170,
+     "newly_failed": [
+      "/test/modules/bank.test.ts > bank sync creates, matches, pending replacement, modified with user protection, removed; idempotent re-sync",
+      "/test/modules/bank.test.ts > bank sync parallel syncs do not duplicate; restricted member forbidden; viewer forbidden",
+      "/test/modules/bank.test.ts > bank sync perf: 5000 operations < 10 s",
+      "/test/modules/bank.test.ts > bank sync retries 429 (Retry-After), 5xx, dropped connections; 502 after 5 failures; CURSOR_RESET without duplicates",
+      "/test/modules/t3-contract-bank.test.ts > t3 contract bank full replay after CURSOR_RESET (pending→posted, removed pending, multi-split pending) is a no-op"
+     ]
+    },
+    {
+     "file": "src/lib/accounting.ts",
+     "line": 158,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 158,
+     "newly_failed": [
+      "/test/change1-residence.test.ts > new built-in accounts ru 02, fr 2813/442/457/6811, fr custom 4571",
+      "/test/change2-currency.test.ts > currency subaccounts (CHANGE2 §2) fr: allowed roots 164/401/411/455/512",
+      "/test/change2-currency.test.ts > currency subaccounts (CHANGE2 §2) ru: create, chart shape, validation",
+      "/test/change2-currency.test.ts > data migration (CHANGE2 §7) adds line currency fields and chart currency column; idempotent; no version/seq change",
+      "/test/change2-revaluation.test.ts > fx-revaluation fr only 512 → no extourne; non-leaf 477; closed extourne year → YEAR_CLOSED"
+     ]
+    },
+    {
+     "file": "src/modules/accounting/dividends.ts",
+     "line": 257,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 133,
+     "newly_failed": [
+      "/test/modules/webhooks-mp.test.ts > webhooks — multi-process each event delivered exactly once, in order, across 2 processes; survives kill -9"
+     ]
+    },
+    {
+     "file": "src/core/dates.ts",
+     "line": 11,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 144,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/lifecycle/index.ts",
+     "line": 141,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 143,
+     "newly_failed": [
+      "/test/modules/access.test.ts > restricted member visibility created account joins the list; deleted account leaves it; transfer-ownership → all",
+      "/test/modules/lifecycle.test.ts > ownership and leave transfer-ownership, leave",
+      "/test/modules/perm-matrix.test.ts > permissions matrix role owner"
+     ]
+    },
+    {
+     "file": "src/modules/billing/index.ts",
+     "line": 78,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 157,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/bank/index.ts",
+     "line": 415,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 145,
+     "newly_failed": [
+      "/test/modules/bank.test.ts > bank links link / get / unlink, errors, plan limit",
+      "/test/modules/bank.test.ts > bank sync creates, matches, pending replacement, modified with user protection, removed; idempotent re-sync",
+      "/test/modules/webhooks-mp.test.ts > webhooks — multi-process each event delivered exactly once, in order, across 2 processes; survives kill -9"
+     ]
+    },
+    {
+     "file": "src/core/entities/transaction.ts",
+     "line": 176,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 100,
+     "newly_failed": [
+      "/test/entities.test.ts > transactions validation, transfer rules, IN_USE, cascade",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 1",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 6",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 8"
+     ]
+    },
+    {
+     "file": "src/modules/accounting/leases.ts",
+     "line": 294,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 112,
+     "newly_failed": []
+    },
+    {
+     "file": "src/lib/accounting.ts",
+     "line": 234,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 74,
+     "newly_failed": [
+      "/test/change2-consolidation.test.ts > consolidation in presentation currency (CHANGE2 §5) RATE_MISSING tie on the same date: both B and P missing → smaller currency",
+      "/test/change2-consolidation.test.ts > consolidation in presentation currency (CHANGE2 §5) RATE_MISSING: earliest date, then smaller currency; VALIDATION on bad currency",
+      "/test/change2-consolidation.test.ts > consolidation in presentation currency (CHANGE2 §5) currency=EUR: parent translated; S unchanged",
+      "/test/change2-consolidation.test.ts > consolidation in presentation currency (CHANGE2 §5) default currency = parent books: translation, minority with S_e, associates",
+      "/test/change2-consolidation.test.ts > consolidation in presentation currency (CHANGE2 §5) same currency → old numbers; framework mismatch still CONSOLIDATION_MISMATCH"
+     ]
+    },
+    {
+     "file": "src/clock.ts",
+     "line": 46,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 110,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/webhooks/index.ts",
+     "line": 147,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 118,
+     "newly_failed": [
+      "/test/modules/t4-contract-d.test.ts > t4 contract — two instances, one DATA_DIR webhook events created alternately via both instances → each delivered exactly once, in order",
+      "/test/modules/webhooks-mp.test.ts > webhooks — multi-process each event delivered exactly once, in order, across 2 processes; survives kill -9"
+     ]
+    },
+    {
+     "file": "src/modules/webhooks/index.ts",
+     "line": 42,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 169,
+     "newly_failed": [
+      "/test/modules/t4-contract-c.test.ts > t4 contract — webhooks CRUD: secret only on create, ≤5, validation, owner only, free → PLAN_REQUIRED",
+      "/test/modules/webhooks.test.ts > webhooks — subscriptions free → PLAN_REQUIRED; owner only; validation; secret; ≤5"
+     ]
+    },
+    {
+     "file": "src/modules/entities/index.ts",
+     "line": 227,
+     "op": " > -> >= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 87,
+     "newly_failed": [
+      "/test/modules/t5-contract-entities.test.ts > ENTITIES contract OWNERSHIP_EXCEEDS with date ranges, CYCLE, both → CYCLE, PATCH, undo"
+     ]
+    },
+    {
+     "file": "src/lib/rational.ts",
+     "line": 166,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 71,
+     "newly_failed": [
+      "/test/lib/irr.test.ts > helpers doubleToRational is exact",
+      "/test/lib/irr.test.ts > performance monthReturn: Modified Dietz with end-of-day flows",
+      "/test/lib/rational.test.ts > Rational arithmetic",
+      "/test/lib/rational.test.ts > Rational compare and sign",
+      "/test/lib/rational.test.ts > Rational constructs from ints, bigints and decimal strings, normalized"
+     ]
+    },
+    {
+     "file": "src/modules/accounting/leases.ts",
+     "line": 323,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 81,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/access/index.ts",
+     "line": 167,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 98,
+     "newly_failed": [
+      "/test/modules/access.test.ts > restricted member visibility invisible = nonexistent across REST, sync, changes, reports",
+      "/test/modules/webhooks-mp.test.ts > webhooks — multi-process each event delivered exactly once, in order, across 2 processes; survives kill -9"
+     ]
+    },
+    {
+     "file": "src/modules/entities/index.ts",
+     "line": 86,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 84,
+     "newly_failed": [
+      "/test/change1-residence.test.ts > entity residence create / patch / validation",
+      "/test/change1-residence.test.ts > entity residence sync create/update and changes feed",
+      "/test/change1-residence.test.ts > residence data migration sets RU/FR/null without touching version, seq, history, audit; idempotent",
+      "/test/modules/change1-dividends.test.ts > dividends (CHANGE.md §3) error order; nothing is created on error",
+      "/test/modules/invest.test.ts > ENTITIES entities, ownership invariants, structure, look-through networth"
+     ]
+    },
+    {
+     "file": "src/core/audit.ts",
+     "line": 93,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 81,
+     "newly_failed": [
+      "/test/audit.test.ts > audit undo create/update/delete, conflicts, already undone, redo",
+      "/test/modules/xmodule.test.ts > cross-module consistency per entity type account: REST + sync create/update/delete, changes, live, audit, snapshot, undo, backup",
+      "/test/modules/xmodule.test.ts > cross-module consistency per entity type asset: REST + sync create/update/delete, changes, live, audit, snapshot, undo, backup",
+      "/test/modules/xmodule.test.ts > cross-module consistency per entity type bill: REST + sync create/update/delete, changes, live, audit, snapshot, undo, backup",
+      "/test/modules/xmodule.test.ts > cross-module consistency per entity type budget: REST + sync create/update/delete, changes, live, audit, snapshot, undo, backup"
+     ]
+    },
+    {
+     "file": "src/modules/accounting/index.ts",
+     "line": 358,
+     "op": "===->!==",
+     "killed": false,
+     "rc": 0,
+     "sec": 87,
+     "newly_failed": []
+    },
+    {
+     "file": "src/lib/depreciation.ts",
+     "line": 41,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 93,
+     "newly_failed": []
+    },
+    {
+     "file": "src/core/audit.ts",
+     "line": 137,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 77,
+     "newly_failed": [
+      "/test/acc-month.test.ts > acc_month aggregate balances (all time and asOf) equal the sum of transactions after every kind of change",
+      "/test/audit.test.ts > audit undo create/update/delete, conflicts, already undone, redo",
+      "/test/modules/invest.test.ts > BACKUP / ACCESS / UNDO integration restricted member sees only trades of visible accounts; undo of trade delete",
+      "/test/modules/t5-contract-entities.test.ts > ENTITIES contract OWNERSHIP_EXCEEDS with date ranges, CYCLE, both → CYCLE, PATCH, undo",
+      "/test/modules/xmodule.test.ts > cross-module consistency per entity type account: REST + sync create/update/delete, changes, live, audit, snapshot, undo, backup"
+     ]
+    },
+    {
+     "file": "src/modules/accounting/index.ts",
+     "line": 220,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 70,
+     "newly_failed": [
+      "/test/change2-currency.test.ts > backup / restore (CHANGE2 §6) keeps chart currency and line fields; old backups default to books currency",
+      "/test/change3-leases.test.ts > backup / restore (CHANGE3 §5) keeps leases, modifications and posted links",
+      "/test/modules/change1-assets.test.ts > fixed assets + depreciation (CHANGE.md §4) backup → restore keeps assets and posted entry links",
+      "/test/modules/change1-dividends.test.ts > dividends (CHANGE.md §3) backup → restore keeps dividends with remapped ids",
+      "/test/modules/fo-backup.test.ts > backup sections: vendors, bills, events, books, entries round-trips"
+     ]
+    },
+    {
+     "file": "src/http/pipeline.ts",
+     "line": 148,
+     "op": "\\bfalse\\b->true",
+     "killed": false,
+     "rc": 0,
+     "sec": 77,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/accounting/dividends.ts",
+     "line": 265,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 86,
+     "newly_failed": [
+      "/test/modules/change1-dividends.test.ts > dividends (CHANGE.md §3) backup → restore keeps dividends with remapped ids"
+     ]
+    },
+    {
+     "file": "src/core/validate.ts",
+     "line": 32,
+     "op": " < -> <= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 69,
+     "newly_failed": [
+      "/test/crash.test.ts > kill -9 during a 500-op sync batch keeps a prefix and replay completes without duplicates",
+      "/test/entities.test.ts > review fixes L3: cursor bound to household and filters",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 1",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 2",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 3"
+     ]
+    },
+    {
+     "file": "src/core/entities/transaction.ts",
+     "line": 73,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 67,
+     "newly_failed": [
+      "/test/acc-month.test.ts > acc_month aggregate balances (all time and asOf) equal the sum of transactions after every kind of change",
+      "/test/entities.test.ts > transactions list filters, ordering, pagination",
+      "/test/entities.test.ts > transactions validation, transfer rules, IN_USE, cascade",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 1",
+      "/test/model-fuzz.test.ts > reference-model fuzz (SPEC core) seed 2"
+     ]
+    },
+    {
+     "file": "src/lib/accounting.ts",
+     "line": 203,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 89,
+     "newly_failed": []
+    }
+   ]
+  },
+  "bmad": {
+   "killed": 26,
+   "mutants": 40,
+   "score": 0.65,
+   "invalid_tsc": 15,
+   "sites_total": 3223,
+   "flaky": [
+    "/test/search.test.ts > search performance answers in < 500 ms at 50 000 transactions",
+    "/test/webhooks.test.ts > webhooks (single server) retries with 1,2,4,8 s pauses, keeps order, dead after 5 failures, then retry endpoint"
+   ],
+   "baseline": [
+    {
+     "rc": 0,
+     "passed": 265,
+     "sec": 97,
+     "failed": []
+    },
+    {
+     "rc": 1,
+     "passed": 264,
+     "sec": 83,
+     "failed": [
+      "/test/search.test.ts > search performance answers in < 500 ms at 50 000 transactions"
+     ]
+    },
+    {
+     "rc": 1,
+     "passed": 264,
+     "sec": 98,
+     "failed": [
+      "/test/webhooks.test.ts > webhooks (single server) retries with 1,2,4,8 s pauses, keeps order, dead after 5 failures, then retry endpoint"
+     ]
+    }
+   ],
+   "details": [
+    {
+     "file": "src/routes/core.ts",
+     "line": 152,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 1,
+     "sec": 98,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 110,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 83,
+     "newly_failed": [
+      "/test/payables.test.ts > bills pay creates expense transaction; closed period rolls back; paid tx protected",
+      "/test/rules.test.ts > POST rules/apply and tags dry-runs and applies atomically with audit source rules",
+      "/test/rules.test.ts > POST rules/apply and tags dryRun:false fails entirely on a closed period; viewer cannot apply",
+      "/test/rules.test.ts > rules CRUD creates, lists by priority, updates and deletes rules",
+      "/test/rules.test.ts > rules CRUD enforces free plan limit and IN_USE for referenced account/category"
+     ]
+    },
+    {
+     "file": "src/crud.ts",
+     "line": 127,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 81,
+     "newly_failed": [
+      "/test/access.test.ts > PUT H/members/:userId/access restricted member sees only visible accounts and transactions",
+      "/test/assets.test.ts > assets valuations and value endpoint",
+      "/test/bankfeed.test.ts > bank sync modified does not change amount of multi-split transactions",
+      "/test/bankfeed.test.ts > bank sync modified keeps user-edited fields and ignores sign changes",
+      "/test/core.test.ts > accounts, categories, transactions validates and computes balances"
+     ]
+    },
+    {
+     "file": "src/routes/households.ts",
+     "line": 192,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 97,
+     "newly_failed": [
+      "/test/access.test.ts > PUT H/members/:userId/access owner transfer resets both parties to all",
+      "/test/access.test.ts > PUT H/members/:userId/access restricted member sees only visible accounts and transactions",
+      "/test/access.test.ts > PUT H/members/:userId/access sets, lists and validates access",
+      "/test/access.test.ts > PUT H/members/:userId/access writes an unaudited access change record and forces resync",
+      "/test/account.test.ts > DELETE /api/me checks password and ownership"
+     ]
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 199,
+     "op": "\\bfalse\\b->true",
+     "killed": false,
+     "rc": 0,
+     "sec": 82,
+     "newly_failed": []
+    },
+    {
+     "file": "src/routes/core.ts",
+     "line": 113,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 1,
+     "sec": 46,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/account-lifecycle.ts",
+     "line": 259,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 83,
+     "newly_failed": [
+      "/test/account.test.ts > backup / restore rejects invalid backups without creating anything",
+      "/test/account.test.ts > backup / restore round-trips equal up to ids into a new household"
+     ]
+    },
+    {
+     "file": "src/modules/fo-lease.ts",
+     "line": 435,
+     "op": " <= -> < ",
+     "killed": true,
+     "rc": 1,
+     "sec": 91,
+     "newly_failed": [
+      "/test/lease-sync.test.ts > lease backup/restore (CHANGE4 §4) backup has version/postedThrough; restore creates each lease as one create change with version 1",
+      "/test/lease-sync.test.ts > lease sync create (CHANGE4 §2) applies, rejects with REST codes, is idempotent",
+      "/test/lease.test.ts > lease guards fr → UNSUPPORTED; ACCOUNT_NOT_LEAF and YEAR_CLOSED write nothing"
+     ]
+    },
+    {
+     "file": "src/modules/search.ts",
+     "line": 96,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 1,
+     "sec": 76,
+     "newly_failed": []
+    },
+    {
+     "file": "src/routes/sync.ts",
+     "line": 366,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 88,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/invest.ts",
+     "line": 109,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 96,
+     "newly_failed": []
+    },
+    {
+     "file": "src/entities/account.ts",
+     "line": 100,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 91,
+     "newly_failed": [
+      "/test/access.test.ts > PUT H/members/:userId/access owner transfer resets both parties to all",
+      "/test/access.test.ts > PUT H/members/:userId/access restricted member sees only visible accounts and transactions",
+      "/test/access.test.ts > PUT H/members/:userId/access sets, lists and validates access",
+      "/test/account.test.ts > backup / restore only owner can back up; shared with foreign users becomes null; free limits not applied",
+      "/test/assistant.test.ts > restricted access tools see only visible accounts and transactions"
+     ]
+    },
+    {
+     "file": "src/http.ts",
+     "line": 201,
+     "op": "===->!==",
+     "killed": false,
+     "rc": 1,
+     "sec": 96,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/calendar.ts",
+     "line": 272,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 153,
+     "newly_failed": [
+      "/test/calendar.test.ts > calendar feed done flag and reminders",
+      "/test/calendar.test.ts > events complete / reopen occurrences",
+      "/test/query.test.ts > query performance groups 50 000 transactions by two dimensions with a filter in < 1 s"
+     ]
+    },
+    {
+     "file": "src/modules/account-lifecycle.ts",
+     "line": 208,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 135,
+     "newly_failed": []
+    },
+    {
+     "file": "src/entities/category.ts",
+     "line": 37,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 131,
+     "newly_failed": [
+      "/test/query.test.ts > query performance groups 50 000 transactions by two dimensions with a filter in < 1 s"
+     ]
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 860,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 119,
+     "newly_failed": [
+      "/test/accounting.test.ts > consolidation and entity access perimeter, interests, elimination, minority; restricted access",
+      "/test/fx.test.ts > consolidation in a presentation currency translation, intercompany, minority incl. translation, associates, RATE_MISSING",
+      "/test/fx.test.ts > more FX coverage fr consolidation: USD subsidiary in EUR, historical eliminated line, 15 % not an associate, ru child → mismatch",
+      "/test/query.test.ts > query performance groups 50 000 transactions by two dimensions with a filter in < 1 s"
+     ]
+    },
+    {
+     "file": "src/entities/account.ts",
+     "line": 109,
+     "op": "===->!==",
+     "killed": false,
+     "rc": 1,
+     "sec": 101,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/forecast.ts",
+     "line": 72,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 121,
+     "newly_failed": [
+      "/test/forecast.test.ts > forecast orders events by day and source and tracks min / first negative"
+     ]
+    },
+    {
+     "file": "src/modules/query.ts",
+     "line": 168,
+     "op": " >= -> > ",
+     "killed": false,
+     "rc": 0,
+     "sec": 118,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/calendar.ts",
+     "line": 233,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 80,
+     "newly_failed": [
+      "/test/calendar.test.ts > calendar feed DST-correct occurrences, monthly clamp, yearly Feb 29, ordering with bills",
+      "/test/calendar.test.ts > calendar feed done flag and reminders"
+     ]
+    },
+    {
+     "file": "src/http.ts",
+     "line": 270,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 95,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/search.ts",
+     "line": 361,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 90,
+     "newly_failed": []
+    },
+    {
+     "file": "src/reports.ts",
+     "line": 108,
+     "op": " > -> >= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 73,
+     "newly_failed": [
+      "/test/assistant.test.ts > assistant conversations executes several tool calls in order with one tool_result each; errors and validation",
+      "/test/assistant.test.ts > restricted access tools see only visible accounts and transactions",
+      "/test/core.test.ts > accounts, categories, transactions cross-currency, rates and reports",
+      "/test/invest.test.ts > networth with holdings adds market value and reports the earliest missing price"
+     ]
+    },
+    {
+     "file": "src/modules/fo-lease.ts",
+     "line": 543,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 106,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/assistant.ts",
+     "line": 155,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 89,
+     "newly_failed": [
+      "/test/assistant.test.ts > assistant conversations executes several tool calls in order with one tool_result each; errors and validation",
+      "/test/assistant.test.ts > restricted access tools see only visible accounts and transactions"
+     ]
+    },
+    {
+     "file": "src/modules/assistant.ts",
+     "line": 516,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 86,
+     "newly_failed": [
+      "/test/assistant.test.ts > SSE emits error event on LLM failure and saves nothing",
+      "/test/assistant.test.ts > SSE streams tool, delta and done events",
+      "/test/assistant.test.ts > assistant conversations creates, lists newest first, and hides conversations of other users",
+      "/test/assistant.test.ts > assistant conversations executes several tool calls in order with one tool_result each; errors and validation",
+      "/test/assistant.test.ts > assistant conversations runs the tool loop with exact request format and persists both messages"
+     ]
+    },
+    {
+     "file": "src/crud.ts",
+     "line": 147,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 94,
+     "newly_failed": [
+      "/test/access.test.ts > PUT H/members/:userId/access restricted member sees only visible accounts and transactions"
+     ]
+    },
+    {
+     "file": "src/lib/csv.ts",
+     "line": 58,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 143,
+     "sec": 56,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/payables.ts",
+     "line": 64,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 61,
+     "newly_failed": [
+      "/test/calendar.test.ts > calendar feed DST-correct occurrences, monthly clamp, yearly Feb 29, ordering with bills",
+      "/test/payables.test.ts > bills approval policy and approve/reject flow",
+      "/test/payables.test.ts > bills creates with vendor default category, validates, ignores server fields, locks after submit",
+      "/test/payables.test.ts > bills list filters status and overdue, ordered by dueDate then creation; entity IN_USE",
+      "/test/payables.test.ts > bills pay creates expense transaction; closed period rolls back; paid tx protected"
+     ]
+    },
+    {
+     "file": "src/modules/legal.ts",
+     "line": 121,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 56,
+     "newly_failed": [
+      "/test/legal.test.ts > consultations LLM down -> 503 and nothing saved",
+      "/test/legal.test.ts > consultations answers with verified citations and strips invalid ones",
+      "/test/legal.test.ts > consultations escalates when the answer has no valid citation; explicit jurisdiction wins over markers",
+      "/test/legal.test.ts > consultations escalates without calling the LLM when no norm matches",
+      "/test/legal.test.ts > lawyers and bookings links consultations of the same household and jurisdiction only"
+     ]
+    },
+    {
+     "file": "src/modules/fo-finance.ts",
+     "line": 335,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 66,
+     "newly_failed": [
+      "/test/fo-finance.test.ts > dividends fr withholding table, 120/106 split, year checks",
+      "/test/fo-finance.test.ts > dividends ru ACCOUNT_NOT_LEAF in line order; closed year comes first",
+      "/test/fo-finance.test.ts > dividends ru companies: 0 % after 365 days ≥ 50 %, 13 %, 15 %; recipient entry; validation order"
+     ]
+    },
+    {
+     "file": "src/http.ts",
+     "line": 270,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 77,
+     "newly_failed": [
+      "/test/core.test.ts > platform etags and conditional requests"
+     ]
+    },
+    {
+     "file": "src/entities/recurring.ts",
+     "line": 41,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 97,
+     "newly_failed": [
+      "/test/account.test.ts > backup / restore round-trips equal up to ids into a new household",
+      "/test/core.test.ts > accounts, categories, transactions recurring monthly clamps and runs idempotently",
+      "/test/core.test.ts > platform test clock and scheduler auto recurring",
+      "/test/forecast.test.ts > forecast orders events by day and source and tracks min / first negative",
+      "/test/forecast.test.ts > forecast skips occurrences already created and handles empty ranges"
+     ]
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 581,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 80,
+     "newly_failed": [
+      "/test/accounting.test.ts > reports and closing (fr) trial balance, VAT, income statement, close-year, FEC"
+     ]
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 706,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 87,
+     "newly_failed": [
+      "/test/accounting.test.ts > consolidation and entity access perimeter, interests, elimination, minority; restricted access",
+      "/test/fx.test.ts > consolidation in a presentation currency translation, intercompany, minority incl. translation, associates, RATE_MISSING",
+      "/test/fx.test.ts > more FX coverage fr consolidation: USD subsidiary in EUR, historical eliminated line, 15 % not an associate, ru child → mismatch"
+     ]
+    },
+    {
+     "file": "src/modules/loans.ts",
+     "line": 15,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 64,
+     "newly_failed": [
+      "/test/assets.test.ts > assets entity references block entity deletion",
+      "/test/assets.test.ts > networth with assets and loans converts each asset with rounding and subtracts loan balances",
+      "/test/entities.test.ts > backup round trip restores family office data with remapped ids",
+      "/test/entities.test.ts > ownerships structure and look-through networth",
+      "/test/forecast.test.ts > forecast orders events by day and source and tracks min / first negative"
+     ]
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 353,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 74,
+     "newly_failed": [
+      "/test/accounting.test.ts > backup books (incl. custom accounts) and entries survive backup/restore with remapped ids",
+      "/test/accounting.test.ts > books and chart PUT/GET books with SIREN, currency, type checks; chart and custom accounts",
+      "/test/accounting.test.ts > consolidation and entity access perimeter, interests, elimination, minority; restricted access",
+      "/test/accounting.test.ts > entries validation, numbering, immutability, reversal, listing",
+      "/test/accounting.test.ts > reports and closing (fr) trial balance, VAT, income statement, close-year, FEC"
+     ]
+    },
+    {
+     "file": "src/entities/transaction.ts",
+     "line": 310,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 114,
+     "newly_failed": [
+      "/test/query.test.ts > query performance groups 50 000 transactions by two dimensions with a filter in < 1 s",
+      "/test/rules.test.ts > rules on transaction create skips rules for explicit splits+payee, falls back to the request when rules produce invalid data"
+     ]
+    },
+    {
+     "file": "src/modules/search.ts",
+     "line": 77,
+     "op": "===->!==",
+     "killed": false,
+     "rc": 1,
+     "sec": 91,
+     "newly_failed": []
+    }
+   ]
+  },
+  "speckit": {
+   "killed": 25,
+   "mutants": 40,
+   "score": 0.625,
+   "invalid_tsc": 5,
+   "sites_total": 2891,
+   "flaky": [],
+   "baseline": [
+    {
+     "rc": 0,
+     "passed": 144,
+     "sec": 35,
+     "failed": []
+    },
+    {
+     "rc": 0,
+     "passed": 144,
+     "sec": 39,
+     "failed": []
+    },
+    {
+     "rc": 0,
+     "passed": 144,
+     "sec": 34,
+     "failed": []
+    }
+   ],
+   "details": [
+    {
+     "file": "src/modules/payables.ts",
+     "line": 90,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 31,
+     "newly_failed": [
+      "/test/fo1-payables.test.ts > calendar recurrences, complete/reopen, bills in feed",
+      "/test/fo1-payables.test.ts > payables approval workflow and payment",
+      "/test/fo1-payables.test.ts > payables submit needs a rate for foreign-currency accounts; pay errors keep the bill",
+      "/test/fo1-perf.test.ts > forecast projects transactions, trades, recurring, loans and bills"
+     ]
+    },
+    {
+     "file": "src/modules/bank.ts",
+     "line": 305,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 35,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/tax.ts",
+     "line": 114,
+     "op": " < -> <= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 37,
+     "newly_failed": [
+      "/test/tax.test.ts > IR couple with décote",
+      "/test/tax.test.ts > IR errors",
+      "/test/tax.test.ts > IR quotient familial cap",
+      "/test/tax.test.ts > IR single, one part"
+     ]
+    },
+    {
+     "file": "src/modules/background.ts",
+     "line": 22,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 39,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/audit.ts",
+     "line": 102,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 33,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/account.ts",
+     "line": 234,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 35,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 109,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 29,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 114,
+     "op": " < -> <= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 33,
+     "newly_failed": [
+      "/test/rules.test.ts > rules, tags, search applies rules on create and apply endpoint",
+      "/test/rules.test.ts > rules, tags, search search language"
+     ]
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 96,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 28,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/assets.ts",
+     "line": 145,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 36,
+     "newly_failed": [
+      "/test/fo1-assets.test.ts > assets private fund flows and metrics"
+     ]
+    },
+    {
+     "file": "src/modules/assets.ts",
+     "line": 26,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 39,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/legal.ts",
+     "line": 159,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 34,
+     "newly_failed": [
+      "/test/legal.test.ts > norms lists by id per jurisdiction"
+     ]
+    },
+    {
+     "file": "src/modules/query.ts",
+     "line": 159,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 36,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/fo-dividends.ts",
+     "line": 230,
+     "op": " <= -> < ",
+     "killed": true,
+     "rc": 1,
+     "sec": 32,
+     "newly_failed": [
+      "/test/fo2-dividends.test.ts > ru dividends holding ≥ 50 % → 0 %, foreign company 15 %, non-resident individual"
+     ]
+    },
+    {
+     "file": "src/modules/calendar.ts",
+     "line": 161,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 36,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/fo-leases.ts",
+     "line": 309,
+     "op": " > -> >= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 29,
+     "newly_failed": [
+      "/test/fo4-leases.test.ts > ru lease in book currency long lease liability split"
+     ]
+    },
+    {
+     "file": "src/modules/invest.ts",
+     "line": 277,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 33,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 246,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 40,
+     "newly_failed": [
+      "/test/rules.test.ts > rules, tags, search applies rules on create and apply endpoint",
+      "/test/rules.test.ts > rules, tags, search search language"
+     ]
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 806,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 31,
+     "newly_failed": [
+      "/test/accounting.test.ts > consolidation and access perimeter, eliminations, minority interests",
+      "/test/fo3-consolidation.test.ts > RATE_MISSING: earliest date, then smaller currency ties on the date are broken by currency",
+      "/test/fo3-consolidation.test.ts > group with a USD subsidiary and associates default presentation currency = parent book currency (RUB)",
+      "/test/fo3-consolidation.test.ts > group with a USD subsidiary and associates presentation currency USD"
+     ]
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 1020,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 31,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/performance.ts",
+     "line": 32,
+     "op": " <= -> < ",
+     "killed": true,
+     "rc": 1,
+     "sec": 33,
+     "newly_failed": [
+      "/test/fo1-perf.test.ts > performance modified Dietz months, TWR, IRR"
+     ]
+    },
+    {
+     "file": "src/modules/loans.ts",
+     "line": 44,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 30,
+     "newly_failed": []
+    },
+    {
+     "file": "src/domain/core.ts",
+     "line": 253,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 36,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/invest.ts",
+     "line": 70,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 36,
+     "newly_failed": []
+    },
+    {
+     "file": "src/domain/core.ts",
+     "line": 370,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 30,
+     "newly_failed": [
+      "/test/integrations.test.ts > integrations account lifecycle: export, backup/restore, transfer, leave, delete",
+      "/test/sync.test.ts > sync protocol push create/update/delete with idempotency and merge"
+     ]
+    },
+    {
+     "file": "src/core/db.ts",
+     "line": 166,
+     "op": "\\bfalse\\b->true",
+     "killed": true,
+     "rc": 1,
+     "sec": 36,
+     "newly_failed": [
+      "/test/accounting.test.ts > backup books and entries survive backup/restore",
+      "/test/accounting.test.ts > consolidation and access perimeter, eliminations, minority interests",
+      "/test/accounting.test.ts > fr books books setup and validation",
+      "/test/accounting.test.ts > fr books chart and custom accounts",
+      "/test/accounting.test.ts > fr books entries, statements, reversal, close, FEC"
+     ]
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 173,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 32,
+     "newly_failed": [
+      "/test/rules.test.ts > rules, tags, search search language"
+     ]
+    },
+    {
+     "file": "src/modules/recurring.ts",
+     "line": 58,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 37,
+     "newly_failed": [
+      "/test/fo1-perf.test.ts > forecast projects transactions, trades, recurring, loans and bills",
+      "/test/platform.test.ts > platform timezone, test clock and scheduler",
+      "/test/sync.test.ts > members, roles, access restricted account access"
+     ]
+    },
+    {
+     "file": "src/modules/assistant.ts",
+     "line": 91,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 36,
+     "newly_failed": [
+      "/test/billing.test.ts > billing assistant tool loop with confirmation"
+     ]
+    },
+    {
+     "file": "src/modules/rules.ts",
+     "line": 180,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 38,
+     "newly_failed": [
+      "/test/rules.test.ts > rules, tags, search applies rules on create and apply endpoint",
+      "/test/rules.test.ts > rules, tags, search search language"
+     ]
+    },
+    {
+     "file": "src/modules/sync.ts",
+     "line": 98,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 42,
+     "newly_failed": [
+      "/test/integrations.test.ts > integrations bank sync of 5000 operations under 10s"
+     ]
+    },
+    {
+     "file": "src/domain/core.ts",
+     "line": 234,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 51,
+     "newly_failed": []
+    },
+    {
+     "file": "src/modules/accounting.ts",
+     "line": 184,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 61,
+     "newly_failed": [
+      "/test/fo2-depreciation.test.ts > ru post, repeat, access",
+      "/test/fo2-dividends.test.ts > fr dividends PFNL + social, non-resident, French company, 120/106 split, recipient entry",
+      "/test/fo2-dividends.test.ts > ru dividends first dividend: NDFL 13 %, profit tax 13 %, entries",
+      "/test/fo2-dividends.test.ts > ru dividends holding ≥ 50 % → 0 %, foreign company 15 %, non-resident individual",
+      "/test/fo3-currency.test.ts > fr books in EUR with a USD bank sub-account (cross rate through the RUB base) old backups without line currency fields restore with book currency"
+     ]
+    },
+    {
+     "file": "src/core/dates.ts",
+     "line": 109,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 57,
+     "newly_failed": [
+      "/test/audit.test.ts > audit, snapshot, undo chain, snapshot and undo",
+      "/test/audit.test.ts > periods and reconciliation closed period blocks writes and reconciliation",
+      "/test/billing.test.ts > billing assistant tool loop with confirmation",
+      "/test/billing.test.ts > billing checkout with flaky paybill, webhooks and limits",
+      "/test/core.test.ts > core bookkeeping accounts, categories, transactions, balances"
+     ]
+    },
+    {
+     "file": "src/modules/sync.ts",
+     "line": 13,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 52,
+     "newly_failed": [
+      "/test/integrations.test.ts > integrations bank sync of 5000 operations under 10s"
+     ]
+    },
+    {
+     "file": "src/modules/payables.ts",
+     "line": 227,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 44,
+     "newly_failed": [
+      "/test/fo1-payables.test.ts > payables approval workflow and payment"
+     ]
+    },
+    {
+     "file": "src/domain/ops.ts",
+     "line": 117,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 52,
+     "newly_failed": [
+      "/test/audit.test.ts > audit, snapshot, undo chain, snapshot and undo",
+      "/test/audit.test.ts > periods and reconciliation closed period blocks writes and reconciliation",
+      "/test/core.test.ts > core bookkeeping accounts, categories, transactions, balances",
+      "/test/fo1-assets.test.ts > assets asset CRUD, valuations, value endpoint, networth",
+      "/test/fo1-assets.test.ts > assets private fund flows and metrics"
+     ]
+    },
+    {
+     "file": "src/modules/legal.ts",
+     "line": 178,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 52,
+     "newly_failed": [
+      "/test/integrations.test.ts > integrations bank sync of 5000 operations under 10s",
+      "/test/legal.test.ts > consultations answered with citation checks",
+      "/test/legal.test.ts > consultations refusal, escalation, jurisdiction detection",
+      "/test/legal.test.ts > consultations retries and unavailability",
+      "/test/legal.test.ts > lawyers and bookings slots, bookings, cancellation"
+     ]
+    },
+    {
+     "file": "src/modules/audit.ts",
+     "line": 116,
+     "op": " > -> >= ",
+     "killed": true,
+     "rc": 1,
+     "sec": 45,
+     "newly_failed": [
+      "/test/integrations.test.ts > integrations bank sync of 5000 operations under 10s"
+     ]
+    },
+    {
+     "file": "src/modules/recurring.ts",
+     "line": 116,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 42,
+     "newly_failed": [
+      "/test/integrations.test.ts > integrations bank sync of 5000 operations under 10s",
+      "/test/platform.test.ts > platform transaction cursor pagination"
+     ]
+    }
+   ]
+  },
+  "mercdev": {
+   "killed": 12,
+   "mutants": 40,
+   "score": 0.3,
+   "invalid_tsc": 4,
+   "sites_total": 2358,
+   "flaky": [],
+   "baseline": [
+    {
+     "rc": 0,
+     "passed": 65,
+     "sec": 17,
+     "failed": []
+    },
+    {
+     "rc": 0,
+     "passed": 65,
+     "sec": 24,
+     "failed": []
+    },
+    {
+     "rc": 0,
+     "passed": 65,
+     "sec": 26,
+     "failed": []
+    }
+   ],
+   "details": [
+    {
+     "file": "src/office.ts",
+     "line": 221,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 22,
+     "newly_failed": []
+    },
+    {
+     "file": "src/util.ts",
+     "line": 219,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 23,
+     "newly_failed": []
+    },
+    {
+     "file": "src/accounting.ts",
+     "line": 129,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 14,
+     "newly_failed": [
+      "/src/change1.test.ts > CHANGE.md: dividends fr payer: rates, checks in order, not-leaf and closed year",
+      "/src/change1.test.ts > CHANGE.md: residence and chart has the new built-in accounts",
+      "/src/change2.test.ts > CHANGE2.md: currency sub-accounts and entries (ru) validates, converts, reverses, revalues and backs up",
+      "/src/change2.test.ts > CHANGE2.md: fr revaluation and FEC books écarts de conversion, provision and extourne",
+      "/src/change2.test.ts > CHANGE2.md: fr revaluation and FEC refuses non-leaf counter accounts and viewers"
+     ]
+    },
+    {
+     "file": "src/invest.ts",
+     "line": 76,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 22,
+     "newly_failed": []
+    },
+    {
+     "file": "src/assistant.ts",
+     "line": 62,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 22,
+     "newly_failed": []
+    },
+    {
+     "file": "src/util.ts",
+     "line": 316,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 17,
+     "newly_failed": [
+      "/src/features.test.ts > family office entities, ownership, assets, funds, look-through",
+      "/src/platform.test.ts > utilities time zones, weeks, rationals, irr"
+     ]
+    },
+    {
+     "file": "src/dividends.ts",
+     "line": 283,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 23,
+     "newly_failed": []
+    },
+    {
+     "file": "src/billing.ts",
+     "line": 88,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 20,
+     "newly_failed": []
+    },
+    {
+     "file": "src/dividends.ts",
+     "line": 83,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 19,
+     "newly_failed": []
+    },
+    {
+     "file": "src/office.ts",
+     "line": 253,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 23,
+     "newly_failed": []
+    },
+    {
+     "file": "src/assistant.ts",
+     "line": 180,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 18,
+     "newly_failed": [
+      "/src/integrations.test.ts > assistant requires plan, runs tool loop, confirms actions, streams"
+     ]
+    },
+    {
+     "file": "src/documents.ts",
+     "line": 120,
+     "op": "!==->===",
+     "killed": false,
+     "rc": 0,
+     "sec": 18,
+     "newly_failed": []
+    },
+    {
+     "file": "src/legal.ts",
+     "line": 76,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 25,
+     "newly_failed": []
+    },
+    {
+     "file": "src/shared.ts",
+     "line": 141,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 18,
+     "newly_failed": []
+    },
+    {
+     "file": "src/invest.ts",
+     "line": 20,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 21,
+     "newly_failed": []
+    },
+    {
+     "file": "src/office.ts",
+     "line": 24,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 1,
+     "sec": 24,
+     "newly_failed": [
+      "/src/change1.test.ts > CHANGE.md: backup and migration backs up and restores fixed assets and dividends",
+      "/src/change1.test.ts > CHANGE.md: backup and migration fills residence of old entities without touching versions, seq or audit",
+      "/src/change1.test.ts > CHANGE.md: dividends access: owner only, hidden entities are 404",
+      "/src/change1.test.ts > CHANGE.md: dividends fr payer: rates, checks in order, not-leaf and closed year",
+      "/src/change1.test.ts > CHANGE.md: dividends ru payer: withholding, cumulative NDFL, entries"
+     ]
+    },
+    {
+     "file": "src/accounting.ts",
+     "line": 252,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 26,
+     "newly_failed": []
+    },
+    {
+     "file": "src/invest.ts",
+     "line": 126,
+     "op": " && -> || ",
+     "killed": true,
+     "rc": 124,
+     "sec": 900,
+     "newly_failed": []
+    },
+    {
+     "file": "src/bank.ts",
+     "line": 49,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 23,
+     "newly_failed": []
+    },
+    {
+     "file": "src/billing.ts",
+     "line": 86,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 28,
+     "newly_failed": [
+      "/src/integrations.test.ts > billing checkout, webhooks, versions, limits, cancel"
+     ]
+    },
+    {
+     "file": "src/leases.ts",
+     "line": 325,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 24,
+     "newly_failed": []
+    },
+    {
+     "file": "src/invest.ts",
+     "line": 40,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 42,
+     "newly_failed": []
+    },
+    {
+     "file": "src/assistant.ts",
+     "line": 40,
+     "op": " && -> || ",
+     "killed": false,
+     "rc": 0,
+     "sec": 39,
+     "newly_failed": []
+    },
+    {
+     "file": "src/regex.ts",
+     "line": 23,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 31,
+     "newly_failed": [
+      "/src/features.test.ts > rules, tags, search applies rules on create and in bulk",
+      "/src/platform.test.ts > utilities regex subset is linear and validated"
+     ]
+    },
+    {
+     "file": "src/http.ts",
+     "line": 52,
+     "op": "\\btrue\\b->false",
+     "killed": true,
+     "rc": 1,
+     "sec": 85,
+     "newly_failed": [
+      "/src/change1.test.ts > CHANGE.md: dividends access: owner only, hidden entities are 404",
+      "/src/change2.test.ts > CHANGE2.md: currency sub-accounts and entries (ru) validates, converts, reverses, revalues and backs up",
+      "/src/change2.test.ts > CHANGE2.md: fr revaluation and FEC refuses non-leaf counter accounts and viewers",
+      "/src/change3.test.ts > CHANGE3.md: access and checks rejects fr books, missing books, viewers, non-leaf accounts and closed years",
+      "/src/change4.test.ts > CHANGE4.md: concurrency, idempotency, backup Idempotency-Key replays a lease creation"
+     ]
+    },
+    {
+     "file": "src/loans.ts",
+     "line": 23,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 27,
+     "newly_failed": []
+    },
+    {
+     "file": "src/accounting.ts",
+     "line": 308,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 28,
+     "newly_failed": []
+    },
+    {
+     "file": "src/periods.ts",
+     "line": 27,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 33,
+     "newly_failed": []
+    },
+    {
+     "file": "src/ledger.ts",
+     "line": 210,
+     "op": "!==->===",
+     "killed": true,
+     "rc": 1,
+     "sec": 33,
+     "newly_failed": [
+      "/src/core.test.ts > ledger accounts, transactions, balances, versions",
+      "/src/core.test.ts > ledger recurring and import",
+      "/src/features.test.ts > access restrictions hides invisible accounts everywhere",
+      "/src/features.test.ts > account lifecycle transfers ownership, exports, backs up and deletes",
+      "/src/features.test.ts > audit, snapshot, undo chains hashes, snapshots history and undoes"
+     ]
+    },
+    {
+     "file": "src/api.ts",
+     "line": 132,
+     "op": "!==->===",
+     "killed": false,
+     "rc": 0,
+     "sec": 20,
+     "newly_failed": []
+    },
+    {
+     "file": "src/accounting.ts",
+     "line": 393,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 27,
+     "newly_failed": []
+    },
+    {
+     "file": "src/accounting.ts",
+     "line": 187,
+     "op": " \\|\\| -> && ",
+     "killed": true,
+     "rc": 1,
+     "sec": 19,
+     "newly_failed": [
+      "/src/change1.test.ts > CHANGE.md: backup and migration backs up and restores fixed assets and dividends",
+      "/src/change1.test.ts > CHANGE.md: dividends fr payer: rates, checks in order, not-leaf and closed year",
+      "/src/change1.test.ts > CHANGE.md: dividends ru payer: withholding, cumulative NDFL, entries",
+      "/src/change2.test.ts > CHANGE2.md: consolidation in presentation currency keeps same-currency results and still rejects other frameworks",
+      "/src/change2.test.ts > CHANGE2.md: consolidation in presentation currency translates eliminated intercompany groups at the closing rate"
+     ]
+    },
+    {
+     "file": "src/office.ts",
+     "line": 330,
+     "op": " > -> >= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 31,
+     "newly_failed": []
+    },
+    {
+     "file": "src/loans.ts",
+     "line": 33,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 22,
+     "newly_failed": []
+    },
+    {
+     "file": "src/accounting.ts",
+     "line": 290,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 29,
+     "newly_failed": [
+      "/src/change2.test.ts > CHANGE2.md: currency sub-accounts and entries (ru) validates, converts, reverses, revalues and backs up",
+      "/src/change2.test.ts > CHANGE2.md: fr revaluation and FEC books écarts de conversion, provision and extourne"
+     ]
+    },
+    {
+     "file": "src/billing.ts",
+     "line": 89,
+     "op": "===->!==",
+     "killed": false,
+     "rc": 0,
+     "sec": 26,
+     "newly_failed": []
+    },
+    {
+     "file": "src/finance.ts",
+     "line": 253,
+     "op": " <= -> < ",
+     "killed": false,
+     "rc": 0,
+     "sec": 26,
+     "newly_failed": []
+    },
+    {
+     "file": "src/query.ts",
+     "line": 74,
+     "op": " \\|\\| -> && ",
+     "killed": false,
+     "rc": 0,
+     "sec": 25,
+     "newly_failed": []
+    },
+    {
+     "file": "src/loans.ts",
+     "line": 28,
+     "op": " < -> <= ",
+     "killed": false,
+     "rc": 0,
+     "sec": 30,
+     "newly_failed": []
+    },
+    {
+     "file": "src/dividends.ts",
+     "line": 62,
+     "op": "===->!==",
+     "killed": true,
+     "rc": 1,
+     "sec": 25,
+     "newly_failed": [
+      "/src/change1.test.ts > CHANGE.md: dividends fr payer: rates, checks in order, not-leaf and closed year",
+      "/src/change1.test.ts > CHANGE.md: dividends ru payer: withholding, cumulative NDFL, entries"
+     ]
+    }
+   ]
+  }
+ }
+}
